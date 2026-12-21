@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="صفحة بسيطة واحترافية لمشاريع Hello Projects">
+  <title>Hello Projects</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --primary: #2f6fed;
+      --primary-dark: #1f56c5;
+      --accent: #eaf1ff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 10px 30px rgba(31, 41, 55, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(248, 251, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.7);
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #5a93f5);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 16px rgba(47, 111, 237, 0.3);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--primary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      background: #34c759;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.25;
+      margin-bottom: 18px;
+      color: #162033;
+      letter-spacing: -0.5px;
+    }
+
+    h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(47, 111, 237, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(47, 111, 237, 0.34);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: #cfd8e6;
+      background: #fff;
+    }
+
+    .hero-note {
+      margin-top: 22px;
+      font-size: 0.9rem;
+      color: #7b8794;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: #f0f6ff;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+    }
+
+    .hero-card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: #1a2433;
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+    }
+
+    .features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #4b5563;
+      font-size: 0.95rem;
+    }
+
+    .check {
+      width: 22px;
+      height: 22px;
+      background: #e9f7ef;
+      color: #1f9d63;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Highlights */
+    .highlights {
+      padding: 30px 0 70px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: #182235;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(31, 41, 55, 0.07);
+    }
+
+    .card .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #f3f7ff;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: #1f2a3a;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Contact Section */
+    .contact {
+      padding: 10px 0 70px;
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, #2f6fed 0%, #4a86f7 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 42px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 16px 36px rgba(47, 111, 237, 0.25);
+    }
+
+    .contact-box h2 {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-box p {
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 520px;
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--primary);
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-light:hover {
+      background: #f7faff;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 0 36px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 32, 51, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: min(520px, 100%);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+      position: relative;
+      animation: pop 0.2s ease;
+    }
+
+    @keyframes pop {
+      from { transform: translateY(10px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: #f5f7fa;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #555;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      background: #eef1f5;
+    }
+
+    .modal h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      color: #182235;
+      padding-left: 30px;
+    }
+
+    .modal > p {
+      color: var(--muted);
+      margin-bottom: 22px;
+      font-size: 0.96rem;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #dbe2ec;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background: #fbfcfe;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #8fb0f3;
+      box-shadow: 0 0 0 4px rgba(47, 111, 237, 0.08);
+      background: #fff;
+    }
+
+    .form-group textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      margin-top: 8px;
+    }
+
+    .form-actions .btn {
+      width: 100%;
+    }
+
+    .form-status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      background: #ecf8f1;
+      color: #1f7a55;
+      border: 1px solid #cfe9da;
+    }
+
+    .form-status.error {
+      display: block;
+      background: #fdf2f2;
+      color: #c0392b;
+      border: 1px solid #f3d6d6;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 36px;
+      }
+
+      .hero-card {
+        padding: 24px;
+      }
+
+      .contact-box {
+        padding: 30px 24px;
+      }
+
+      .modal {
+        padding: 26px 22px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="الصفحة الرئيسية">
+        <span class="logo">H</span>
+        <span>Hello Projects</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#features">مميزاتنا</a></li>
+        <li><a href="#contact">تواصل</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero" id="about">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            مساحة بسيطة لأفكار كبيرة
+          </div>
+          <h1>مرحباً بك في <span>Hello Projects</span></h1>
+          <p>
+            نحوّل الأفكار إلى مشاريع واضحة ومرتّبة. هنا تبدأ رحلتك بخطوة بسيطة، وتصميم نظيف،
+            وتجربة تواصل سهلة تساعدك على الانطلاق بثقة.
+          </p>
+          <div class="actions">
+            <button class="btn btn-primary" id="openContactBtn" type="button">
+              تواصل معنا
+              <span aria-hidden="true">&#8592;</span>
+            </button>
+            <a class="btn btn-outline" href="#features">اكتشف المزيد</a>
+          </div>
+          <p class="hero-note">نرد عليك بأسرع وقت ممكن وبكل اهتمام.</p>
+        </div>
+
+        <div class="hero-card" aria-label="لمحة عن المشروع">
+          <div class="card-icon" aria-hidden="true">&#128161;</div>
+          <h2>مشروعك يبدأ من هنا</h2>
+          <p>صفحة بسيطة واحترافية تمنح فكرتك حضوراً واضحاً desde اللحظة الأولى.</p>
+          <ul class="features">
+            <li><span class="check">&#10003;</span><span>تصميم عصري وهادئ يركز على المحتوى</span></li>
+            <li><span class="check">&#10003;</span><span>متوافق مع الجوال والكمبيوتر بشكل كامل</span></li>
+            <li><span class="check">&#10003;</span><span>زر تواصل سريع لتسهيل التواصل معك</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights -->
+    <section class="highlights" id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2>لماذا Hello Projects؟</h2>
+          <p>نؤمن بأن البساطة هي الطريق الأفضل لعرض الأفكار بشكل جميل وفعّال.</p>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="icon" aria-hidden="true">&#9889;</div>
+            <h3>بساطة واضحة</h3>
+            <p>واجهة خفيفة وسهلة تساعد الزائر على فهم رسالتك بسرعة دون أي تعقيد.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">&#127912;</div>
+            <h3>تصميم احترافي</h3>
+            <p>ألوان متناسقة وتفاصيل مدروسة تعطي مشروعك مظهراً أنيقاً وموثوقاً.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">&#129309;</div>
+            <h3>تواصل سهل</h3>
+            <p>زر تواصل مباشر يقرّبك من عملائك ويجعل بداية التعاون أسهل من أي وقت.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2>جاهز تبدأ مشروعك القادم؟</h2>
+            <p>يسعدنا سماع فكرتك. اضغط على زر التواصل وأرسل لنا رسالة بسيطة لنبدأ معاً.</p>
+          </div>
+          <button class="btn btn-light" id="openContactBtn2" type="button">تواصل الآن</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Hello Projects. جميع الحقوق محفوظة.</p>
+      <p>صُمّم بعناية ليكون بسيطاً وواضحاً.</p>
+    </div>
+  </footer>
+
+  <!-- Contact Modal -->
+  <div class="modal-overlay" id="contactModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="إغلاق">&times;</button>
+      <h3 id="modalTitle">تواصل معنا</h3>
+      <p>اترك رسالتك وسنكون سعداء بالتواصل معك.</p>
+      <form id="contactForm" novalidate>
+        <div class="form-group">
+          <label for="name">الاسم</label>
+          <input type="text" id="name" name="name" placeholder="اكتب اسمك" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="email">البريد الإلكتروني</label>
+          <input type="email" id="email" name="email" placeholder="example@email.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="message">رسالتك</label>
+          <textarea id="message" name="message" placeholder="كيف يمكننا مساعدتك؟"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+        </div>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Modal elements
+      var modal = document.getElementById('contactModal');
+      var openBtn = document.getElementById('openContactBtn');
+      var openBtn2 = document.getElementById('openContactBtn2');
+      var closeBtn = document.getElementById('closeModalBtn');
+      var form = document.getElementById('contactForm');
+      var statusEl = document.getElementById('formStatus');
+
+      function openModal() {
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        // Reset status when opening
+        statusEl.className = 'form-status';
+        statusEl.textContent = '';
+        // Focus first field
+        setTimeout(function () {
+          document.getElementById('name').focus();
+        }, 100);
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      openBtn.addEventListener('click', openModal);
+      openBtn2.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+
+      // Close when clicking outside the modal
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      // Close on Escape
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+          closeModal();
+        }
+      });
+
+      // Form handling (demo only, no external submission)
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('name').value.trim();
+        var email = document.getElementById('email').value.trim();
+        var message = document.getElementById('message').value.trim();
+
+        if (!name || !email || !message) {
+          statusEl.className = 'form-status error';
+          statusEl.textContent = 'يرجى تعبئة جميع الحقول قبل الإرسال.';
+          return;
+        }
+
+        // Simple email validation
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+          statusEl.className = 'form-status error';
+          statusEl.textContent = 'يرجى إدخال بريد إلكتروني صحيح.';
+          return;
+        }
+
+        // Simulate successful send
+        statusEl.className = 'form-status success';
+        statusEl.textContent = 'شكراً لك يا ' + name + '! تم استلام رسالتك بنجاح، وسنتواصل معك قريباً.';
+        form.reset();
+      });
+
+      // Smooth scroll for internal links
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var targetId = this.getAttribute('href');
+          if (targetId && targetId.length > 1) {
+            var target = document.querySelector(targetId);
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
