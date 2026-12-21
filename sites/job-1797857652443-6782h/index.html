@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="البيت العسلي - عسل طبيعي أصيل من مناحل موثوقة. نقدم أجود أنواع العسل، الهدايا، ومنتجات النحل الطبيعية مع توصيل سريع وجودة مضمونة.">
+  <title>البيت العسلي | عسل طبيعي أصيل</title>
+  <style>
+    :root {
+      --bg: #fffaf2;
+      --bg-alt: #fff3dc;
+      --surface: #ffffff;
+      --surface-2: #fff8e8;
+      --primary: #c9791a;
+      --primary-dark: #9f5a0d;
+      --primary-light: #f2c46d;
+      --accent: #7a4a12;
+      --text: #3b2a14;
+      --muted: #6f5a42;
+      --line: #ecd9b6;
+      --success: #2f8f5b;
+      --shadow: 0 10px 30px rgba(90, 55, 10, 0.10);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --container: 1200px;
+      --transition: 0.28s ease;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Tahoma", "Segoe UI", "Arial", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    .container {
+      width: min(100% - 2rem, var(--container));
+      margin-inline: auto;
+    }
+
+    /* Utility */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #fff1c9;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      border: 1px solid #f3dfad;
+    }
+    .eyebrow .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px rgba(201,121,26,0.12);
+    }
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3rem;
+    }
+    .section-head h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin: 0 0 0.8rem;
+      line-height: 1.3;
+      color: #3a2408;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    section { padding: 5.5rem 0; position: relative; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.95rem 1.6rem;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #e09a2f);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(201,121,26,0.28);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(201,121,26,0.34);
+      filter: saturate(1.05);
+    }
+    .btn-outline {
+      background: rgba(255,255,255,0.7);
+      border-color: #e8c98a;
+      color: var(--accent);
+    }
+    .btn-outline:hover {
+      background: #fff6df;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 250, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(236, 217, 182, 0.8);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 78px;
+      padding: 0.6rem 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 800;
+      color: #5a3308;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #f7d47a, #d9881f);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 6px 14px rgba(201,121,26,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .brand-mark svg { width: 30px; height: 30px; }
+    .brand-name {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .brand-name strong { font-size: 1.35rem; letter-spacing: 0; }
+    .brand-name span { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+    }
+    .main-nav a {
+      color: #5a4225;
+      font-weight: 600;
+      font-size: 0.98rem;
+      position: relative;
+      padding: 0.35rem 0;
+      transition: color var(--transition);
+    }
+    .main-nav a:hover { color: var(--primary-dark); }
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), #f0c46a);
+      border-radius: 2px;
+      transition: width var(--transition);
+    }
+    .main-nav a:hover::after { width: 100%; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .nav-phone {
+      display: none;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      padding: 10px;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+    }
+    .menu-toggle span {
+      display: block;
+      height: 2px;
+      background: #7a4a12;
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 4rem;
+      background:
+        radial-gradient(ellipse 700px 400px at 15% 20%, rgba(242, 196, 109, 0.35), transparent 70%),
+        radial-gradient(ellipse 500px 350px at 85% 70%, rgba(243, 214, 150, 0.45), transparent 70%),
+        linear-gradient(180deg, #fffaf0 0%, #fff6e3 100%);
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .hero-copy h1 {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      line-height: 1.25;
+      margin: 0 0 1.2rem;
+      color: #3a2207;
+    }
+    .hero-copy h1 .highlight {
+      color: var(--primary);
+      position: relative;
+      display: inline-block;
+    }
+    .hero-copy h1 .highlight::after {
+      content: "";
+      position: absolute;
+      bottom: 0.12em;
+      right: 0;
+      left: 0;
+      height: 0.35em;
+      background: rgba(242, 196, 109, 0.35);
+      z-index: -1;
+      border-radius: 4px;
+    }
+    .hero-copy .lead {
+      font-size: 1.15rem;
+      color: #5f4a31;
+      margin: 0 0 1.8rem;
+      max-width: 620px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #ecdcb8;
+    }
+    .trust-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      min-width: 150px;
+    }
+    .trust-icon {
+      width: 42px;
+      height: 42px;
+      background: #fff;
+      border: 1px solid #f0deb8;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(90,55,10,0.05);
+    }
+    .trust-icon svg { width: 22px; height: 22px; }
+    .trust-item strong {
+      display: block;
+      font-size: 1.05rem;
+      color: #4a2f0f;
+      line-height: 1.3;
+    }
+    .trust-item span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .hero-visual {
+      position: relative;
+      padding: 1rem;
+    }
+    .hero-image-card {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(74, 42, 8, 0.18);
+      border: 8px solid rgba(255,255,255,0.8);
+      background: #f6e6c6;
+      transform: rotate(-1.5deg);
+      transition: transform 0.4s ease;
+    }
+    .hero-image-card:hover { transform: rotate(0deg) scale(1.01); }
+    .hero-image-card img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.95) contrast(1.02) sepia(0.08);
+    }
+    .hero-image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(58, 34, 7, 0.45) 0%, rgba(58,34,7,0.0) 45%);
+      pointer-events: none;
+    }
+    .floating-note {
+      position: absolute;
+      background: rgba(255, 253, 247, 0.96);
+      backdrop-filter: blur(6px);
+      padding: 1rem 1.2rem;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(58, 34, 7, 0.15);
+      border: 1px solid #f0deb8;
+      z-index: 2;
+    }
+    .note-quality {
+      top: 8%;
+      left: -10px;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      min-width: 200px;
+    }
+    .note-quality .badge-icon {
+      width: 46px; height: 46px;
+      background: linear-gradient(180deg, #fff1bf, #f2c96a);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #8a520f;
+      flex-shrink: 0;
+    }
+    .note-quality strong { display: block; color: #4a2f0f; font-size: 0.98rem; line-height: 1.3; }
+    .note-quality span { font-size: 0.8rem; color: var(--muted); }
+    .note-rating {
+      bottom: 10%;
+      right: -5px;
+      text-align: center;
+      min-width: 170px;
+    }
+    .note-rating .stars { color: #e3a11a; font-size: 1.1rem; letter-spacing: 2px; margin-bottom: 0.2rem; }
+    .note-rating strong { display: block; color: #4a2f0f; font-size: 1.1rem; }
+    .note-rating span { font-size: 0.8rem; color: var(--muted); }
+
+    .honeycomb-decor {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 180px;
+      height: 180px;
+      opacity: 0.55;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Features strip */
+    .features-strip {
+      padding: 0;
+      margin-top: -1.5rem;
+      position: relative;
+      z-index: 5;
+    }
+    .strip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+    }
+    .strip-card {
+      background: #fff;
+      border: 1px solid #efe0c2;
+      border-radius: 16px;
+      padding: 1.3rem 1.2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      box-shadow: 0 8px 20px rgba(74, 42, 8, 0.05);
+      transition: var(--transition);
+    }
+    .strip-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(74, 42, 8, 0.09);
+      border-color: #ecd09a;
+    }
+    .strip-icon {
+      width: 48px;
+      height: 48px;
+      background: #fff6dc;
+      color: var(--primary);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .strip-icon svg { width: 24px; height: 24px; }
+    .strip-card h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1.02rem;
+      color: #432a0e;
+    }
+    .strip-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* About */
+    .about { background: var(--bg); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-media {
+      position: relative;
+    }
+    .about-photo {
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 6px solid #fff;
+    }
+    .about-photo img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      display: block;
+      filter: sepia(0.06) saturate(0.95);
+    }
+    .about-experience {
+      position: absolute;
+      bottom: -20px;
+      left: -10px;
+      background: linear-gradient(135deg, #c9791a, #e5a63a);
+      color: #fff;
+      padding: 1.2rem 1.5rem;
+      border-radius: 18px;
+      box-shadow: 0 14px 28px rgba(201,121,26,0.35);
+      min-width: 170px;
+      text-align: center;
+    }
+    .about-experience strong {
+      display: block;
+      font-size: 2rem;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .about-experience span { font-size: 0.92rem; opacity: 0.95; }
+    .about-content h2 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      margin: 0 0 1rem;
+      line-height: 1.35;
+      color: #3a2408;
+    }
+    .about-content p {
+      color: var(--muted);
+      margin: 0 0 1rem;
+      font-size: 1.04rem;
+    }
+    .about-points {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem 1.2rem;
+    }
+    .about-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      color: #4a3317;
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+    .check {
+      width: 24px; height: 24px;
+      background: #f7ecd1;
+      color: var(--primary-dark);
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .check svg { width: 14px; height: 14px; }
+
+    /* Products */
+    .products { background: #fff7e8; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid #efdfc0;
+      box-shadow: 0 8px 22px rgba(74,42,8,0.05);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 35px rgba(74,42,8,0.12);
+    }
+    .product-media {
+      height: 230px;
+      overflow: hidden;
+      position: relative;
+      background: #f6e7c8;
+    }
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      filter: saturate(0.92) sepia(0.05);
+    }
+    .product-card:hover .product-media img { transform: scale(1.05); }
+    .product-tag {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 251, 242, 0.95);
+      color: #7a4a12;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid #f0deb8;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .product-body {
+      padding: 1.3rem 1.2rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      flex: 1;
+    }
+    .product-body h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #3f260a;
+    }
+    .product-body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.75;
+      flex: 1;
+    }
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-top: 0.7rem;
+      padding-top: 0.9rem;
+      border-top: 1px dashed #ecdcb8;
+    }
+    .price {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+    }
+    .price span {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #8a6a45;
+    }
+    .product-link {
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .product-link:hover { color: var(--primary); }
+
+    .products-note {
+      margin-top: 2rem;
+      text-align: center;
+      color: #6f5a42;
+      background: #fffaf0;
+      border: 1px solid #ecdcb8;
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      font-size: 0.96rem;
+    }
+    .products-note strong { color: #7a4a12; }
+
+    /* Why us / benefits */
+    .benefits { background: var(--bg); }
+    .benefits-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: stretch;
+    }
+    .benefits-visual {
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      min-height: 420px;
+      box-shadow: var(--shadow);
+    }
+    .benefits-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+      filter: saturate(0.9) sepia(0.08);
+    }
+    .benefits-visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(58,34,7,0.1) 0%, rgba(58,34,7,0.65) 100%);
+    }
+    .benefits-visual-content {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      padding: 2rem;
+      color: #fff;
+      z-index: 2;
+    }
+    .benefits-visual-content h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.8rem;
+      line-height: 1.3;
+    }
+    .benefits-visual-content p {
+      margin: 0;
+      color: #f6ead5;
+      max-width: 420px;
+      font-size: 1rem;
+    }
+    .benefits-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      align-content: center;
+    }
+    .benefit-card {
+      background: #fff;
+      border: 1px solid #ecdcb8;
+      border-radius: 18px;
+      padding: 1.4rem;
+      transition: var(--transition);
+    }
+    .benefit-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(74,42,8,0.08);
+      border-color: #e7c989;
+    }
+    .benefit-icon {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(180deg, #fff4d2, #f6dfab);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: #9a5a10;
+      margin-bottom: 1rem;
+    }
+    .benefit-icon svg { width: 26px; height: 26px; }
+    .benefit-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.1rem;
+      color: #3f260a;
+    }
+    .benefit-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.75;
+    }
+
+    /* Gallery */
+    .gallery { background: #fff7e8; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr;
+      grid-template-rows: 260px 260px;
+      gap: 1.2rem;
+    }
+    .gallery-item {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 8px 20px rgba(74,42,8,0.08);
+      background: #ead7ae;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+      filter: saturate(0.9) sepia(0.06);
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-item.large { grid-row: span 2; }
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      padding: 3rem 1.2rem 1rem;
+      background: linear-gradient(to top, rgba(45, 26, 6, 0.72), transparent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* Testimonials */
+    .testimonials { background: var(--bg); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .testimonial-card {
+      background: #fff;
+      border: 1px solid #ecdcb8;
+      border-radius: 22px;
+      padding: 1.6rem;
+      box-shadow: 0 6px 18px rgba(74,42,8,0.04);
+      transition: var(--transition);
+    }
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 28px rgba(74,42,8,0.09);
+    }
+    .testimonial-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .stars { color: #e6a524; letter-spacing: 2px; font-size: 1rem; }
+    .quote-mark {
+      width: 38px; height: 38px;
+      background: #fff6dc;
+      color: #d59a35;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      line-height: 1;
+      font-family: Georgia, serif;
+    }
+    .testimonial-card p {
+      margin: 0 0 1.2rem;
+      color: #5e4a31;
+      font-size: 0.98rem;
+      line-height: 1.9;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f2d48e, #d68d2a);
+      display: grid;
+      place-items: center;
+      color: #5a3308;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .testimonial-author strong { display: block; color: #3f260a; font-size: 0.98rem; }
+    .testimonial-author span { font-size: 0.82rem; color: var(--muted); } 
+
+    /* CTA banner */
+    .cta-banner {
+      padding: 1rem 0 0;
+      background: var(--bg);
+    }
+    .cta-box {
+      background: linear-gradient(135deg, #7a4310 0%, #b86a18 45%, #d98a2b 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 2.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      box-shadow: 0 18px 40px rgba(122, 67, 16, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-box::before, .cta-box::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      pointer-events: none;
+    }
+    .cta-box::before { width: 260px; height: 260px; top: -120px; left: 10%; }
+    .cta-box::after { width: 180px; height: 180px; bottom: -80px; right: 15%; }
+    .cta-box h2 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      line-height: 1.3;
+    }
+    .cta-box p {
+      margin: 0;
+      color: #f9ecd2;
+      font-size: 1.02rem;
+      max-width: 650px;
+    }
+    .cta-box .btn-primary {
+      background: #fff;
+      color: #7a4310;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      flex-shrink: 0;
+    }
+    .cta-box .btn-primary:hover {
+      background: #fffaf0;
+      transform: translateY(-2px);
+    }
+
+    /* Contact */
+    .contact { background: #fff7e8; padding-bottom: 5.5rem; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+    .contact-info {
+      background: linear-gradient(180deg, #fffaf0, #fff3da);
+      border: 1px solid #ecdcb8;
+      border-radius: 24px;
+      padding: 2rem;
+    }
+    .contact-info h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1.6rem;
+      color: #3f260a;
+    }
+    .contact-info > p {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+    }
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .contact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+    .contact-list .c-icon {
+      width: 46px; height: 46px;
+      background: #fff;
+      border: 1px solid #ecdcb8;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: var(--primary-dark);
+      flex-shrink: 0;
+    }
+    .contact-list .c-icon svg { width: 22px; height: 22px; }
+    .contact-list strong { display: block; color: #432a0e; margin-bottom: 0.15rem; }
+    .contact-list span, .contact-list a { color: var(--muted); font-size: 0.95rem; }
+    .contact-list a:hover { color: var(--primary-dark); }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: #25a05a;
+      color: #fff;
+      padding: 0.95rem 1.4rem;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: var(--transition);
+      box-shadow: 0 8px 18px rgba(37, 160, 90, 0.22);
+      width: 100%;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+    .whatsapp-btn:hover {
+      background: #1f8d4f;
+      transform: translateY(-2px);
+    }
+    .whatsapp-btn svg { width: 22px; height: 22px; fill: currentColor; }
+
+    .working-hours {
+      background: #fff;
+      border: 1px solid #ecdcb8;
+      border-radius: 16px;
+      padding: 1.1rem 1.2rem;
+    }
+    .working-hours h4 {
+      margin: 0 0 0.7rem;
+      color: #432a0e;
+      font-size: 1rem;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.45rem 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      border-bottom: 1px dashed #efe0c2;
+    }
+    .hours-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .contact-form-wrap {
+      background: #fff;
+      border: 1px solid #ecdcb8;
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 8px 22px rgba(74,42,8,0.04);
+    }
+    .contact-form-wrap h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.5rem;
+      color: #3f260a;
+    }
+    .contact-form-wrap > p {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .field { display: flex; flex-direction: column; gap: 0.45rem; }
+    .field.full { grid-column: span 2; }
+    .field label {
+      font-weight: 700;
+      color: #4a3317;
+      font-size: 0.92rem;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      border: 1px solid #dccba7;
+      background: #fffdf9;
+      color: var(--text);
+      transition: var(--transition);
+      outline: none;
+      min-height: 50px;
+    }
+    .field textarea { min-height: 140px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: #d89a3a;
+      box-shadow: 0 0 0 4px rgba(216, 154, 58, 0.12);
+      background: #fff;
+    }
+    .form-actions {
+      margin-top: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .form-note {
+      font-size: 0.84rem;
+      color: #7a6a55;
+    }
+    .form-status {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      background: #eef9f2;
+      color: #236845;
+      border: 1px solid #cfe8d8;
+      font-weight: 600;
+    }
+    .form-status.show { display: block; }
+
+    /* Footer */
+    .site-footer {
+      background: #3a240d;
+      color: #efe1c8;
+      padding: 3.5rem 0 0;
+      position: relative;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.7fr 0.8fr 1fr;
+      gap: 2rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(239, 225, 200, 0.15);
+    }
+    .footer-brand .brand { margin-bottom: 1rem; }
+    .footer-brand .brand-name strong { color: #fff6df; }
+    .footer-brand .brand-name span { color: #ddc89f; }
+    .footer-brand p {
+      margin: 0 0 1.2rem;
+      color: #dcccae;
+      line-height: 1.9;
+      max-width: 320px;
+      font-size: 0.95rem;
+    }
+    .socials { display: flex; gap: 0.7rem; }
+    .socials a {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: grid;
+      place-items: center;
+      color: #f3deb2;
+      transition: var(--transition);
+    }
+    .socials a:hover {
+      background: rgba(242, 196, 109, 0.2);
+      transform: translateY(-2px);
+      color: #fff;
+    }
+    .socials svg { width: 18px; height: 18px; fill: currentColor; }
+    .footer-col h4 {
+      margin: 0 0 1rem;
+      color: #fff6df;
+      font-size: 1.05rem;
+    }
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .footer-links a, .footer-links li {
+      color: #dcccae;
+      font-size: 0.94rem;
+      transition: var(--transition);
+    }
+    .footer-links a:hover { color: #f5d78d; padding-right: 4px; }
+    .footer-contact li {
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      line-height: 1.8;
+    }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.2rem 0 1.8rem;
+      color: #cdb98f;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .footer-bottom a { color: #f0cf82; }
+
+    /* Floating WhatsApp */
+    .float-whatsapp {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      width: 58px;
+      height: 58px;
+      background: #25a05a;
+      color: #fff;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px rgba(37, 160, 90, 0.35);
+      z-index: 999;
+      transition: var(--transition);
+    }
+    .float-whatsapp:hover { transform: translateY(-3px) scale(1.04); background: #1f8d4f; }
+    .float-whatsapp svg { width: 30px; height: 30px; fill: currentColor; }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .hero-visual { max-width: 760px; margin: 0 auto; width: 100%; }
+      .hero-image-card img { height: 480px; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .benefits-layout { grid-template-columns: 1fr; }
+      .benefits-visual { min-height: 380px; position: relative; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      .menu-toggle { display: inline-flex; }
+      .main-nav {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 1rem;
+        left: 1rem;
+        background: #fffaf2;
+        border: 1px solid #ecdcb8;
+        border-radius: 16px;
+        padding: 1rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.2rem;
+        box-shadow: 0 14px 30px rgba(74,42,8,0.08);
+        display: none;
+      }
+      .main-nav.open { display: flex; }
+      .main-nav a { padding: 0.75rem 0.2rem; border-bottom: 1px dashed #efe2c7; }
+      .main-nav a:last-child { border-bottom: none; }
+      .nav-actions .btn { display: none; }
+      .strip-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-photo img { height: 400px; }
+      .about-experience { left: 10px; bottom: -15px; }
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 240px 240px 240px;
+      }
+      .gallery-item.large { grid-row: span 1; grid-column: span 2; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .cta-box { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 680px) {
+      section { padding: 4.2rem 0; }
+      .hero { padding: 3.2rem 0 3rem; }
+      .hero-copy .lead { font-size: 1.04rem; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; }
+      .hero-image-card img { height: 360px; }
+      .floating-note { position: static; margin-top: 0.8rem; transform: none !important; }
+      .hero-visual { padding: 0; }
+      .note-quality, .note-rating { min-width: 0; }
+      .hero-notes-mobile { display: grid; grid-template-columns: 1fr; gap: 0.8rem; margin-top: 0.8rem; }
+      .strip-grid { grid-template-columns: 1fr; }
+      .about-points { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr; }
+      .benefits-cards { grid-template-columns: 1fr; }
+      .benefits-visual { min-height: 320px; }
+      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: none; }
+      .gallery-item, .gallery-item.large { grid-column: span 1; min-height: 240px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: span 1; }
+      .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .float-whatsapp { width: 54px; height: 54px; bottom: 16px; left: 16px; }
+    }
+    @media (min-width: 681px) {
+      .hero-notes-mobile .floating-note { display: none; }
+    }
+    @media (max-width: 680px) {
+      .hero-visual > .floating-note { display: none; }
+      .hero-notes-mobile .floating-note { display: flex; }
+      .hero-notes-mobile .note-rating { display: block; }
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" id="header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="البيت العسلي - الرئيسية">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 10C32 10 22 18 22 28C22 36.5 27.2 42 32 46C36.8 42 42 36.5 42 28C42 18 32 10 32 10Z" fill="#7A4310"/>
+            <path d="M32 16C32 16 26 22 26 28.5C26 33.8 28.8 37.5 32 40.5C35.2 37.5 38 33.8 38 28.5C38 22 32 16 32 16Z" fill="#F6D36A"/>
+            <path d="M20 44H44" stroke="#7A4310" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M24 49H40" stroke="#7A4310" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M29 28C29 26.3 30.3 25 32 25C33.7 25 35 26.3 35 28C35 30.2 32 33 32 33C32 33 29 30.2 29 28Z" fill="#D98A2B"/>
+          </svg>
+        </div>
+        <div class="brand-name">
+          <strong>البيت العسلي</strong>
+          <span>عسل طبيعي أصيل</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
+        <a href="#home">الرئيسية</a>
+        <a href="#about">من نحن</a>
+        <a href="#products">منتجاتنا</a>
+        <a href="#benefits">لماذا نحن</a>
+        <a href="#gallery">المعرض</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="#products">تسوّق الآن</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><span class="dot"></span>من المنحل إلى مائدتك مباشرة</span>
+        <h1>مذاق <span class="highlight">العسل الطبيعي</span><br>كما يجب أن يكون</h1>
+        <p class="lead">
+          في البيت العسلي نختار لك أجود أنواع العسل من مناحل موثوقة، بعناية ت preserve جودة كل قطرة.
+          نؤمن أن العسل الصافي يستحق أن يصل إليك بشكله الطبيعي، بطعم غني وفوائد حقيقية.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#products">
+            اكتشف منتجاتنا
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M5 12L11 6M5 12L11 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-outline" href="#contact">اطلب استشارة مجانية</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L20 6V11C20 15.4 16.9 19.5 12 21C7.1 19.5 4 15.4 4 11V6L12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 12L11 14L15 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <strong>جودة موثوقة</strong>
+              <span>فحص ومصدر معروف</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C7.6 7.2 5 10.5 5 14.2C5 18 8.1 21 12 21C15.9 21 19 18 19 14.2C19 10.5 16.4 7.2 12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 14.5C9.6 16 10.8 17 12.5 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <strong>100% طبيعي</strong>
+              <span>بدون إضافات صناعية</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7H13V17H3V7Z" stroke="currentColor" stroke-width="1.8"/><path d="M13 10H18L21 13V17H13V10Z" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="18" r="2" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="18" r="2" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+            <div>
+              <strong>توصيل سريع</strong>
+              <span>تغليف آمن ومحكم</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="honeycomb-decor" aria-hidden="true">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="hex" width="46" height="40" patternUnits="userSpaceOnUse" patternTransform="translate(0 0)">
+                <polygon points="23,2 41,12 41,30 23,40 5,30 5,12" fill="none" stroke="#D89A2E" stroke-width="1.5"/>
+              </pattern>
+            </defs>
+            <rect width="200" height="200" fill="url(#hex)"/>
+          </svg>
+        </div>
+        <div class="hero-image-card">
+          <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=1200&q=80" alt="عسل طبيعي يُسكب من ملعقة خشبية بجانب أقراص عسل" loading="eager">
+          <div class="hero-image-overlay"></div>
+        </div>
+
+        <div class="floating-note note-quality">
+          <div class="badge-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3L14.8 8.7L21 9.6L16.5 14L17.6 20.2L12 17.2L6.4 20.2L7.5 14L3 9.6L9.2 8.7L12 3Z" fill="#A85E10"/></svg>
+          </div>
+          <div>
+            <strong>منتقى بعناية</strong>
+            <span>دفعات محدودة ومصدر واضح</span>
+          </div>
+        </div>
+
+        <div class="floating-note note-rating">
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <strong>ثقة عملائنا</strong>
+          <span>جودة وطعم يفرقون من أول مرة</span>
+        </div>
+
+        <div class="hero-notes-mobile">
+          <div class="floating-note note-quality">
+            <div class="badge-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3L14.8 8.7L21 9.6L16.5 14L17.6 20.2L12 17.2L6.4 20.2L7.5 14L3 9.6L9.2 8.7L12 3Z" fill="#A85E10"/></svg>
+            </div>
+            <div>
+              <strong>منتقى بعناية</strong>
+              <span>دفعات محدودة ومصدر واضح</span>
+            </div>
+          </div>
+          <div class="floating-note note-rating">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <strong>ثقة عملائنا</strong>
+            <span>جودة وطعم يفرقون من أول مرة</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features strip -->
+  <div class="features-strip">
+    <div class="container">
+      <div class="strip-grid">
+        <div class="strip-card reveal">
+          <div class="strip-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C7.6 7.2 5 10.5 5 14.2C5 18 8.1 21 12 21C15.9 21 19 18 19 14.2C19 10.5 16.4 7.2 12 3Z" stroke="currentColor" stroke-width="1.8"/></svg>
+          </div>
+          <div>
+            <h3>عسل خام أصيل</h3>
+            <p>نحافظ على طبيعة العسل ونكهته دون معالجة تضعف قيمته.</p>
+          </div>
+        </div>
+        <div class="strip-card reveal">
+          <div class="strip-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12L11 14L15 10M20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <h3>مصدر موثوق</h3>
+            <p>نتعامل مع مناحل نعرفها ونختار منها بعناية وشفافية.</p>
+          </div>
+        </div>
+        <div class="strip-card reveal">
+          <div class="strip-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7L10.5 16.5L4 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h3>تغليف فاخر</h3>
+            <p>عبوات أنيقة تحافظ على الجودة وتناسب الإهداء أيضاً.</p>
+          </div>
+        </div>
+        <div class="strip-card reveal">
+          <div class="strip-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5C21.0034 12.8199 20.6951 14.1219 20.1 15.3C19.3944 16.7118 18.3098 17.8992 16.9674 18.7293C15.6251 19.5594 14.0782 19.9994 12.5 20C11.1801 20.0034 9.87812 19.6951 8.7 19.1L3 21L4.9 15.3C4.30493 14.1219 3.99656 12.8199 4 11.5C4.00061 9.92179 4.44061 8.37488 5.27072 7.03258C6.10083 5.69028 7.28825 4.6056 8.7 3.90003C9.87812 3.30496 11.1801 2.99659 12.5 3.00003H13C15.0843 3.11502 17.053 3.99479 18.5291 5.47089C20.0052 6.94699 20.885 8.91568 21 11V11.5Z" stroke="currentColor" stroke-width="1.8"/></svg>
+          </div>
+          <div>
+            <h3>خدمة قريبة منك</h3>
+            <p>نساعدك تختار النوع المناسب لذوقك أو لمناسبتك.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div> 
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="about-media reveal">
+        <div class="about-photo">
+          <img src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=1200&q=80" alt="جرار عسل طبيعية مع ملعقة خشبية" loading="lazy">
+        </div>
+        <div class="about-experience">
+          <strong>+100%</strong>
+          <span>شغف بالعسل الطبيعي</span>
+        </div>
+      </div>
+      <div class="about-content reveal">
+        <span class="eyebrow"><span class="dot"></span>من نحن</span>
+        <h2>بيتٌ يجمع بين أصالة العسل وثقة الاختيار</h2>
+        <p>
+          بدأت حكاية <strong>البيت العسلي</strong> من شغف بسيط: أن يصل العسل إلى الناس كما هو، بطعمه الصادق ورائحته الطبيعية وجودته التي تُحس من أول ملعقة.
+          نحن لا نبحث عن الكثرة، بل عن النوع الجيد والمصدر الموثوق.
+        </p>
+        <p>
+          نعمل مع مناحل منتقاة بعناية، ونحرص على توفير أنواع تناسب الاستخدام اليومي، الضيافة، والهدايا الفاخرة. هدفنا أن يكون كل طلب من البيت العسلي تجربة مريحة وموثوقة من الاختيار حتى التوصيل.
+        </p>
+        <ul class="about-points">
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5L10 17.5L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>اختيار دقيق للمصدر والموسم</li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5L10 17.5L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>شفافية في وصف كل منتج</li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5L10 17.5L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>تغليف آمن يحافظ على الجودة</li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5L10 17.5L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>خدمة عملاء ودّية وسريعة</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">تواصل معنا</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="products" id="products">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>منتجاتنا المختارة</span>
+        <h2>تشكيلة عسل تناسب كل ذوق ومناسبة</h2>
+        <p>من العسل اليومي إلى الأصناف الفاخرة للهدايا، جمعنا لك باقة مميزة بطعم أصيل وجودة يمكنك الوثوق بها.</p>
+      </div>
+
+      <div class="products-grid">
+        <article class="product-card reveal">
+          <div class="product-media">
+            <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=900&q=80" alt="عسل السدر الذهبي" loading="lazy">
+            <span class="product-tag">الأكثر طلباً</span>
+          </div>
+          <div class="product-body">
+            <h3>عسل السدر الفاخر</h3>
+            <p>طعم غني وقوام كثيف ولون ذهبي عميق. خيار مثالي لمن يبحث عن عسل مميز للضيافة والاستخدام الخاص.</p>
+            <div class="product-meta">
+              <div class="price">145 ر.س <span>/ 500 جم</span></div>
+              <a class="product-link" href="#contact" data-product="عسل السدر الفاخر">اطلبه الآن ←</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal">
+          <div class="product-media">
+            <img src="https://images.unsplash.com/photo-1471943311424-646960669fbc?auto=format&fit=crop&w=900&q=80" alt="عسل الطلح الطبيعي" loading="lazy">
+            <span class="product-tag">طعم متوازن</span>
+          </div>
+          <div class="product-body">
+            <h3>عسل الطلح الطبيعي</h3>
+            <p>نكهة معتدلة محبوبة ومناسبة للاستخدام اليومي مع الخبز أو المشروبات الدافئة، بمذاق ناعم وجودة عالية.</p>
+            <div class="product-meta">
+              <div class="price">95 ر.س <span>/ 500 جم</span></div>
+              <a class="product-link" href="#contact" data-product="عسل الطلح الطبيعي">اطلبه الآن ←</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal">
+          <div class="product-media">
+            <img src="https://images.unsplash.com/photo-1568526381923-caf3fd520382?auto=format&fit=crop&w=900&q=80" alt="عسل الزهور البرية" loading="lazy">
+            <span class="product-tag">خيار العائلة</span>
+          </div>
+          <div class="product-body">
+            <h3>عسل زهور برية</h3>
+            <p>عسل خفيف ولذيذ مستخلص من رحيق أزهار متعددة، مناسب للأطفال والكبار ويضيف لمسة حلوة طبيعية ليومك.</p>
+            <div class="product-meta">
+              <div class="price">75 ر.س <span>/ 500 جم</span></div>
+              <a class="product-link" href="#contact" data-product="عسل زهور برية">اطلبه الآن ←</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal">
+          <div class="product-media">
+            <img src="https://images.unsplash.com/photo-1601000938259-9e92002320b2?auto=format&fit=crop&w=900&q=80" alt="قرص شمع عسل طبيعي" loading="lazy">
+            <span class="product-tag">طبيعي 100%</span>
+          </div>
+          <div class="product-body">
+            <h3>شمع العسل الطبيعي</h3>
+            <p>قطع شمع عسل خام كما هي من المنحل، تجربة أصيلة لعشاق العسل الطبيعي مع قوام غني ومذاق فريد.</p>
+            <div class="product-meta">
+              <div class="price">120 ر.س <span>/ 400 جم</span></div>
+              <a class="product-link" href="#contact" data-product="شمع العسل الطبيعي">اطلبه الآن ←</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="products-note reveal">
+        <strong>ملاحظة:</strong> تتوفر أحجام متعددة وباقات هدايا أنيقة للمناسبات. تواصل معنا وسنساعدك في اختيار النوع الأنسب.
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="benefits" id="benefits">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>لماذا البيت العسلي؟</span>
+        <h2>نهتم بالتفاصيل التي تصنع الفرق</h2>
+        <p>لأن العسل منتج يُشترى بالثقة، نحرص أن تكون تجربتك معنا واضحة ومريحة من أول سؤال حتى وصول الطلب.</p>
+      </div>
+
+      <div class="benefits-layout">
+        <div class="benefits-visual reveal">
+          <img src="https://images.unsplash.com/photo-1473973266408-ed4e27abdd47?auto=format&fit=crop&w=1200&q=80" alt="عسل طبيعي مع زهور برية" loading="lazy">
+          <div class="benefits-visual-overlay"></div>
+          <div class="benefits-visual-content">
+            <h3>طبيعة صافية... وجودة تُحس بها</h3>
+            <p>نختار العسل بعناية لنقدّم لك منتجاً يليق بمائدتك ويمنحك طمأنينة في كل مرة.</p>
+          </div>
+        </div>
+
+        <div class="benefits-cards">
+          <div class="benefit-card reveal">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 3H15L19 7V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V5C5 3.9 5.9 3 7 3H9Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 12L11 14L15 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>اختيار ومعايير واضحة</h3>
+            <p>نعرض مواصفات المنتج بشكل واضح لنساعدك تختار النوع المناسب دون حيرة.</p>
+          </div>
+          <div class="benefit-card reveal">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3V5M12 19V21M5 12H3M21 12H19M6.3 6.3L4.9 4.9M19.1 19.1L17.7 17.7M17.7 6.3L19.1 4.9M4.9 19.1L6.3 17.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+            <h3>عسل بطبيعته</h3>
+            <p>نحافظ على الطابع الطبيعي للعسل من حيث اللون والقوام والنكهة قدر الإمكان.</p>
+          </div>
+          <div class="benefit-card reveal">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12V22H4V12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M22 7H2V12H22V7Z" stroke="currentColor" stroke-width="1.8"/><path d="M12 22V7" stroke="currentColor" stroke-width="1.8"/><path d="M12 7C10.5 7 9 6.5 8 5.5C7 4.5 7 3 8 2.5C9.2 2 10.7 2.6 12 4C13.3 2.6 14.8 2 16 2.5C17 3 17 4.5 16 5.5C15 6.5 13.5 7 12 7Z" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+            <h3>جاهز للإهداء</h3>
+            <p>نوفر تنسيقات وتغليف أنيق يجعل هديتك بسيطة وراقية في نفس الوقت.</p>
+          </div>
+          <div class="benefit-card reveal">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7H13V17H3V7Z" stroke="currentColor" stroke-width="1.8"/><path d="M13 10H18L21 13V17H13V10Z" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="18" r="2" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="18" r="2" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+            <h3>توصيل وتغليف آمن</h3>
+            <p>نجهّز الطلب بعناية لضمان وصوله لك بأفضل حالة وبأسرع وقت ممكن.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>لمحات من عالم العسل</span>
+        <h2>صور تعبّر عن جودة ما نقدمه</h2>
+        <p>من أقراص العسل إلى عبواتنا الجاهزة، كل تفصيل عندنا يحمل لمسة طبيعية واهتمام حقيقي.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item large reveal">
+          <img src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=1200&q=80" alt="جرة عسل طبيعي مع مغرفة خشبية" loading="lazy">
+          <div class="gallery-caption">عسل طبيعي بتغليف أنيق</div>
+        </div>
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=900&q=80" alt="عسل ينسكب على قطعة خبز" loading="lazy">
+          <div class="gallery-caption">قوام غني ومذاق أصيل</div>
+        </div>
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1471943311424-646960669fbc?auto=format&fit=crop&w=900&q=80" alt="ملعقة عسل فوق برطمان" loading="lazy">
+          <div class="gallery-caption">لمسة ذهبية على مائدتك</div>
+        </div>
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1601000938259-9e92002320b2?auto=format&fit=crop&w=900&q=80" alt="قرب شمع العسل الطبيعي" loading="lazy">
+          <div class="gallery-caption">شمع عسل خام</div>
+        </div>
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1473973266408-ed4e27abdd47?auto=format&fit=crop&w=900&q=80" alt="زهور برية مصدر رحيق العسل" loading="lazy">
+          <div class="gallery-caption">من زهرة الطبيعة إلى بيتك</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>آراء عملائنا</span>
+        <h2>تجارب حقيقية وثقة تتجدد</h2>
+        <p>أجمل ما يميزنا هو رضا عملائنا وعودتهم للطلب مرة بعد مرة.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <article class="testimonial-card reveal">
+          <div class="testimonial-top">
+            <div class="stars" aria-label="تقييم 5 من 5">★★★★★</div>
+            <div class="quote-mark" aria-hidden="true">"</div>
+          </div>
+          <p>طلبت عسل السدر ووصلني بتغليف مرتب وجودة ممتازة. الطعم واضح ومختلف عن العسل التجاري، أكيد مو آخر طلب.</p>
+          <div class="testimonial-author">
+            <div class="avatar">أ</div>
+            <div>
+              <strong>أبو عبدالله</strong>
+              <span>عميل من الرياض</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card reveal">
+          <div class="testimonial-top">
+            <div class="stars" aria-label="تقييم 5 من 5">★★★★★</div>
+            <div class="quote-mark" aria-hidden="true">"</div>
+          </div>
+          <p>أخذت بوكس هدايا للمناسبة وكان شكله راقي جداً. اللي عجبني إنهم ساعدوني أختار النوع المناسب بسرعة وبأسلوب لطيف.</p>
+          <div class="testimonial-author">
+            <div class="avatar">ن</div>
+            <div>
+              <strong>نورة</strong>
+              <span>طلب هدايا</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card reveal">
+          <div class="testimonial-top">
+            <div class="stars" aria-label="تقييم 5 من 5">★★★★★</div>
+            <div class="quote-mark" aria-hidden="true">"</div>
+          </div>
+          <p>عسل الطلح عندهم خفيف وطعمه طبيعي، استخدمه يومياً مع القهوة. التوصيل كان سريع والتعامل محترم.</p>
+          <div class="testimonial-author">
+            <div class="avatar">س</div>
+            <div>
+              <strong>سلمان</strong>
+              <span>طلب متكرر</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <div class="cta-banner">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div>
+          <h2>جاهز تذوق الفرق؟</h2>
+          <p>اختر نوع العسل اللي يناسبك أو خلّنا نساعدك في الاختيار. فريق البيت العسلي جاهز يخدمك ويجهز طلبك بعناية.</p>
+        </div>
+        <a class="btn btn-primary" href="https://wa.me/966500000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%20%D8%A7%D9%84%D8%B9%D8%B3%D9%84%D9%8A%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA" target="_blank" rel="noopener">
+          اطلب عبر واتساب
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>تواصل معنا</span>
+        <h2>نسعد بخدمتك وتجهيز طلبك</h2>
+        <p>سواء كنت تبغى تطلب لنفسك أو تهدي شخص غالي، ارسل لنا وسنرد عليك بأسرع وقت.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3>معلومات التواصل</h3>
+          <p>نحن قريبون منك دائماً. اسأل عن الأنواع المتوفرة، الأسعار، أو خيارات الهدايا.</p>
+
+          <ul class="contact-list">
+            <li>
+              <div class="c-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M22 16.9V19.9C22 20.5 21.5 21 20.9 21C11 20.5 3.5 13 3 3.1C3 2.5 3.5 2 4.1 2H7.1C7.6 2 8.1 2.4 8.1 2.9C8.3 4.3 8.7 5.6 9.3 6.8C9.5 7.2 9.4 7.7 9.1 8L7.8 9.3C9.4 12.1 11.9 14.6 14.7 16.2L16 14.9C16.3 14.6 16.8 14.5 17.2 14.7C18.4 15.3 19.7 15.7 21.1 15.9C21.6 15.9 22 16.4 22 16.9Z" stroke="currentColor" stroke-width="1.8"/></svg>
+              </div>
+              <div>
+                <strong>الهاتف</strong>
+                <a href="tel:+966500000000" dir="ltr">+966 50 000 0000</a>
+              </div>
+            </li>
+            <li>
+              <div class="c-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M21 10C21 16 12 22 12 22C12 22 3 16 3 10C3 5.02944 7.02944 1 12 1C16.9706 1 21 5.02944 21 10Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="1.8"/></svg>
+              </div>
+              <div>
+                <strong>الموقع</strong>
+                <span>الرياض، المملكة العربية السعودية<br><small style="color:#8a7863;">(التوصيل متاح لمختلف المناطق)</small></span>
+              </div>
+            </li>
+            <li>
+              <div class="c-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 4H20V20H4V4Z" stroke="currentColor" stroke-width="1.8"/><path d="M22 6L12 13L2 6" stroke="currentColor" stroke-width="1.8"/></svg>
+              </div>
+              <div>
+                <strong>البريد الإلكتروني</strong>
+                <a href="mailto:hello@albaytalasali.sa">hello@albaytalasali.sa</a>
+              </div>
+            </li>
+          </ul>
+
+          <a class="whatsapp-btn" href="https://wa.me/966500000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%20%D8%A7%D9%84%D8%B9%D8%B3%D9%84%D9%8A%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.2-.6-.5-1.1-1.1-1.5-1.8-.1-.2-.1-.4.1-.5l.6-.7c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-.9-2.1c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7.7.3 1.3.5 1.8.7.8.2 1.5.2 2 .1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+            تواصل مباشر عبر واتساب
+          </a>
+
+          <div class="working-hours">
+            <h4>أوقات الاستقبال</h4>
+            <div class="hours-row"><span>السبت - الخميس</span><span>9:00 صباحاً - 10:00 مساءً</span></div>
+            <div class="hours-row"><span>الجمعة</span><span>4:00 عصراً - 10:00 مساءً</span></div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap reveal">
+          <h3>أرسل طلبك أو استفسارك</h3>
+          <p>املأ البيانات التالية وسنتواصل معك لتأكيد الطلب أو تقديم الاستشارة المناسبة.</p>
+
+          <form id="contactForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">الاسم الكامل</label>
+                <input type="text" id="name" name="name" placeholder="مثال: محمد أحمد" required>
+              </div>
+              <div class="field">
+                <label for="phone">رقم الجوال</label>
+                <input type="tel" id="phone" name="phone" placeholder="05xxxxxxxx" required>
+              </div>
+              <div class="field">
+                <label for="product">المنتج المطلوب</label>
+                <select id="product" name="product">
+                  <option value="">اختر المنتج (اختياري)</option>
+                  <option value="عسل السدر الفاخر">عسل السدر الفاخر</option>
+                  <option value="عسل الطلح الطبيعي">عسل الطلح الطبيعي</option>
+                  <option value="عسل زهور برية">عسل زهور برية</option>
+                  <option value="شمع العسل الطبيعي">شمع العسل الطبيعي</option>
+                  <option value="باقة هدايا">باقة هدايا</option>
+                  <option value="استشارة لاختيار النوع">استشارة لاختيار النوع</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="city">المدينة</label>
+                <input type="text" id="city" name="city" placeholder="مثال: الرياض">
+              </div>
+              <div class="field full">
+                <label for="message">رسالتك</label>
+                <textarea id="message" name="message" placeholder="اكتب تفاصيل طلبك أو استفسارك هنا..." required></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">إرسال الطلب</button>
+              <span class="form-note">* هذا نموذج تواصل شكلي للعرض، وسيتم تجهيز رسالة واتساب لك مباشرة.</span>
+            </div>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home" aria-label="البيت العسلي">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 10C32 10 22 18 22 28C22 36.5 27.2 42 32 46C36.8 42 42 36.5 42 28C42 18 32 10 32 10Z" fill="#7A4310"/>
+                <path d="M32 16C32 16 26 22 26 28.5C26 33.8 28.8 37.5 32 40.5C35.2 37.5 38 33.8 38 28.5C38 22 32 16 32 16Z" fill="#F6D36A"/>
+                <path d="M20 44H44" stroke="#7A4310" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M24 49H40" stroke="#7A4310" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M29 28C29 26.3 30.3 25 32 25C33.7 25 35 26.3 35 28C35 30.2 32 33 32 33C32 33 29 30.2 29 28Z" fill="#D98A2B"/>
+              </svg>
+            </div>
+            <div class="brand-name">
+              <strong>البيت العسلي</strong>
+              <span>عسل طبيعي أصيل</span>
+            </div>
+          </a>
+          <p>نقدّم عسلًا طبيعيًا مختارًا بعناية من مناحل موثوقة، لنضع على مائدتك جودة تشعر بها وثقة تعتمد عليها.</p>
+          <div class="socials" aria-label="روابط التواصل الاجتماعي">
+            <a href="https://wa.me/966500000000" target="_blank" rel="noopener" aria-label="واتساب">
+              <svg viewBox="0 0 24 24"><path d="M17.5 14.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.2-.6-.5-1.1-1.1-1.5-1.8-.1-.2-.1-.4.1-.5l.6-.7c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-.9-2.1c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7.7.3 1.3.5 1.8.7.8.2 1.5.2 2 .1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="انستغرام">
+              <svg viewBox="0 0 24 24"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm0 2h10c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3zm11 1.5a1 1 0 100 2 1 1 0 000-2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
+            </a>
+            <a href="https://x.com/" target="_blank" rel="noopener" aria-label="إكس">
+              <svg viewBox="0 0 24 24"><path d="M18.3 2H21l-5.9 6.7L22 22h-5.4l-4.2-5.5L7.5 22H4.8l6.3-7.2L2 2h5.5l3.8 5L18.3 2zm-1.9 18h1.5L6.7 3.9H5.1L16.4 20z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>روابط سريعة</h4>
+          <ul class="footer-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#products">منتجاتنا</a></li>
+            <li><a href="#gallery">المعرض</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>منتجاتنا</h4>
+          <ul class="footer-links">
+            <li><a href="#products">عسل السدر الفاخر</a></li>
+            <li><a href="#products">عسل الطلح الطبيعي</a></li>
+            <li><a href="#products">عسل زهور برية</a></li>
+            <li><a href="#products">شمع العسل الطبيعي</a></li>
+            <li><a href="#contact">باقات الهدايا</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>تواصل معنا</h4>
+          <ul class="footer-links footer-contact">
+            <li><span>الهاتف:</span> <a href="tel:+966500000000" dir="ltr">+966 50 000 0000</a></li>
+            <li><span>واتساب:</span> <a href="https://wa.me/966500000000" target="_blank" rel="noopener">مراسلة مباشرة</a></li>
+            <li><span>البريد:</span> <a href="mailto:hello@albaytalasali.sa">hello@albaytalasali.sa</a></li>
+            <li><span>الموقع:</span> <span>الرياض - السعودية</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© <span id="year"></span> البيت العسلي. جميع الحقوق محفوظة.</div>
+        <div>صُنع بعناية ليقدّم طعم الطبيعة كما هو.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="float-whatsapp" href="https://wa.me/966500000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%20%D8%A7%D9%84%D8%B9%D8%B3%D9%84%D9%8A%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%D9%83%D9%85" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.2-.6-.5-1.1-1.1-1.5-1.8-.1-.2-.1-.4.1-.5l.6-.7c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-.9-2.1c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7.7.3 1.3.5 1.8.7.8.2 1.5.2 2 .1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+  </a>
+
+  <script>
+    // Mobile menu toggle
+    (function () {
+      const toggle = document.getElementById('menuToggle');
+      const nav = document.getElementById('mainNav');
+      if (!toggle || !nav) return;
+
+      toggle.addEventListener('click', function () {
+        const isOpen = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'إغلاق القائمة' : 'فتح القائمة');
+      });
+
+      // Close menu when clicking a link
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          nav.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'فتح القائمة');
+        });
+      });
+
+      // Close menu on outside click
+      document.addEventListener('click', function (e) {
+        if (!nav.classList.contains('open')) return;
+        if (nav.contains(e.target) || toggle.contains(e.target)) return;
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'فتح القائمة');
+      });
+    })();
+
+    // Smooth scroll enhancement for older browsers + header offset
+    (function () {
+      const header = document.getElementById('header');
+      function getOffset() {
+        return header ? header.offsetHeight + 16 : 90;
+      }
+      document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (e) {
+          const targetId = this.getAttribute('href');
+          if (!targetId || targetId === '#') return;
+          const target = document.querySelector(targetId);
+          if (!target) return;
+          e.preventDefault();
+          const top = target.getBoundingClientRect().top + window.pageYOffset - getOffset();
+          window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+          history.pushState(null, '', targetId);
+        });
+      });
+    })();
+
+    // Product quick-select into form
+    (function () {
+      const productSelect = document.getElementById('product');
+      const message = document.getElementById('message');
+      document.querySelectorAll('[data-product]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          const name = this.getAttribute('data-product');
+          if (productSelect && name) {
+            productSelect.value = name;
+          }
+          if (message && name && !message.value.trim()) {
+            message.value = 'مرحباً، أرغب في طلب ' + name + '. أرجو تزويدي بالتفاصيل المتاحة وطرق التوصيل.';
+          }
+        });
+      });
+    })();
+
+    // Contact form (demo) -> opens WhatsApp with composed message
+    (function () {
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const product = document.getElementById('product').value.trim();
+        const city = document.getElementById('city').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        if (!name || !phone || !message) {
+          status.textContent = 'فضلاً أكمل الحقول المطلوبة (الاسم، رقم الجوال، والرسالة) لنتمكن من خدمتك.';
+          status.style.display = 'block';
+          status.style.background = '#fff6ef';
+          status.style.color = '#8a3f1a';
+          status.style.borderColor = '#f0d4c2';
+          return;
+        }
+
+        const lines = [
+          'مرحباً البيت العسلي،',
+          'الاسم: ' + name,
+          'الجوال: ' + phone,
+          product ? 'المنتج: ' + product : null,
+          city ? 'المدينة: ' + city : null,
+          'الرسالة: ' + message
+        ].filter(Boolean);
+
+        const text = encodeURIComponent(lines.join('\n'));
+        const waUrl = 'https://wa.me/966500000000?text=' + text;
+
+        status.textContent = 'تم تجهيز رسالتك بنجاح! سيتم فتح واتساب الآن لإرسال الطلب.';
+        status.style.display = 'block';
+        status.style.background = '#eef9f2';
+        status.style.color = '#236845';
+        status.style.borderColor = '#cfe8d8';
+
+        window.open(waUrl, '_blank');
+        form.reset();
+      });
+    })();
+
+    // Reveal on scroll
+    (function () {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+      items.forEach(function (el) { observer.observe(el); });
+    })();
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
