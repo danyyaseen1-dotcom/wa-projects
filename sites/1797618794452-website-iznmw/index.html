@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مشاريعنا - نبني أفكاراً تتحول إلى واقع ملموس. استعرض أحدث مشاريعنا في التقنية والتصميم والحلول الرقمية.">
+  <title>مشاريعنا | نحو مستقبل أفضل</title>
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --bg-alt: #eef2f7;
+      --surface: #ffffff;
+      --surface-2: #f9fafc;
+      --primary: #0f766e;
+      --primary-dark: #0b5f59;
+      --primary-light: #ccfbf1;
+      --accent: #f59e0b;
+      --text: #1f2937;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.12);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Sans Arabic", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 1000;
+      background: rgba(247, 248, 251, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    .header.scrolled {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom-color: var(--border);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--primary) 0%, #14b8a6 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.2rem;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.96rem;
+      transition: var(--transition);
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 10px 22px !important;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.2);
+    }
+
+    .nav-cta:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: var(--transition);
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 140px 0 80px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #f0fdfa 0%, var(--bg) 100%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      left: -120px;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.18) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -80px;
+      right: 10%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid #d1fae5;
+      color: var(--primary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.06);
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15); }
+      50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.08); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      line-height: 1.35;
+      color: #0f172a;
+      margin-bottom: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 .highlight {
+      color: var(--primary);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero h1 .highlight::after {
+      content: "";
+      position: absolute;
+      bottom: 8px;
+      right: 0;
+      left: 0;
+      height: 10px;
+      background: rgba(20, 184, 166, 0.15);
+      border-radius: 4px;
+      z-index: -1;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 32px;
+      line-height: 2;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(15, 118, 110, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(15, 118, 110, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: #d1d5db;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .btn-arrow {
+      transition: transform var(--transition);
+      display: inline-block;
+    }
+
+    .btn:hover .btn-arrow {
+      transform: translateX(-4px);
+    }
+
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .trust-avatars {
+      display: flex;
+      align-items: center;
+    }
+
+    .trust-avatars span {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 3px solid #f0fdfa;
+      margin-left: -10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .trust-avatars span:first-child { margin-left: 0; background: #0f766e; }
+    .trust-avatars span:nth-child(2) { background: #14b8a6; }
+    .trust-avatars span:nth-child(3) { background: #f59e0b; }
+    .trust-avatars span:nth-child(4) { background: #64748b; }
+
+    /* Hero Visual */
+    .hero-visual {
+      position: relative;
+    }
+
+    .visual-card {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255,255,255,0.8);
+      position: relative;
+    }
+
+    .visual-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .visual-title {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 1.05rem;
+    }
+
+    .visual-badge {
+      background: #ecfdf5;
+      color: #059669;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .project-preview-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .preview-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg);
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .preview-item:hover {
+      background: #f0fdfa;
+      border-color: #ccfbf1;
+      transform: translateX(-4px);
+    }
+
+    .preview-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .preview-icon.teal { background: #ccfbf1; }
+    .preview-icon.amber { background: #fef3c7; }
+    .preview-icon.blue { background: #dbeafe; }
+    .preview-icon.rose { background: #ffe4e6; }
+
+    .preview-info h4 {
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .preview-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .preview-status {
+      margin-right: auto;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-done { background: #ecfdf5; color: #059669; }
+    .status-progress { background: #fffbeb; color: #d97706; }
+
+    .floating-card {
+      position: absolute;
+      background: #fff;
+      padding: 14px 18px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+      animation: float 5s ease-in-out infinite;
+      border: 1px solid var(--border);
+    }
+
+    .floating-card.card-a {
+      top: -18px;
+      left: -10px;
+      animation-delay: 0s;
+    }
+
+    .floating-card.card-b {
+      bottom: 30px;
+      left: -25px;
+      animation-delay: 1.5s;
+    }
+
+    .floating-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Stats */
+    .stats {
+      padding: 10px 0 40px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      background: var(--surface);
+      padding: 32px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 10px;
+      position: relative;
+    }
+
+    .stat-item:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 20%;
+      bottom: 20%;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    /* Section shared */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 50px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: #0f172a;
+      margin-bottom: 16px;
+      line-height: 1.4;
+      font-weight: 800;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.9;
+    }
+
+    /* About / Features */
+    .about {
+      background: var(--surface);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .feature-card {
+      background: var(--bg);
+      padding: 32px 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: #99f6e4;
+      background: #fff;
+    }
+
+    .feature-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+
+    .feature-icon.teal { background: #ccfbf1; }
+    .feature-icon.amber { background: #fef3c7; }
+    .feature-icon.blue { background: #dbeafe; }
+
+    .feature-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.9;
+    }
+
+    /* Projects */
+    .projects {
+      background: var(--bg);
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover {
+      color: var(--primary);
+      border-color: #99f6e4;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.2);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .project-card.hide {
+      display: none;
+    }
+
+    .project-thumb {
+      height: 200px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .project-thumb .thumb-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.15;
+      background-image: radial-gradient(circle at 2px 2px, currentColor 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    .project-thumb .thumb-icon {
+      width: 84px;
+      height: 84px;
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(4px);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      border: 1px solid rgba(255,255,255,0.35);
+      position: relative;
+      z-index: 1;
+      transition: var(--transition);
+    }
+
+    .project-card:hover .thumb-icon {
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    .thumb-teal { background: linear-gradient(135deg, #0f766e 0%, #2dd4bf 100%); color: #fff; }
+    .thumb-amber { background: linear-gradient(135deg, #d97706 0%, #fbbf24 100%); color: #fff; }
+    .thumb-blue { background: linear-gradient(135deg, #2563eb 0%, #60a5fa 100%); color: #fff; }
+    .thumb-rose { background: linear-gradient(135deg, #e11d48 0%, #fb7185 100%); color: #fff; }
+    .thumb-violet { background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%); color: #fff; }
+    .thumb-slate { background: linear-gradient(135deg, #334155 0%, #64748b 100%); color: #fff; }
+
+    .project-category-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.95);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      z-index: 2;
+    }
+
+    .project-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .project-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .project-status.completed { background: #ecfdf5; color: #059669; }
+    .project-status.in-progress { background: #fffbeb; color: #d97706; }
+    .project-status.planned { background: #eff6ff; color: #2563eb; }
+
+    .project-year {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .project-body h3 {
+      font-size: 1.2rem;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    .project-body p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      line-height: 1.9;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .project-tags span {
+      background: #f3f4f6;
+      color: #4b5563;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* Process */
+    .process {
+      background: var(--surface);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+
+    .process-grid::before {
+      content: "";
+      position: absolute;
+      top: 42px;
+      right: 12%;
+      left: 12%;
+      height: 2px;
+      background: linear-gradient(to left, #ccfbf1, #99f6e4, #ccfbf1);
+      z-index: 0;
+    }
+
+    .process-step {
+      text-align: center;
+      padding: 10px 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-num {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+      background: var(--surface);
+      border: 2px solid #99f6e4;
+      color: var(--primary);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.08);
+    }
+
+    .process-step h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .process-step p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.9;
+      max-width: 260px;
+      margin: 0 auto;
+    }
+
+    /* CTA */
+    .cta {
+      padding: 40px 0 90px;
+      background: var(--surface);
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 50%, #134e4a 100%);
+      color: #fff;
+      padding: 60px 40px;
+      border-radius: 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 118, 110, 0.25);
+    }
+
+    .cta-box::before,
+    .cta-box::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      pointer-events: none;
+    }
+
+    .cta-box::before {
+      width: 300px;
+      height: 300px;
+      top: -100px;
+      right: -60px;
+    }
+
+    .cta-box::after {
+      width: 220px;
+      height: 220px;
+      bottom: -80px;
+      left: 10%;
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .cta-box p {
+      color: #ccfbf1;
+      font-size: 1.05rem;
+      margin-bottom: 30px;
+      line-height: 1.9;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .btn-white:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.15);
+      background: #f0fdfa;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255,255,255,0.4);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.8);
+    }
+
+    /* Footer */
+    .footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 60px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-brand .logo {
+      color: #fff;
+      margin-bottom: 18px;
+      display: inline-flex;
+    }
+
+    .footer-brand p {
+      color: #94a3b8;
+      line-height: 1.9;
+      font-size: 0.95rem;
+      max-width: 320px;
+    }
+
+    .footer-col h4 {
+      color: #fff;
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: #94a3b8;
+      transition: var(--transition);
+      font-size: 0.94rem;
+    }
+
+    .footer-links a:hover {
+      color: #5eead4;
+      padding-right: 4px;
+    }
+
+    .footer-contact li {
+      color: #94a3b8;
+      font-size: 0.94rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.8;
+    }
+
+    .footer-contact .contact-icon {
+      color: #5eead4;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 0 30px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .social-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    /* Scroll to top */
+    .scroll-top {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      width: 48px;
+      height: 48px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 10px 25px rgba(15, 118, 110, 0.3);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: var(--transition);
+      z-index: 999;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .scroll-top:hover {
+      background: var(--primary-dark);
+      transform: translateY(-4px);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .hero-visual {
+        max-width: 680px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .floating-card.card-b {
+        left: -5px;
+      }
+      .features-grid,
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 4%;
+        left: 4%;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        box-shadow: var(--shadow);
+        display: none;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .nav-links a {
+        padding: 12px 10px;
+        display: block;
+      }
+      .nav-cta {
+        text-align: center;
+        margin-top: 6px;
+      }
+      .hero {
+        padding: 120px 0 60px;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        padding: 24px 16px;
+      }
+      .stat-item:not(:last-child)::before {
+        display: none;
+      }
+      .features-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+      .process-grid::before {
+        display: none;
+      }
+      .cta-box {
+        padding: 45px 24px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .floating-card {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn {
+        justify-content: center;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .stat-number {
+        font-size: 1.8rem;
+      }
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+      .visual-card {
+        padding: 20px;
+      }
+      .preview-status {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container">
+      <nav class="nav">
+        <a href="#home" class="logo" aria-label="الصفحة الرئيسية">
+          <span class="logo-mark">م</span>
+          <span>مشاريعنا</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+          <li><a href="#about" class="nav-link">من نحن</a></li>
+          <li><a href="#projects" class="nav-link">مشاريعنا</a></li>
+          <li><a href="#process" class="nav-link">كيف نعمل</a></li>
+          <li><a href="#contact" class="nav-link nav-cta">تواصل معنا</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            نحوّل الأفكار إلى إنجازات
+          </div>
+          <h1>نبني <span class="highlight">مشاريع</span> تُحدث فرقاً حقيقياً</h1>
+          <p>
+            نحن فريق شغوف بتحويل الأفكار الطموحة إلى مشاريع عملية وناجحة. نعمل بإتقان واهتمام بالتفاصيل لنقدّم حلولاً تلبي الاحتياجات وتترك أثراً إيجابياً مستداماً.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              استعرض مشاريعنا
+              <span class="btn-arrow">←</span>
+            </a>
+            <a href="#about" class="btn btn-outline">تعرّف علينا</a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-avatars" aria-hidden="true">
+              <span>أ</span>
+              <span>م</span>
+              <span>س</span>
+              <span>+</span>
+            </div>
+            <span>ثقة وشراكات مبنية على الجودة والالتزام</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="visual-card">
+            <div class="visual-header">
+              <span class="visual-title">نظرة على أعمالنا</span>
+              <span class="visual-badge">● مشاريع نشطة</span>
+            </div>
+            <div class="project-preview-list">
+              <div class="preview-item">
+                <div class="preview-icon teal">🛒</div>
+                <div class="preview-info">
+                  <h4>منصة متجر إلكتروني</h4>
+                  <p>تجربة تسوّق سهلة وسريعة</p>
+                </div>
+                <span class="preview-status status-done">مكتمل</span>
+              </div>
+              <div class="preview-item">
+                <div class="preview-icon amber">📱</div>
+                <div class="preview-info">
+                  <h4>تطبيق خدمات ذكية</h4>
+                  <p>حلول يومية في متناول اليد</p>
+                </div>
+                <span class="preview-status status-progress">قيد التنفيذ</span>
+              </div>
+              <div class="preview-item">
+                <div class="preview-icon blue">📊</div>
+                <div class="preview-info">
+                  <h4>لوحة تحكم تحليلية</h4>
+                  <p>قرارات أدق بناءً على البيانات</p>
+                </div>
+                <span class="preview-status status-done">مكتمل</span>
+              </div>
+              <div class="preview-item">
+                <div class="preview-icon rose">🎓</div>
+                <div class="preview-info">
+                  <h4>منصة تعليمية تفاعلية</h4>
+                  <p>تعلّم ممتع ومتاح للجميع</p>
+                </div>
+                <span class="preview-status status-progress">قيد التنفيذ</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-card card-a">
+            <div class="floating-icon" style="background:#ecfdf5;">✨</div>
+            <span>جودة في كل تفصيل</span>
+          </div>
+          <div class="floating-card card-b">
+            <div class="floating-icon" style="background:#fffbeb;">🚀</div>
+            <span>+15 مشروع منجز</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="container">
+      <div class="stats-grid reveal">
+        <div class="stat-item">
+          <div class="stat-number" data-target="15">0</div>
+          <div class="stat-label">مشروع منجز</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="8">0</div>
+          <div class="stat-label">عملاء سعداء</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="4">0</div>
+          <div class="stat-label">مجالات عمل</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="100">0</div>
+          <div class="stat-label">٪ التزام بالجودة</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About / Features -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">من نحن</span>
+        <h2>نؤمن أن كل فكرة تستحق أن تُنفّذ بإتقان</h2>
+        <p>نجمع بين الإبداع والتخطيط والتنفيذ لنقدّم مشاريع عملية تلبي الطموحات وتحقق نتائج ملموسة.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon teal">🎯</div>
+          <h3>رؤية واضحة</h3>
+          <p>نبدأ بفهم الهدف بعمق، ثم نضع خطة واضحة تضمن سير المشروع بثبات من الفكرة حتى الإطلاق.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon amber">⚡</div>
+          <h3>تنفيذ احترافي</h3>
+          <p>نحرص على جودة التنفيذ وسرعة الإنجاز مع الاهتمام بأدق التفاصيل التي تصنع الفرق.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon blue">🤝</div>
+          <h3>شراكة حقيقية</h3>
+          <p>نعمل مع عملائنا كشركاء نجاح، ونبني علاقة قائمة على الثقة والوضوح والتواصل المستمر.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">أعمالنا</span>
+        <h2>مشاريع نفخر بها</h2>
+        <p>مجموعة مختارة من المشاريع التي عملنا عليها بشغف، تجمع بين الفكرة الذكية والتنفيذ المتقن.</p>
+      </div>
+
+      <div class="filters reveal" id="filters">
+        <button class="filter-btn active" data-filter="all">الكل</button>
+        <button class="filter-btn" data-filter="web">مواقع ويب</button>
+        <button class="filter-btn" data-filter="app">تطبيقات</button>
+        <button class="filter-btn" data-filter="design">تصميم وهوية</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Project 1 -->
+        <article class="project-card reveal" data-category="web">
+          <div class="project-thumb thumb-teal">
+            <div class="thumb-pattern"></div>
+            <span class="project-category-badge">موقع ويب</span>
+            <div class="thumb-icon">🛒</div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-status completed">مكتمل</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3>منصة متجر إلكتروني</h3>
+            <p>منصة متكاملة للتجارة الإلكترونية توفّر تجربة شراء سلسة، مع إدارة سهلة للمنتجات والطلبات.</p>
+            <div class="project-tags">
+              <span>تجارة إلكترونية</span>
+              <span>واجهة سهلة</span>
+              <span>دفع آمن</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card reveal" data-category="app">
+          <div class="project-thumb thumb-amber">
+            <div class="thumb-pattern"></div>
+            <span class="project-category-badge">تطبيق</span>
+            <div class="thumb-icon">📱</div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-status in-progress">قيد التنفيذ</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3>تطبيق خدمات ذكية</h3>
+            <p>تطبيق يربط المستخدمين بمقدمي الخدمات بسهولة، مع نظام حجز وتتبع وتقييمات موثوقة.</p>
+            <div class="project-tags">
+              <span>خدمات</span>
+              <span>حجز سريع</span>
+              <span>تجربة مستخدم</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card reveal" data-category="web">
+          <div class="project-thumb thumb-blue">
+            <div class="thumb-pattern"></div>
+            <span class="project-category-badge">موقع ويب</span>
+            <div class="thumb-icon">📊</div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-status completed">مكتمل</span>
+              <span class="project-year">2025</span>
+            </div>
+            <h3>لوحة تحكم تحليلية</h3>
+            <p>لوحة معلومات تفاعلية تساعد على متابعة الأداء واتخاذ قرارات مبنية على بيانات واضحة ودقيقة.</p>
+            <div class="project-tags">
+              <span>تحليلات</span>
+              <span>تقارير</span>
+              <span>إدارة</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card reveal" data-category="design">
+          <div class="project-thumb thumb-rose">
+            <div class="thumb-pattern"></div>
+            <span class="project-category-badge">تصميم وهوية</span>
+            <div class="thumb-icon">🎨</div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-status completed">مكتمل</span>
+              <span class="project-year">2025</span>
+            </div>
+            <h3>هوية علامة تجارية</h3>
+            <p>تصميم هوية بصرية متكاملة تعكس شخصية العلامة وتمنحها حضوراً مميزاً وثابتاً عبر جميع المنصات.</p>
+            <div class="project-tags">
+              <span>شعار</span>
+              <span>هوية بصرية</span>
+              <span>دليل استخدام</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="project-card reveal" data-category="web">
+          <div class="project-thumb thumb-violet">
+            <div class="thumb-pattern"></div>
+            <span class="project-category-badge">موقع ويب</span>
+            <div class="thumb-icon">🎓</div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-status in-progress">قيد التنفيذ</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3>منصة تعليمية تفاعلية</h3>
+            <p>منصة تعليمية تجمع بين المحتوى المنظم والتجربة التفاعلية لتسهيل التعلم ومتابعة التقدم.</p>
+            <div class="project-tags">
+              <span>تعليم</span>
+              <span>دورات</span>
+              <span>تفاعل</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 6 -->
+        <article class="project-card reveal" data-category="app">
+          <div class="project-thumb thumb-slate">
+            <div class="thumb-pattern"></div>
+            <span class="project-category-badge">تطبيق</span>
+            <div class="thumb-icon">✅</div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-status planned">مخطط له</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3>تطبيق إدارة المهام</h3>
+            <p>أداة عملية لتنظيم المهام اليومية والمشاريع الجماعية مع تنبيهات ذكية وواجهة بسيطة وواضحة.</p>
+            <div class="project-tags">
+              <span>إنتاجية</span>
+              <span>تنظيم</span>
+              <span>فرق عمل</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="process" id="process">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">كيف نعمل</span>
+        <h2>خطوات بسيطة… ونتائج مميزة</h2>
+        <p>نتّبع منهجية واضحة تضمن تحويل الفكرة إلى مشروع ناجح بأعلى جودة.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step reveal">
+          <div class="step-num">1</div>
+          <h3>نستمع للفكرة</h3>
+          <p>نفهم احتياجك وأهدافك لنضع الأساس الصحيح للمشروع.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">2</div>
+          <h3>نخطط بعناية</h3>
+          <p>نجهّز خطة عمل واضحة تشمل المراحل والميزات والأولويات.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">3</div>
+          <h3>ننفّذ بإتقان</h3>
+          <p>نحوّل الخطة إلى منتج حقيقي مع اهتمام بالتفاصيل والجودة.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">4</div>
+          <h3>نطلق ونتابع</h3>
+          <p>نسلّم المشروع ونتابع الأداء لضمان أفضل نتيجة ممكنة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Contact -->
+  <section class="cta" id="contact">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div class="cta-content">
+          <h2>عندك فكرة مشروع؟ خلّنا نحولها لواقع</h2>
+          <p>سواء كانت فكرة بسيطة أو مشروعاً متكاملاً، نحن جاهزون نساعدك في التخطيط والتنفيذ بأفضل صورة.</p>
+          <div class="cta-actions">
+            <a href="#" class="btn btn-white" id="contactBtn">
+              ابدأ مشروعك الآن
+              <span class="btn-arrow">←</span>
+            </a>
+            <a href="#projects" class="btn btn-ghost">شاهد أعمالنا</a>
+          </div>
+          <p id="contactNote" style="margin-top: 18px; margin-bottom: 0; font-size: 0.9rem; color: #a7f3d0; min-height: 1.6em;"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            <span class="logo-mark">م</span>
+            <span>مشاريعنا</span>
+          </a>
+          <p>نصنع مشاريع ملهمة تجمع بين الفكرة الجميلة والتنفيذ الاحترافي، لنترك أثراً يدوم.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>روابط سريعة</h4>
+          <ul class="footer-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#projects">مشاريعنا</a></li>
+            <li><a href="#process">كيف نعمل</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>مجالاتنا</h4>
+          <ul class="footer-links">
+            <li><a href="#projects" data-footer-filter="web">مواقع ويب</a></li>
+            <li><a href="#projects" data-footer-filter="app">تطبيقات</a></li>
+            <li><a href="#projects" data-footer-filter="design">تصميم وهوية</a></li>
+            <li><a href="#contact">استشارة مشروع</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>تواصل معنا</h4>
+          <ul class="footer-links footer-contact">
+            <li><span class="contact-icon">📍</span><span>نعمل بشغف من أي مكان</span></li>
+            <li><span class="contact-icon">✉️</span><span>hello@ourprojects.sa</span></li>
+            <li><span class="contact-icon">⏰</span><span>الأحد - الخميس: 9 ص - 6 م</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> مشاريعنا. جميع الحقوق محفوظة.</p>
+        <div class="footer-social">
+          <button class="social-btn" aria-label="تويتر" data-social="تويتر">X</button>
+          <button class="social-btn" aria-label="انستغرام" data-social="انستغرام">in</button>
+          <button class="social-btn" aria-label="لينكدإن" data-social="لينكدإن">Li</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" aria-label="العودة للأعلى">↑</button>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Header scroll effect
+      const header = document.getElementById('header');
+      const scrollTopBtn = document.getElementById('scrollTop');
+
+      function handleScroll() {
+        const scrolled = window.scrollY > 20;
+        header.classList.toggle('scrolled', scrolled);
+        scrollTopBtn.classList.toggle('visible', window.scrollY > 500);
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // Mobile menu
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+
+      menuToggle.addEventListener('click', function () {
+        const isOpen = navLinks.classList.toggle('open');
+        menuToggle.classList.toggle('active', isOpen);
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'إغلاق القائمة' : 'فتح القائمة');
+      });
+
+      // Close menu when clicking a link
+      navLinks.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          navLinks.classList.remove('open');
+          menuToggle.classList.remove('active');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-label', 'فتح القائمة');
+        });
+      });
+
+      // Close menu when clicking outside
+      document.addEventListener('click', function (e) {
+        if (!header.contains(e.target) && navLinks.classList.contains('open')) {
+          navLinks.classList.remove('open');
+          menuToggle.classList.remove('active');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Scroll to top
+      scrollTopBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Active nav link on scroll
+      const sections = document.querySelectorAll('section[id]');
+      const navItems = document.querySelectorAll('.nav-link:not(.nav-cta)');
+
+      function updateActiveLink() {
+        let currentId = '';
+        const offset = 140;
+        sections.forEach(function (section) {
+          const top = section.offsetTop - offset;
+          const bottom = top + section.offsetHeight;
+          if (window.scrollY >= top && window.scrollY < bottom) {
+            currentId = section.getAttribute('id');
+          }
+        });
+        navItems.forEach(function (link) {
+          const href = link.getAttribute('href');
+          link.classList.toggle('active', href === '#' + currentId);
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveLink, { passive: true });
+      updateActiveLink();
+
+      // Project filtering
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      function applyFilter(filter) {
+        filterButtons.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-filter') === filter);
+        });
+
+        projectCards.forEach(function (card) {
+          const category = card.getAttribute('data-category');
+          const match = filter === 'all' || category === filter;
+          card.classList.toggle('hide', !match);
+        });
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyFilter(btn.getAttribute('data-filter'));
+        });
+      });
+
+      // Footer category links also filter projects
+      document.querySelectorAll('[data-footer-filter]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          const filter = this.getAttribute('data-footer-filter');
+          applyFilter(filter);
+        });
+      });
+
+      // Reveal on scroll
+      const revealElements = document.querySelectorAll('.reveal');
+
+      function revealOnScroll() {
+        const windowHeight = window.innerHeight;
+        revealElements.forEach(function (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < windowHeight - 60) {
+            el.classList.add('visible');
+          }
+        });
+      }
+
+      // Use IntersectionObserver when available
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        revealElements.forEach(function (el) { observer.observe(el); });
+      } else {
+        window.addEventListener('scroll', revealOnScroll, { passive: true });
+        revealOnScroll();
+      }
+
+      // Animated counters
+      const counters = document.querySelectorAll('.stat-number[data-target]');
+      let countersDone = false;
+
+      function animateCounters() {
+        if (countersDone) return;
+        const statsSection = document.querySelector('.stats');
+        if (!statsSection) return;
+        const rect = statsSection.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 40) {
+          countersDone = true;
+          counters.forEach(function (counter) {
+            const target = parseInt(counter.getAttribute('data-target'), 10);
+            const duration = 1600;
+            const start = performance.now();
+
+            function update(now) {
+              const progress = Math.min((now - start) / duration, 1);
+              // Ease out
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const value = Math.floor(eased * target);
+              counter.textContent = value + (target === 100 ? '٪' : '+');
+              if (progress < 1) {
+                requestAnimationFrame(update);
+              } else {
+                counter.textContent = target + (target === 100 ? '٪' : '+');
+              }
+            }
+            requestAnimationFrame(update);
+          });
+        }
+      }
+
+      window.addEventListener('scroll', animateCounters, { passive: true });
+      animateCounters();
+
+      // Contact button friendly message
+      const contactBtn = document.getElementById('contactBtn');
+      const contactNote = document.getElementById('contactNote');
+      contactBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        contactNote.textContent = 'يسعدنا تواصلك! راسلنا على: hello@ourprojects.sa وسنعود إليك قريباً.';
+        contactNote.style.opacity = '1';
+      });
+
+      // Social buttons (placeholder interaction, no external links)
+      document.querySelectorAll('.social-btn[data-social]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const name = btn.getAttribute('data-social');
+          contactNote.textContent = 'حساباتنا على ' + name + ' قريباً. تابعنا هنا!';
+          document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      // Footer year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Smooth scroll for internal anchors (fallback enhancement)
+      document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (e) {
+          const targetId = this.getAttribute('href');
+          if (!targetId || targetId === '#') return;
+          const target = document.querySelector(targetId);
+          if (target) {
+            e.preventDefault();
+            const headerHeight = header.offsetHeight;
+            const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 10;
+            window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
