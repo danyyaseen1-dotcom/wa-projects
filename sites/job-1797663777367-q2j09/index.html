@@ -1,0 +1,3006 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="نوفا ستوديو - وكالة رقمية متكاملة تصمم وتبني تجارب رقمية استثنائية تساعد علامتك على النمو.">
+  <title>نوفا ستوديو | وكالة رقمية متكاملة</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121936;
+      --bg-card: #151d3b;
+      --bg-card-2: #18224a;
+      --primary: #7c5cff;
+      --primary-2: #9b7dff;
+      --accent: #2dd4bf;
+      --accent-2: #f59e0b;
+      --text: #f5f7ff;
+      --muted: #b8c0dd;
+      --line: rgba(255,255,255,0.08);
+      --line-strong: rgba(255,255,255,0.16);
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --transition: 0.3s cubic-bezier(.4,0,.2,1);
+      --container: 1200px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Sans Arabic", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    input, textarea, select {
+      font: inherit; color: inherit; background: transparent; border: none; outline: none;
+    }
+    ul { list-style: none; }
+
+    /* Utilities */
+    .container {
+      width: min(100% - 48px, var(--container));
+      margin-inline: auto;
+    }
+    .section {
+      padding: 96px 0;
+      position: relative;
+    }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+    .section-label::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      border-radius: 2px;
+    }
+    .section-title {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.35;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+    .section-title span {
+      background: linear-gradient(135deg, var(--primary-2), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .section-desc {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 1.05rem;
+    }
+    .section-head {
+      margin-bottom: 52px;
+    }
+    .section-head.center {
+      text-align: center;
+      margin-inline: auto;
+    }
+    .section-head.center .section-desc {
+      margin-inline: auto;
+    }
+    .section-head.center .section-label {
+      justify-content: center;
+    }
+    .section-head.center .section-label::after {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: linear-gradient(270deg, var(--accent), transparent);
+      border-radius: 2px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: var(--transition);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #5a3fd9);
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(124, 92, 255, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(124, 92, 255, 0.45);
+    }
+    .btn-outline {
+      border-color: var(--line-strong);
+      color: var(--text);
+      background: rgba(255,255,255,0.03);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.28);
+    }
+    .btn .arrow {
+      display: inline-block;
+      transition: transform var(--transition);
+      font-size: 1.1em;
+    }
+    .btn:hover .arrow { transform: translateX(-4px); }
+
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 1000;
+      padding: 18px 0;
+      transition: var(--transition);
+      background: transparent;
+    }
+    .header.scrolled {
+      background: rgba(11, 16, 32, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 0;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.2px;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(124,92,255,0.35);
+      position: relative;
+      overflow: hidden;
+    }
+    .brand-mark svg { width: 24px; height: 24px; }
+    .brand span span { color: var(--primary-2); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--text); }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width var(--transition);
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      margin-right: auto;
+    }
+    .menu-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 24px;
+      left: 24px;
+      background: rgba(18, 25, 54, 0.98);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block;
+      padding: 12px 10px;
+      color: var(--muted);
+      font-weight: 600;
+      border-radius: 8px;
+    }
+    .mobile-menu a:hover {
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+    }
+    .mobile-menu .mobile-cta {
+      margin-top: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .mobile-menu .mobile-cta .btn { width: 100%; justify-content: center; }
+
+    /* Hero */
+    .hero {
+      padding-top: 150px;
+      padding-bottom: 72px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 700px 500px at 15% 20%, rgba(124,92,255,0.28), transparent 70%),
+        radial-gradient(ellipse 500px 400px at 85% 30%, rgba(45,212,191,0.18), transparent 70%),
+        linear-gradient(180deg, #0d1330 0%, var(--bg) 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line-strong);
+      padding: 8px 16px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px rgba(45,212,191,0.12);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(45,212,191,0.35); }
+      70% { box-shadow: 0 0 0 10px rgba(45,212,191,0); }
+      100% { box-shadow: 0 0 0 0 rgba(45,212,191,0); }
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5.2vw, 3.9rem);
+      line-height: 1.3;
+      font-weight: 900;
+      margin-bottom: 22px;
+      letter-spacing: -0.5px;
+    }
+    .hero h1 .gradient {
+      background: linear-gradient(135deg, #a88bff 0%, #7c5cff 35%, #2dd4bf 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 32px;
+      line-height: 2;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .hero-trust .avatars {
+      display: flex;
+      align-items: center;
+    }
+    .hero-trust .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+      margin-left: -10px;
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .hero-trust .avatar:first-child { margin-left: 0; }
+    .av1 { background: linear-gradient(135deg, #7c5cff, #a88bff); }
+    .av2 { background: linear-gradient(135deg, #2dd4bf, #14b8a6); }
+    .av3 { background: linear-gradient(135deg, #f59e0b, #f97316); }
+    .av4 { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+    .hero-trust .stars { color: #fbbf24; letter-spacing: 2px; font-size: 0.9rem; }
+
+    /* Hero Visual */
+    .hero-visual {
+      position: relative;
+      padding: 20px;
+    }
+    .visual-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid var(--line-strong);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+    .visual-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .window-dots { display: flex; gap: 8px; }
+    .window-dots span {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .window-dots span:nth-child(1) { background: #fb7185; }
+    .window-dots span:nth-child(2) { background: #fbbf24; }
+    .window-dots span:nth-child(3) { background: #34d399; }
+    .visual-badge {
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: rgba(45,212,191,0.1);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .mock-hero {
+      background: linear-gradient(135deg, #1a2352 0%, #2a1f5c 50%, #163a4a 100%);
+      border-radius: 18px;
+      padding: 28px;
+      min-height: 280px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .mock-hero .glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(10px);
+    }
+    .mock-hero .glow.g1 {
+      width: 180px; height: 180px;
+      background: rgba(124,92,255,0.5);
+      top: -30px; left: -20px;
+    }
+    .mock-hero .glow.g2 {
+      width: 140px; height: 140px;
+      background: rgba(45,212,191,0.4);
+      bottom: 20px; right: 30px;
+    }
+    .mock-content { position: relative; z-index: 2; }
+    .mock-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      color: #c4b5fd;
+      background: rgba(124,92,255,0.2);
+      padding: 5px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    .mock-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .mock-title span { color: #a78bfa; }
+    .mock-line {
+      height: 10px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .mock-line.w80 { width: 80%; }
+    .mock-line.w60 { width: 60%; }
+    .mock-line.w45 { width: 45%; }
+    .mock-btns { display: flex; gap: 10px; margin-top: 22px; }
+    .mock-btn {
+      height: 38px;
+      border-radius: 8px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .mock-btn.p { background: var(--primary); color: #fff; }
+    .mock-btn.s { background: rgba(255,255,255,0.1); color: #ddd; }
+    .mock-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .mock-stat {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+    .mock-stat .num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+    }
+    .mock-stat .lbl {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 4px;
+      display: block;
+    }
+    .floating-card {
+      position: absolute;
+      background: rgba(21, 29, 59, 0.95);
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      animation: float 5s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-a {
+      top: 10px;
+      left: -10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .float-a .icon {
+      width: 42px; height: 42px;
+      background: rgba(45,212,191,0.15);
+      color: var(--accent);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+    .float-a .t1 { font-weight: 700; font-size: 0.9rem; display: block; }
+    .float-a .t2 { color: var(--muted); font-size: 0.75rem; }
+    .float-b {
+      bottom: 40px;
+      right: -5px;
+      animation-delay: 1.5s;
+      text-align: center;
+      min-width: 140px;
+    }
+    .float-b .big { font-size: 1.5rem; font-weight: 800; color: #fbbf24; }
+    .float-b .sm { font-size: 0.75rem; color: var(--muted); display: block; }
+
+    /* Trusted strip */
+    .trusted {
+      padding: 28px 0 10px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,0.015);
+    }
+    .trusted-inner {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .trusted-label {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+    .trusted-logos {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      flex-wrap: wrap;
+      justify-content: center;
+      flex: 1;
+    }
+    .trusted-logo {
+      color: #8a93b5;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0.85;
+    }
+    .trusted-logo .logo-icon {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+    }
+
+    /* Services */
+    .services { background: linear-gradient(180deg, var(--bg) 0%, #0e1530 100%); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 30px 26px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(124,92,255,0.4);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+    .si-1 { background: rgba(124,92,255,0.15); color: #a78bfa; }
+    .si-2 { background: rgba(45,212,191,0.15); color: #5eead4; }
+    .si-3 { background: rgba(245,158,11,0.15); color: #fcd34d; }
+    .si-4 { background: rgba(236,72,153,0.15); color: #f9a8d4; }
+    .service-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+    .service-link {
+      color: var(--primary-2);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .service-link:hover { gap: 12px; }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-main-card {
+      background: linear-gradient(160deg, #1a2458 0%, #1c1645 50%, #132a42 100%);
+      border: 1px solid var(--line-strong);
+      border-radius: 28px;
+      padding: 32px;
+      min-height: 420px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .about-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity: 0.7;
+    }
+    .about-visual-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 360px;
+    }
+    .about-visual-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .about-pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--line);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      backdrop-filter: blur(6px);
+    }
+    .about-pill strong { color: var(--text); display: block; font-size: 1.1rem; }
+    .about-illustration {
+      margin: 30px auto;
+      width: min(100%, 320px);
+    }
+    .about-illustration svg { width: 100%; height: auto; }
+    .about-note {
+      background: rgba(11,16,32,0.55);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      backdrop-filter: blur(8px);
+      max-width: 320px;
+    }
+    .about-note .note-icon {
+      width: 48px; height: 48px;
+      background: rgba(245,158,11,0.15);
+      color: #fbbf24;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .about-note h4 { font-size: 0.95rem; margin-bottom: 2px; }
+    .about-note p { font-size: 0.8rem; color: var(--muted); margin: 0; }
+    .experience-badge {
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      background: linear-gradient(135deg, var(--primary), #5a3fd9);
+      color: #fff;
+      padding: 22px 26px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(124,92,255,0.4);
+      text-align: center;
+      min-width: 150px;
+      z-index: 5;
+    }
+    .experience-badge .years {
+      font-size: 2.4rem;
+      font-weight: 900;
+      line-height: 1;
+      display: block;
+    }
+    .experience-badge .txt {
+      font-size: 0.9rem;
+      opacity: 0.95;
+      margin-top: 6px;
+      display: block;
+      line-height: 1.6;
+    }
+    .about-content .section-desc { margin-bottom: 28px; max-width: 560px; }
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 24px;
+      margin-bottom: 32px;
+    }
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .check {
+      width: 24px;
+      height: 24px;
+      background: rgba(45,212,191,0.12);
+      color: var(--accent);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      margin-top: 3px;
+      border: 1px solid rgba(45,212,191,0.2);
+    }
+    .about-feature span { color: #dbe2f7; font-weight: 600; font-size: 0.95rem; }
+    .about-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .about-signature {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .sig-avatar {
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #2dd4bf, #0ea5a4);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #062a2a;
+      font-size: 1.1rem;
+    }
+    .sig-name { font-weight: 800; display: block; font-size: 0.95rem; }
+    .sig-role { color: var(--muted); font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container">
+      <nav class="nav">
+        <a class="brand" href="#home" aria-label="نوفا ستوديو">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z" fill="white"/>
+              <path d="M18.5 14L19.35 16.65L22 17.5L19.35 18.35L18.5 21L17.65 18.35L15 17.5L17.65 16.65L18.5 14Z" fill="rgba(255,255,255,0.7)"/>
+            </svg>
+          </div>
+          <span>نوفا <span>ستوديو</span></span>
+        </a>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#home" class="active">الرئيسية</a>
+          <a href="#services">خدماتنا</a>
+          <a href="#about">من نحن</a>
+          <a href="#work">أعمالنا</a>
+          <a href="#pricing">الباقات</a>
+          <a href="#contact">تواصل معنا</a>
+        </div>
+
+        <div class="nav-actions">
+          <a class="btn btn-primary nav-cta" href="#contact">ابدأ مشروعك</a>
+          <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#home">الرئيسية</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#about">من نحن</a>
+        <a href="#work">أعمالنا</a>
+        <a href="#pricing">الباقات</a>
+        <a href="#contact">تواصل معنا</a>
+        <div class="mobile-cta">
+          <a class="btn btn-primary" href="#contact">ابدأ مشروعك</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="dot"></span>
+            شريكك الرقمي للنمو والتميّز
+          </div>
+          <h1>نحوّل أفكارك إلى <span class="gradient">تجربة رقمية</span> تُلهم وتحقق النتائج</h1>
+          <p>نوفا ستوديو وكالة رقمية متكاملة تساعد الشركات ورواد الأعمال على بناء حضور قوي عبر تصميم مواقع عصرية، هويات بصرية مميزة، وتجارب مستخدم تصنع فرقاً حقيقياً.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">
+              ابدأ مشروعك الآن
+              <span class="arrow">←</span>
+            </a>
+            <a class="btn btn-outline" href="#work">استعرض أعمالنا</a>
+          </div>
+          <div class="hero-trust">
+            <div class="avatars">
+              <div class="avatar av1">أ</div>
+              <div class="avatar av2">س</div>
+              <div class="avatar av3">م</div>
+              <div class="avatar av4">+</div>
+            </div>
+            <div>
+              <div class="stars">★★★★★</div>
+              <span>موثوق من أكثر من <strong style="color:var(--text)">120+</strong> عميل</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="floating-card float-a">
+            <div class="icon">📈</div>
+            <div>
+              <span class="t1">نمو مستمر</span>
+              <span class="t2">+148% نتائج أفضل</span>
+            </div>
+          </div>
+
+          <div class="visual-card">
+            <div class="visual-top">
+              <div class="window-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="visual-badge">مشروع مميز</div>
+            </div>
+            <div class="mock-hero">
+              <div class="glow g1"></div>
+              <div class="glow g2"></div>
+              <div class="mock-content">
+                <span class="mock-tag">تصميم + تطوير</span>
+                <h3 class="mock-title">نبني مواقع<br><span>تترك أثراً</span></h3>
+                <div class="mock-line w80"></div>
+                <div class="mock-line w60"></div>
+                <div class="mock-line w45"></div>
+                <div class="mock-btns">
+                  <span class="mock-btn p">ابدأ الآن</span>
+                  <span class="mock-btn s">اعرف المزيد</span>
+                </div>
+              </div>
+            </div>
+            <div class="mock-stats">
+              <div class="mock-stat">
+                <span class="num">+120</span>
+                <span class="lbl">مشروع منجز</span>
+              </div>
+              <div class="mock-stat">
+                <span class="num">98%</span>
+                <span class="lbl">رضا العملاء</span>
+              </div>
+              <div class="mock-stat">
+                <span class="num">24/7</span>
+                <span class="lbl">دعم متواصل</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-card float-b">
+            <div class="big">4.9/5</div>
+            <span class="sm">تقييم جودة الخدمة</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trusted -->
+  <div class="trusted">
+    <div class="container">
+      <div class="trusted-inner">
+        <div class="trusted-label">وثقوا بنا:</div>
+        <div class="trusted-logos">
+          <div class="trusted-logo"><span class="logo-icon">◆</span> رائد</div>
+          <div class="trusted-logo"><span class="logo-icon">⬡</span> آفاق</div>
+          <div class="trusted-logo"><span class="logo-icon">▲</span> منار</div>
+          <div class="trusted-logo"><span class="logo-icon">●</span> وسام</div>
+          <div class="trusted-logo"><span class="logo-icon">✦</span> شرارة</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Services -->
+  <section class="section services" id="services">
+    <div class="container">
+      <div class="section-head center">
+        <div class="section-label">خدماتنا</div>
+        <h2 class="section-title">حلول رقمية <span>متكاملة</span> لصناعة الفرق</h2>
+        <p class="section-desc">نقدّم مجموعة خدمات متكاملة تغطي كل ما يحتاجه مشروعك للظهور بشكل احترافي وتحقيق نمو حقيقي على الإنترنت.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-icon si-1">💻</div>
+          <h3>تصميم وتطوير المواقع</h3>
+          <p>نبني مواقع سريعة، متجاوبة، وسهلة الاستخدام تعكس هوية علامتك وتحوّل الزوار إلى عملاء فعليين.</p>
+          <a class="service-link" href="#contact">اطلب الخدمة <span>←</span></a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon si-2">🎨</div>
+          <h3>الهوية البصرية</h3>
+          <p>نصمم هوية متكاملة تترك انطباعاً قوياً: شعار، ألوان، خطوط، ونظام بصري متناسق يميّزك عن المنافسين.</p>
+          <a class="service-link" href="#contact">اطلب الخدمة <span>←</span></a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon si-3">📱</div>
+          <h3>تجربة المستخدم UI/UX</h3>
+          <p>نخطط ونصمم واجهات جميلة وعملية تجعل رحلة المستخدم سلسة وممتعة وتزيد من التفاعل والثقة.</p>
+          <a class="service-link" href="#contact">اطلب الخدمة <span>←</span></a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon si-4">🚀</div>
+          <h3>التسويق والنمو الرقمي</h3>
+          <p>نساعدك على الوصول للجمهور المناسب عبر استراتيجية محتوى وتحسين ظهور رقمي يرفع نتائج مشروعك.</p>
+          <a class="service-link" href="#contact">اطلب الخدمة <span>←</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-main-card">
+            <div class="about-pattern"></div>
+            <div class="about-visual-content">
+              <div class="about-visual-top">
+                <div class="about-pill">
+                  <strong>+120</strong>
+                  مشروع ناجح
+                </div>
+                <div class="about-pill">
+                  <strong>8+</strong>
+                  سنوات خبرة
+                </div>
+              </div>
+
+              <div class="about-illustration" aria-hidden="true">
+                <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img">
+                  <defs>
+                    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" style="stop-color:#7c5cff;stop-opacity:0.9" />
+                      <stop offset="100%" style="stop-color:#2dd4bf;stop-opacity:0.9" />
+                    </linearGradient>
+                    <linearGradient id="g2" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.18" />
+                      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0.02" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Browser window -->
+                  <rect x="20" y="20" width="280" height="190" rx="16" fill="url(#g2)" stroke="rgba(255,255,255,0.18)" />
+                  <rect x="20" y="20" width="280" height="34" rx="16" fill="rgba(255,255,255,0.06)" />
+                  <rect x="20" y="42" width="280" height="12" fill="rgba(255,255,255,0.06)" />
+                  <circle cx="42" cy="37" r="4" fill="#fb7185"/>
+                  <circle cx="56" cy="37" r="4" fill="#fbbf24"/>
+                  <circle cx="70" cy="37" r="4" fill="#34d399"/>
+                  <!-- Sidebar -->
+                  <rect x="38" y="72" width="58" height="120" rx="10" fill="rgba(124,92,255,0.18)" stroke="rgba(124,92,255,0.25)"/>
+                  <rect x="48" y="86" width="38" height="8" rx="4" fill="rgba(255,255,255,0.35)"/>
+                  <rect x="48" y="104" width="28" height="6" rx="3" fill="rgba(255,255,255,0.18)"/>
+                  <rect x="48" y="118" width="32" height="6" rx="3" fill="rgba(255,255,255,0.18)"/>
+                  <rect x="48" y="132" width="24" height="6" rx="3" fill="rgba(255,255,255,0.18)"/>
+                  <rect x="48" y="154" width="38" height="24" rx="8" fill="rgba(45,212,191,0.25)"/>
+                  <!-- Main content -->
+                  <rect x="110" y="72" width="172" height="52" rx="12" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.1)"/>
+                  <rect x="124" y="86" width="70" height="8" rx="4" fill="rgba(255,255,255,0.45)"/>
+                  <rect x="124" y="102" width="110" height="6" rx="3" fill="rgba(255,255,255,0.18)"/>
+                  <circle cx="255" cy="98" r="16" fill="url(#g1)" opacity="0.9"/>
+                  <path d="M249 98 L253 102 L262 93" stroke="white" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Cards -->
+                  <rect x="110" y="136" width="52" height="56" rx="10" fill="rgba(124,92,255,0.25)" stroke="rgba(124,92,255,0.25)"/>
+                  <rect x="170" y="136" width="52" height="56" rx="10" fill="rgba(45,212,191,0.18)" stroke="rgba(45,212,191,0.2)"/>
+                  <rect x="230" y="136" width="52" height="56" rx="10" fill="rgba(245,158,11,0.18)" stroke="rgba(245,158,11,0.2)"/>
+                  <rect x="120" y="148" width="24" height="5" rx="2.5" fill="rgba(255,255,255,0.5)"/>
+                  <rect x="120" y="160" width="32" height="10" rx="3" fill="rgba(255,255,255,0.2)"/>
+                  <rect x="180" y="148" width="24" height="5" rx="2.5" fill="rgba(255,255,255,0.5)"/>
+                  <rect x="180" y="160" width="32" height="10" rx="3" fill="rgba(255,255,255,0.2)"/>
+                  <rect x="240" y="148" width="24" height="5" rx="2.5" fill="rgba(255,255,255,0.5)"/>
+                  <rect x="240" y="160" width="32" height="10" rx="3" fill="rgba(255,255,255,0.2)"/>
+                  <!-- Floating spark -->
+                  <circle cx="282" cy="70" r="10" fill="rgba(45,212,191,0.2)" stroke="rgba(45,212,191,0.4)"/>
+                  <path d="M282 64 L283 68 L287 69 L283 70 L282 74 L281 70 L277 69 L281 68 Z" fill="#5eead4"/>
+                </svg>
+              </div>
+
+              <div class="about-note">
+                <div class="note-icon">★</div>
+                <div>
+                  <h4>جودة تُرى وتُحس</h4>
+                  <p>نهتم بالتفاصيل الصغيرة التي تصنع تجربة كبيرة.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="experience-badge">
+            <span class="years">8+</span>
+            <span class="txt">سنوات من<br>الإبداع والخبرة</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <div class="section-head">
+            <div class="section-label">من نحن</div>
+            <h2 class="section-title">فريق شغوف يصنع <span>أفكاراً تنبض بالحياة</span></h2>
+            <p class="section-desc">نحن في نوفا ستوديو نؤمن أن كل مشروع يستحق حضوراً رقمياً مميزاً. نجمع بين التفكير الإبداعي والتنفيذ الدقيق لنقدّم حلولاً جميلة وعملية تساعد عملاءنا على النمو والظهور بثقة.</p>
+          </div>
+
+          <div class="about-features">
+            <div class="about-feature">
+              <span class="check">✓</span>
+              <span>تصميم عصري يليق بعلامتك</span>
+            </div>
+            <div class="about-feature">
+              <span class="check">✓</span>
+              <span>تجربة مستخدم سهلة وسلسة</span>
+            </div>
+            <div class="about-feature">
+              <span class="check">✓</span>
+              <span>أداء سريع ومتجاوب بالكامل</span>
+            </div>
+            <div class="about-feature">
+              <span class="check">✓</span>
+              <span>التزام بالمواعيد والجودة</span>
+            </div>
+            <div class="about-feature">
+              <span class="check">✓</span>
+              <span>دعم ومتابعة بعد التسليم</span>
+            </div>
+            <div class="about-feature">
+              <span class="check">✓</span>
+              <span>حلول مخصصة حسب احتياجك</span>
+            </div>
+          </div>
+
+          <div class="about-cta-row">
+            <a class="btn btn-primary" href="#contact">تعرّف علينا أكثر</a>
+            <div class="about-signature">
+              <div class="sig-avatar">ن</div>
+              <div>
+                <span class="sig-name">فريق نوفا</span>
+                <span class="sig-role">شركاء نجاحك الرقمي</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-num" data-target="120">0</div>
+          <div class="stat-label">مشروع مكتمل</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">😊</div>
+          <div class="stat-num" data-target="85">0</div>
+          <div class="stat-label">عميل سعيد</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-num" data-target="8">0</div>
+          <div class="stat-label">سنوات خبرة</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">☕</div>
+          <div class="stat-num" data-target="640">0</div>
+          <div class="stat-label">فكرة إبداعية</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Work / Portfolio -->
+  <section class="section work" id="work">
+    <div class="container">
+      <div class="section-head center">
+        <div class="section-label">أعمالنا</div>
+        <h2 class="section-title">مشاريع <span>نفخر بها</span></h2>
+        <p class="section-desc">نماذج من أعمالنا التي تجمع بين الجمال والوظيفة، وصُممت لتساعد عملاءنا على تحقيق أهدافهم.</p>
+      </div>
+
+      <div class="portfolio-filters">
+        <button class="filter-btn active" data-filter="all">الكل</button>
+        <button class="filter-btn" data-filter="web">مواقع</button>
+        <button class="filter-btn" data-filter="brand">هوية بصرية</button>
+        <button class="filter-btn" data-filter="app">واجهات تطبيقات</button>
+      </div>
+
+      <div class="portfolio-grid">
+        <article class="project-card" data-category="web">
+          <div class="project-thumb thumb-1">
+            <div class="project-mock">
+              <div class="pm-browser">
+                <div class="pm-bar"><span></span><span></span><span></span></div>
+                <div class="pm-body">
+                  <div class="pm-hero-block">
+                    <div class="pm-h-line big"></div>
+                    <div class="pm-h-line"></div>
+                    <div class="pm-h-btn"></div>
+                  </div>
+                  <div class="pm-cols">
+                    <div class="pm-col"></div>
+                    <div class="pm-col"></div>
+                    <div class="pm-col"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-overlay">
+              <span class="project-tag">موقع إلكتروني</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>منصة رائد للأعمال</h3>
+            <p>موقع تعريفي احترافي لشركة خدمات أعمال مع تجربة مستخدم سلسة.</p>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="brand">
+          <div class="project-thumb thumb-2">
+            <div class="project-mock brand-mock">
+              <div class="brand-board">
+                <div class="brand-logo-mark">
+                  <svg viewBox="0 0 64 64" width="72" height="72" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#fbbf24"/>
+                        <stop offset="100%" stop-color="#f97316"/>
+                      </linearGradient>
+                    </defs>
+                    <circle cx="32" cy="32" r="28" fill="url(#bg1)"/>
+                    <path d="M22 40 C22 28 28 22 36 22 C42 22 46 26 46 32 C46 38 42 42 36 42 L32 42 L32 48" fill="none" stroke="#1a1205" stroke-width="3.2" stroke-linecap="round"/>
+                    <circle cx="32" cy="48" r="2" fill="#1a1205"/>
+                  </svg>
+                </div>
+                <div class="brand-name">قهوتنا</div>
+                <div class="brand-swatches">
+                  <span style="background:#2b1a12"></span>
+                  <span style="background:#f59e0b"></span>
+                  <span style="background:#fef3c7"></span>
+                  <span style="background:#d97706"></span>
+                </div>
+              </div>
+            </div>
+            <div class="project-overlay">
+              <span class="project-tag">هوية بصرية</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>هوية علامة قهوتنا</h3>
+            <p>تصميم شعار وهوية متكاملة لمقهى محلي بطابع دافئ وأصيل.</p>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="app">
+          <div class="project-thumb thumb-3">
+            <div class="project-mock app-mock">
+              <div class="phone-mock">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                  <div class="ph-greet"></div>
+                  <div class="ph-title"></div>
+                  <div class="ph-card"></div>
+                  <div class="ph-list">
+                    <div class="ph-item"><span class="ph-dot"></span><span class="ph-line"></span></div>
+                    <div class="ph-item"><span class="ph-dot"></span><span class="ph-line"></span></div>
+                    <div class="ph-item"><span class="ph-dot"></span><span class="ph-line"></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-overlay">
+              <span class="project-tag">واجهة تطبيق</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>تطبيق مهامي</h3>
+            <p>واجهة تطبيق لإدارة المهام اليومية بتصميم بسيط وأنيق.</p>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="web">
+          <div class="project-thumb thumb-4">
+            <div class="project-mock">
+              <div class="pm-browser">
+                <div class="pm-bar"><span></span><span></span><span></span></div>
+                <div class="pm-body pm-shop">
+                  <div class="pm-shop-top">
+                    <div class="pm-h-line big" style="width:50%"></div>
+                  </div>
+                  <div class="pm-products">
+                    <div class="pm-product"><div class="pm-img"></div><div class="pm-p-line"></div></div>
+                    <div class="pm-product"><div class="pm-img"></div><div class="pm-p-line"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-overlay">
+              <span class="project-tag">متجر إلكتروني</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>متجر لمسة أناقة</h3>
+            <p>تصميم متجر إلكتروني متكامل يركز على عرض المنتجات وزيادة المبيعات.</p>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="brand">
+          <div class="project-thumb thumb-5">
+            <div class="project-mock brand-mock">
+              <div class="brand-board alt">
+                <div class="brand-logo-mark">
+                  <svg viewBox="0 0 64 64" width="72" height="72" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#5eead4"/>
+                        <stop offset="100%" stop-color="#34d399"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="10" y="10" width="44" height="44" rx="14" fill="url(#bg2)"/>
+                    <path d="M22 34 L30 26 L38 34 L30 42 Z" fill="none" stroke="#052e2b" stroke-width="2.6" stroke-linejoin="round"/>
+                    <path d="M30 22 L30 46" stroke="#052e2b" stroke-width="2" opacity="0.5"/>
+                  </svg>
+                </div>
+                <div class="brand-name">نبتة</div>
+                <div class="brand-swatches">
+                  <span style="background:#134e4a"></span>
+                  <span style="background:#2dd4bf"></span>
+                  <span style="background:#ecfeff"></span>
+                  <span style="background:#a7f3d0"></span>
+                </div>
+              </div>
+            </div>
+            <div class="project-overlay">
+              <span class="project-tag">هوية بصرية</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>هوية نبتة الطبيعية</h3>
+            <p>شعار وهوية لعلامة منتجات طبيعية تعكس النقاء والانتعاش.</p>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="web">
+          <div class="project-thumb thumb-6">
+            <div class="project-mock">
+              <div class="pm-browser">
+                <div class="pm-bar"><span></span><span></span><span></span></div>
+                <div class="pm-body pm-landing">
+                  <div class="pm-landing-hero">
+                    <div class="pm-h-line big" style="width:70%"></div>
+                    <div class="pm-h-line" style="width:55%"></div>
+                    <div class="pm-h-line" style="width:40%"></div>
+                    <div class="pm-h-btn" style="margin-top:10px"></div>
+                  </div>
+                  <div class="pm-landing-side">
+                    <div class="pm-circle"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-overlay">
+              <span class="project-tag">صفحة هبوط</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>صفحة إطلاق تطبيق وجهة</h3>
+            <p>صفحة هبوط ترويجية مركّزة على التحويل وجذب المستخدمين.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section process" id="process">
+    <div class="container">
+      <div class="section-head center">
+        <div class="section-label">كيف نعمل</div>
+        <h2 class="section-title">خطوات واضحة نحو <span>نتيجة مبهرة</span></h2>
+        <p class="section-desc">نتبع منهجية بسيطة وفعّالة تضمن لك تجربة عمل مريحة ونتيجة تفوق التوقعات.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="step-num">01</div>
+          <div class="step-icon">💬</div>
+          <h3>نستمع ونفهم</h3>
+          <p>نبدأ بفهم أهدافك وجمهورك وتفاصيل مشروعك لنرسم الصورة الكاملة.</p>
+        </div>
+        <div class="process-connector" aria-hidden="true">
+          <svg viewBox="0 0 120 24" preserveAspectRatio="none"><path d="M0 12 C 30 0, 90 24, 120 12" fill="none" stroke="rgba(124,92,255,0.4)" stroke-width="2" stroke-dasharray="6 6"/></svg>
+        </div>
+        <div class="process-step">
+          <div class="step-num">02</div>
+          <div class="step-icon">✏️</div>
+          <h3>نخطط ونصمم</h3>
+          <p>نحوّل الأفكار إلى تصميم احترافي يعكس هويتك ويخدم أهدافك.</p>
+        </div>
+        <div class="process-connector" aria-hidden="true">
+          <svg viewBox="0 0 120 24" preserveAspectRatio="none"><path d="M0 12 C 30 0, 90 24, 120 12" fill="none" stroke="rgba(124,92,255,0.4)" stroke-width="2" stroke-dasharray="6 6"/></svg>
+        </div>
+        <div class="process-step">
+          <div class="step-num">03</div>
+          <div class="step-icon">⚙️</div>
+          <h3>نطوّر ونبني</h3>
+          <p>ننفّذ المشروع بعناية مع الاهتمام بالأداء والتفاصيل على كل شاشة.</p>
+        </div>
+        <div class="process-connector" aria-hidden="true">
+          <svg viewBox="0 0 120 24" preserveAspectRatio="none"><path d="M0 12 C 30 0, 90 24, 120 12" fill="none" stroke="rgba(124,92,255,0.4)" stroke-width="2" stroke-dasharray="6 6"/></svg>
+        </div>
+        <div class="process-step">
+          <div class="step-num">04</div>
+          <div class="step-icon">🚀</div>
+          <h3>نطلق وندعم</h3>
+          <p>نسلّمك المشروع جاهزاً ونبقى معك بالدعم لضمان نجاحه واستمراره.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section testimonials" id="testimonials">
+    <div class="container">
+      <div class="testimonials-head">
+        <div class="section-head">
+          <div class="section-label">آراء العملاء</div>
+          <h2 class="section-title">كلمات <span>تسعدنا</span> من عملائنا</h2>
+          <p class="section-desc">فخورون بثقة عملائنا، ونسعى دائماً لنكون عند حسن توقعهم في كل مشروع.</p>
+        </div>
+        <div class="testimonial-controls">
+          <button class="t-btn" id="prevTestimonial" aria-label="السابق">&#8594;</button>
+          <button class="t-btn" id="nextTestimonial" aria-label="التالي">&#8592;</button>
+        </div>
+      </div>
+
+      <div class="testimonial-viewport">
+        <div class="testimonial-track" id="testimonialTrack">
+          <article class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <p class="t-text">"تعامل راقٍ وتنفيذ احترافي. الموقع طلع أجمل مما توقعت، والأهم أنه سريع ومتجاوب على الجوال. شكراً لفريق نوفا على الاهتمام بكل التفاصيل."</p>
+            <div class="t-author">
+              <div class="t-avatar" style="background:linear-gradient(135deg,#7c5cff,#a78bfa);">س</div>
+              <div>
+                <h4>سارة العتيبي</h4>
+                <span>مؤسسة متجر لمسة</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <p class="t-text">"فريق مبدع ويفهم المطلوب بسرعة. الهوية البصرية اللي صمموها لعلامتنا غيّرت صورتنا بالكامل وقدمتنا بشكل احترافي أمام عملائنا."</p>
+            <div class="t-author">
+              <div class="t-avatar" style="background:linear-gradient(135deg,#2dd4bf,#0ea5a4);">م</div>
+              <div>
+                <h4>محمد الخالدي</h4>
+                <span>صاحب علامة قهوتنا</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <p class="t-text">"أفضل قرار اتخذناه هو التعاون مع نوفا. سلّمونا المشروع في الوقت المحدد وبجودة عالية، وحتى بعد التسليم كانوا متواجدين للدعم."</p>
+            <div class="t-author">
+              <div class="t-avatar" style="background:linear-gradient(135deg,#f59e0b,#f97316);">ن</div>
+              <div>
+                <h4>نورة السالم</h4>
+                <span>مديرة تسويق - شركة آفاق</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="testimonial-dots" id="testimonialDots">
+        <button class="dot-btn active" data-index="0" aria-label="رأي 1"></button>
+        <button class="dot-btn" data-index="1" aria-label="رأي 2"></button>
+        <button class="dot-btn" data-index="2" aria-label="رأي 3"></button>
+      </div>
+    </div>
+  </section>
+  <!-- Pricing -->
+  <section class="section pricing" id="pricing">
+    <div class="container">
+      <div class="section-head center">
+        <div class="section-label">الباقات</div>
+        <h2 class="section-title">باقات <span>مرنة</span> تناسب احتياجك</h2>
+        <p class="section-desc">اختر الباقة المناسبة لمشروعك، ويمكننا تخصيص عرض خاص حسب متطلباتك بدقة.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-top">
+            <div class="plan-icon">🌱</div>
+            <h3>الباقة الأساسية</h3>
+            <p>مناسبة للمشاريع الصغيرة والبدايات</p>
+          </div>
+          <div class="pricing-price">
+            <span class="amount">1,500</span>
+            <span class="currency">ر.س</span>
+          </div>
+          <ul class="pricing-features">
+            <li><span class="pf-check">✓</span> صفحة تعريفية احترافية</li>
+            <li><span class="pf-check">✓</span> تصميم متجاوب لجميع الأجهزة</li>
+            <li><span class="pf-check">✓</span> نموذج تواصل بسيط</li>
+            <li><span class="pf-check">✓</span> تحسين أساسي للسرعة</li>
+            <li><span class="pf-check">✓</span> تسليم خلال 5 أيام</li>
+            <li class="muted"><span class="pf-check dim">–</span> هوية بصرية متكاملة</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline btn-block" data-plan="الباقة الأساسية">اختر الباقة</a>
+        </div>
+
+        <div class="pricing-card popular">
+          <div class="popular-badge">الأكثر طلباً</div>
+          <div class="pricing-top">
+            <div class="plan-icon">✨</div>
+            <h3>باقة الأعمال</h3>
+            <p>الخيار الأمثل للشركات والطموحين</p>
+          </div>
+          <div class="pricing-price">
+            <span class="amount">3,500</span>
+            <span class="currency">ر.س</span>
+          </div>
+          <ul class="pricing-features">
+            <li><span class="pf-check">✓</span> موقع متكامل حتى 5 أقسام</li>
+            <li><span class="pf-check">✓</span> تصميم عصري مخصص</li>
+            <li><span class="pf-check">✓</span> توافق كامل مع الجوال</li>
+            <li><span class="pf-check">✓</span> تحسين سرعة وتجربة مستخدم</li>
+            <li><span class="pf-check">✓</span> نموذج تواصل متقدم</li>
+            <li><span class="pf-check">✓</span> دعم لمدة 14 يوم</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary btn-block" data-plan="باقة الأعمال">اختر الباقة</a>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-top">
+            <div class="plan-icon">👑</div>
+            <h3>الباقة المتقدمة</h3>
+            <p>للشركات التي تريد حضوراً قوياً</p>
+          </div>
+          <div class="pricing-price">
+            <span class="amount">6,500</span>
+            <span class="currency">ر.س</span>
+          </div>
+          <ul class="pricing-features">
+            <li><span class="pf-check">✓</span> موقع متكامل بتفاصيل موسعة</li>
+            <li><span class="pf-check">✓</span> تصميم مخصص بالكامل</li>
+            <li><span class="pf-check">✓</span> هوية بصرية أساسية</li>
+            <li><span class="pf-check">✓</span> تحسين أداء وتهيئة ظهور</li>
+            <li><span class="pf-check">✓</span> أقسام ومحتوى إضافي</li>
+            <li><span class="pf-check">✓</span> دعم لمدة 30 يوم</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline btn-block" data-plan="الباقة المتقدمة">اختر الباقة</a>
+        </div>
+      </div>
+      <p class="pricing-note">* الأسعار تقديرية وقد تختلف حسب حجم المشروع ومتطلباته. <a href="#contact">تواصل معنا</a> لعرض مخصص.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <div class="container">
+      <div class="faq-grid">
+        <div class="faq-side">
+          <div class="section-head">
+            <div class="section-label">الأسئلة الشائعة</div>
+            <h2 class="section-title">أسئلة <span>تخطر ببالك</span></h2>
+            <p class="section-desc">جمعنا لك أكثر الأسئلة شيوعاً. وإن كان لديك سؤال آخر، يسعدنا تواصلك معنا.</p>
+          </div>
+          <div class="faq-contact-card">
+            <div class="faq-contact-icon">💡</div>
+            <div>
+              <h4>ما زال لديك سؤال؟</h4>
+              <p>فريقنا جاهز لمساعدتك والإجابة على استفساراتك.</p>
+              <a href="#contact" class="faq-contact-link">تواصل معنا مباشرة ←</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>كم يستغرق تنفيذ الموقع؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>يعتمد ذلك على حجم المشروع ومتطلباته. عادةً تستغرق الصفحات التعريفية من 5 إلى 7 أيام عمل، بينما المشاريع المتكاملة قد تحتاج من 2 إلى 4 أسابيع. نحدد المدة بدقة بعد فهم تفاصيل طلبك.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>هل سيكون الموقع متجاوباً مع الجوال؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>بالتأكيد. جميع مواقعنا تُصمم لتعمل بشكل ممتاز على الجوال، التابلت، وأجهزة الكمبيوتر، مع تجربة استخدام سلسة على كل المقاسات.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>هل يمكنني طلب تعديلات بعد التسليم؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>نعم، نوفر فترة دعم بعد التسليم حسب الباقة المختارة لإجراء التعديلات اللازمة والتأكد من رضاك الكامل عن النتيجة النهائية.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>ماذا أحتاج لأبدأ المشروع؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>يكفي أن تشاركنا فكرة مشروعك، أهدافك، وأي محتوى أو تفضيلات لديك (مثل الألوان أو أمثلة تعجبك). وسنتولى نحن تنظيم الباقي وإرشادك خطوة بخطوة.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>هل تقدمون خدمات إضافية غير تصميم المواقع؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>نعم، نقدم أيضاً تصميم الهوية البصرية، واجهات المستخدم، صفحات الهبوط، وتحسين تجربة المستخدم. هدفنا أن نقدم لك حضوراً رقمياً متكاملاً.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Contact -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <div class="section-head">
+            <div class="section-label">تواصل معنا</div>
+            <h2 class="section-title">خلّنا نحول <span>فكرتك</span> إلى واقع</h2>
+            <p class="section-desc">شاركنا تفاصيل مشروعك وسنعود إليك بفكرة واضحة وخطوة تالية مناسبة. نحن متحمسون لسماع فكرتك.</p>
+          </div>
+
+          <div class="contact-cards">
+            <div class="contact-card">
+              <div class="c-icon">📞</div>
+              <div>
+                <h4>اتصل بنا</h4>
+                <p>+966 50 000 0000</p>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="c-icon">✉️</div>
+              <div>
+                <h4>البريد الإلكتروني</h4>
+                <p>hello@novastudio.sa</p>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="c-icon">📍</div>
+              <div>
+                <h4>الموقع</h4>
+                <p>الرياض، المملكة العربية السعودية</p>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="c-icon">🕒</div>
+              <div>
+                <h4>ساعات العمل</h4>
+                <p>الأحد - الخميس: 9 ص - 6 م</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-socials">
+            <span class="social-label">تابعنا:</span>
+            <div class="social-links">
+              <a href="#" class="social-link" aria-label="تويتر" title="X">X</a>
+              <a href="#" class="social-link" aria-label="انستغرام" title="Instagram">in</a>
+              <a href="#" class="social-link" aria-label="لينكدإن" title="LinkedIn">Li</a>
+              <a href="#" class="social-link" aria-label="بيهانس" title="Behance">Be</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap">
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">الاسم الكامل</label>
+                <input type="text" id="name" name="name" placeholder="اكتب اسمك" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">رقم الجوال</label>
+                <input type="tel" id="phone" name="phone" placeholder="05xxxxxxxx">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">البريد الإلكتروني</label>
+                <input type="email" id="email" name="email" placeholder="name@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="service">نوع الخدمة</label>
+                <select id="service" name="service">
+                  <option value="">اختر الخدمة</option>
+                  <option value="تصميم وتطوير موقع">تصميم وتطوير موقع</option>
+                  <option value="هوية بصرية">هوية بصرية</option>
+                  <option value="تصميم واجهات UI/UX">تصميم واجهات UI/UX</option>
+                  <option value="تسويق رقمي">تسويق رقمي</option>
+                  <option value="أخرى">أخرى</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="plan">الباقة (اختياري)</label>
+              <select id="plan" name="plan">
+                <option value="">اختر الباقة المناسبة</option>
+                <option value="الباقة الأساسية">الباقة الأساسية</option>
+                <option value="باقة الأعمال">باقة الأعمال</option>
+                <option value="الباقة المتقدمة">الباقة المتقدمة</option>
+                <option value="باقة مخصصة">باقة مخصصة</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">تفاصيل المشروع</label>
+              <textarea id="message" name="message" rows="5" placeholder="حدثنا عن مشروعك، أهدافك، وأي تفاصيل مهمة..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block submit-btn">
+              <span class="btn-text">إرسال الطلب</span>
+              <span class="arrow">←</span>
+            </button>
+            <p class="form-note">بالإرسال أنت توافق على أن نتواصل معك بخصوص طلبك. لن نشارك بياناتك مع أي طرف.</p>
+            <div class="form-feedback" id="formFeedback" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z" fill="white"/>
+                <path d="M18.5 14L19.35 16.65L22 17.5L19.35 18.35L18.5 21L17.65 18.35L15 17.5L17.65 16.65L18.5 14Z" fill="rgba(255,255,255,0.7)"/>
+              </svg>
+            </div>
+            <span>نوفا <span>ستوديو</span></span>
+          </a>
+          <p>وكالة رقمية متكاملة نصنع تجارب رقمية جميلة وعملية تساعد علامتك على النمو والتميز.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-link" aria-label="تويتر">X</a>
+            <a href="#" class="social-link" aria-label="انستغرام">in</a>
+            <a href="#" class="social-link" aria-label="لينكدإن">Li</a>
+            <a href="#" class="social-link" aria-label="بيهانس">Be</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#services">خدماتنا</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#work">أعمالنا</a></li>
+            <li><a href="#pricing">الباقات</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>خدماتنا</h4>
+          <ul>
+            <li><a href="#services">تصميم المواقع</a></li>
+            <li><a href="#services">الهوية البصرية</a></li>
+            <li><a href="#services">تجربة المستخدم</a></li>
+            <li><a href="#services">التسويق الرقمي</a></li>
+            <li><a href="#contact">طلب استشارة</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>تواصل معنا</h4>
+          <ul class="footer-contact">
+            <li><span class="fc-icon">📍</span> الرياض، السعودية</li>
+            <li><span class="fc-icon">📞</span> <span dir="ltr">+966 50 000 0000</span></li>
+            <li><span class="fc-icon">✉️</span> hello@novastudio.sa</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> نوفا ستوديو. جميع الحقوق محفوظة.</p>
+        <div class="footer-bottom-links">
+          <a href="#" id="privacyLink">سياسة الخصوصية</a>
+          <a href="#" id="termsLink">الشروط والأحكام</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" aria-label="العودة للأعلى">↑</button>
+
+  <!-- Modal -->
+  <div class="modal" id="infoModal" aria-hidden="true">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="إغلاق">×</button>
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <style>
+    /* Stats */
+    .stats {
+      padding: 40px 0 20px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      background: linear-gradient(135deg, rgba(124,92,255,0.12), rgba(45,212,191,0.08));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 36px 28px;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 10px;
+    }
+    .stat-icon {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .stat-num {
+      font-size: 2.4rem;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #fff, #c4b5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .stat-label {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Portfolio */
+    .work { background: #0a1022; }
+    .portfolio-filters {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .filter-btn {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      background: rgba(255,255,255,0.02);
+    }
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--line-strong);
+      background: rgba(255,255,255,0.05);
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(124,92,255,0.3);
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .project-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+      border-color: rgba(124,92,255,0.3);
+    }
+    .project-card.hide { display: none; }
+    .project-thumb {
+      height: 240px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .thumb-1 { background: linear-gradient(135deg, #2a225f 0%, #3b2f7a 50%, #5b4bb0 100%); }
+    .thumb-2 { background: linear-gradient(135deg, #3a2614 0%, #6b3f1f 50%, #a05a2c 100%); }
+    .thumb-3 { background: linear-gradient(135deg, #12304a 0%, #1a4a6b 50%, #1f6a8a 100%); }
+    .thumb-4 { background: linear-gradient(135deg, #3b1f4a 0%, #6d2f6b 50%, #a04a8a 100%); }
+    .thumb-5 { background: linear-gradient(135deg, #123a34 0%, #1f6a5a 50%, #2a8a72 100%); }
+    .thumb-6 { background: linear-gradient(135deg, #1f2a5a 0%, #2f4a9a 50%, #4a6ad0 100%); }
+    .project-mock { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .pm-browser {
+      width: 100%;
+      max-width: 320px;
+      background: rgba(11,16,32,0.55);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+      transform: translateY(10px);
+      transition: transform var(--transition);
+    }
+    .project-card:hover .pm-browser { transform: translateY(0); }
+    .pm-bar {
+      height: 28px;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .pm-bar span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.35); }
+    .pm-body { padding: 16px; min-height: 150px; }
+    .pm-hero-block { margin-bottom: 18px; }
+    .pm-h-line {
+      height: 8px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 99px;
+      margin-bottom: 8px;
+      width: 65%;
+    }
+    .pm-h-line.big { height: 12px; width: 75%; background: rgba(255,255,255,0.35); }
+    .pm-h-btn {
+      width: 70px;
+      height: 26px;
+      background: rgba(124,92,255,0.7);
+      border-radius: 6px;
+      margin-top: 12px;
+    }
+    .pm-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .pm-col { height: 50px; background: rgba(255,255,255,0.08); border-radius: 8px; }
+    .pm-products { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .pm-product .pm-img { height: 70px; background: rgba(255,255,255,0.1); border-radius: 8px; margin-bottom: 8px; }
+    .pm-p-line { height: 8px; width: 70%; background: rgba(255,255,255,0.2); border-radius: 99px; }
+    .pm-landing { display: flex; gap: 16px; align-items: center; }
+    .pm-landing-hero { flex: 1; }
+    .pm-landing-side { width: 90px; flex-shrink: 0; }
+    .pm-circle { width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, rgba(124,92,255,0.6), rgba(45,212,191,0.5)); }
+
+    /* Brand mock */
+    .brand-board {
+      text-align: center;
+      padding: 20px;
+      transform: scale(0.95);
+      transition: transform var(--transition);
+    }
+    .project-card:hover .brand-board { transform: scale(1); }
+    .brand-logo-mark { margin: 0 auto 14px; width: 72px; height: 72px; }
+    .brand-name {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fff7ed;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+    }
+    .brand-board.alt .brand-name { color: #ecfeff; }
+    .brand-swatches { display: flex; justify-content: center; gap: 10px; }
+    .brand-swatches span {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      border: 2px solid rgba(255,255,255,0.2);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+
+    /* Phone mock */
+    .phone-mock {
+      width: 150px;
+      height: 210px;
+      background: #0f172a;
+      border: 3px solid rgba(255,255,255,0.2);
+      border-radius: 28px;
+      padding: 10px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      transform: translateY(10px);
+      transition: transform var(--transition);
+    }
+    .project-card:hover .phone-mock { transform: translateY(0); }
+    .phone-notch {
+      width: 60px; height: 6px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 99px;
+      margin: 2px auto 14px;
+    }
+    .phone-screen { padding: 4px; }
+    .ph-greet { width: 50px; height: 6px; background: rgba(255,255,255,0.2); border-radius: 99px; margin-bottom: 8px; }
+    .ph-title { width: 90px; height: 10px; background: rgba(255,255,255,0.45); border-radius: 99px; margin-bottom: 14px; }
+    .ph-card { height: 55px; background: linear-gradient(135deg, rgba(124,92,255,0.7), rgba(45,212,191,0.5)); border-radius: 14px; margin-bottom: 14px; }
+    .ph-item { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .ph-dot { width: 18px; height: 18px; border-radius: 6px; background: rgba(255,255,255,0.15); flex-shrink: 0; }
+    .ph-line { height: 7px; flex: 1; background: rgba(255,255,255,0.15); border-radius: 99px; }
+
+    .project-overlay {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 2;
+    }
+    .project-tag {
+      background: rgba(11,16,32,0.55);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .project-info { padding: 22px; }
+    .project-info h3 { font-size: 1.15rem; margin-bottom: 8px; font-weight: 800; }
+    .project-info p { color: var(--muted); font-size: 0.92rem; line-height: 1.8; }
+
+    /* Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .process-step {
+      text-align: center;
+      padding: 24px 16px;
+      position: relative;
+    }
+    .step-num {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary-2);
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+    .step-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 20px;
+      background: linear-gradient(180deg, rgba(124,92,255,0.2), rgba(124,92,255,0.05));
+      border: 1px solid rgba(124,92,255,0.25);
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      box-shadow: 0 10px 25px rgba(124,92,255,0.12);
+    }
+    .process-step h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+    .process-step p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.9;
+    }
+    .process-connector {
+      padding-top: 78px;
+      width: 80px;
+    }
+    .process-connector svg { width: 100%; height: 24px; }
+
+    /* Testimonials */
+    .testimonials { background: linear-gradient(180deg, #0e1530 0%, var(--bg) 100%); }
+    .testimonials-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .testimonials-head .section-head { margin-bottom: 0; }
+    .testimonial-controls { display: flex; gap: 10px; }
+    .t-btn {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+      transition: var(--transition);
+    }
+    .t-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .testimonial-viewport {
+      overflow: hidden;
+    }
+    .testimonial-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      transition: transform 0.4s ease;
+    }
+    .testimonial-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 30px;
+    }
+    .t-stars {
+      color: #fbbf24;
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      margin-bottom: 18px;
+    }
+    .t-text {
+      color: #dbe2f7;
+      line-height: 2;
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+      min-height: 96px;
+    }
+    .t-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .t-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .t-author h4 { font-size: 1rem; margin-bottom: 2px; }
+    .t-author span { color: var(--muted); font-size: 0.83rem; }
+    .testimonial-dots {
+      display: none;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .dot-btn {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      padding: 0;
+      transition: var(--transition);
+    }
+    .dot-btn.active {
+      background: var(--primary);
+      width: 28px;
+      border-radius: 99px;
+    }
+
+    /* Pricing */
+    .pricing { background: #0a1022; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+    .pricing-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 32px 28px;
+      position: relative;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .pricing-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(124,92,255,0.35);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+    }
+    .pricing-card.popular {
+      border-color: rgba(124,92,255,0.55);
+      background: linear-gradient(180deg, rgba(124,92,255,0.16), rgba(255,255,255,0.03));
+      box-shadow: 0 20px 50px rgba(124,92,255,0.18);
+    }
+    .popular-badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      background: linear-gradient(135deg, var(--primary), #5a3fd9);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .plan-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.06);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+    }
+    .pricing-top h3 { font-size: 1.35rem; margin-bottom: 6px; font-weight: 800; }
+    .pricing-top p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+    .pricing-price {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .pricing-price .amount {
+      font-size: 2.6rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .pricing-price .currency {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .pricing-features { margin-bottom: 28px; flex: 1; }
+    .pricing-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      color: #dbe2f7;
+      font-size: 0.94rem;
+    }
+    .pricing-features li.muted { color: #7f88a8; }
+    .pf-check {
+      width: 22px; height: 22px;
+      background: rgba(45,212,191,0.12);
+      color: var(--accent);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .pf-check.dim {
+      background: rgba(255,255,255,0.05);
+      color: #6b7394;
+    }
+    .btn-block { width: 100%; justify-content: center; }
+    .pricing-note {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 28px;
+      font-size: 0.9rem;
+    }
+    .pricing-note a { color: var(--primary-2); font-weight: 700; }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 50px;
+      align-items: start;
+    }
+    .faq-contact-card {
+      background: linear-gradient(135deg, rgba(124,92,255,0.12), rgba(45,212,191,0.08));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .faq-contact-icon {
+      width: 52px; height: 52px;
+      background: rgba(245,158,11,0.15);
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .faq-contact-card h4 { margin-bottom: 6px; font-size: 1.05rem; }
+    .faq-contact-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; line-height: 1.8; }
+    .faq-contact-link { color: var(--accent); font-weight: 700; font-size: 0.9rem; }
+    .faq-list { display: flex; flex-direction: column; gap: 16px; }
+    .faq-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .faq-item.open {
+      border-color: rgba(124,92,255,0.35);
+      background: rgba(124,92,255,0.06);
+    }
+    .faq-question {
+      width: 100%;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .faq-icon {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: var(--transition);
+      color: var(--primary-2);
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background: rgba(124,92,255,0.2);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .faq-answer-inner {
+      padding: 0 22px 22px;
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 0.94rem;
+    }
+
+    /* Contact */
+    .contact { padding-bottom: 100px; }
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .contact-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .c-icon {
+      width: 46px; height: 46px;
+      background: rgba(124,92,255,0.12);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .contact-card h4 { font-size: 0.95rem; margin-bottom: 4px; }
+    .contact-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; word-break: break-word; }
+    .contact-socials {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .social-label { color: var(--muted); font-weight: 700; }
+    .social-links { display: flex; gap: 10px; }
+    .social-link {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.8rem;
+      transition: var(--transition);
+    }
+    .social-link:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .contact-form-wrap {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #e6e9f7;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(11,16,32,0.55);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--text);
+      transition: var(--transition);
+      min-height: 50px;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #7f88a8; }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: rgba(124,92,255,0.8);
+      box-shadow: 0 0 0 4px rgba(124,92,255,0.12);
+    }
+    .form-group select option { background: #151d3b; color: #fff; }
+    .form-group textarea { resize: vertical; min-height: 140px; line-height: 1.8; }
+    .submit-btn { margin-top: 8px; font-size: 1rem; padding: 16px 28px; }
+    .form-note {
+      margin-top: 14px;
+      color: #8f98b8;
+      font-size: 0.8rem;
+      line-height: 1.8;
+    }
+    .form-feedback {
+      margin-top: 16px;
+      padding: 0;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      line-height: 1.8;
+      display: none;
+    }
+    .form-feedback.show { display: block; padding: 14px 16px; }
+    .form-feedback.success {
+      background: rgba(45,212,191,0.1);
+      border: 1px solid rgba(45,212,191,0.25);
+      color: #99f6e4;
+    }
+    .form-feedback.error {
+      background: rgba(251,113,133,0.1);
+      border: 1px solid rgba(251,113,133,0.25);
+      color: #fecdd3;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 70px 0 0;
+      background: #080c1a;
+      border-top: 1px solid var(--line);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.7fr 0.7fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-brand p {
+      color: var(--muted);
+      margin: 20px 0 22px;
+      line-height: 1.9;
+      max-width: 340px;
+      font-size: 0.94rem;
+    }
+    .footer-socials { display: flex; gap: 10px; }
+    .footer-col h4 {
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+    .footer-col ul li { margin-bottom: 12px; }
+    .footer-col ul a {
+      color: var(--muted);
+      transition: var(--transition);
+      font-size: 0.94rem;
+    }
+    .footer-col ul a:hover { color: var(--text); padding-right: 4px; }
+    .footer-contact li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.8;
+    }
+    .fc-icon { flex-shrink: 0; }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 0 32px;
+      flex-wrap: wrap;
+    }
+    .footer-bottom p { color: #8f98b8; font-size: 0.88rem; }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { color: #8f98b8; font-size: 0.88rem; transition: color var(--transition); }
+    .footer-bottom-links a:hover { color: var(--text); }
+
+    /* Back to top */
+    .back-to-top {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #5a3fd9);
+      color: #fff;
+      border: none;
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 25px rgba(124,92,255,0.35);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: var(--transition);
+      z-index: 900;
+    }
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .back-to-top:hover { transform: translateY(-3px); }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal.show { display: flex; }
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 8, 20, 0.7);
+      backdrop-filter: blur(4px);
+    }
+    .modal-content {
+      position: relative;
+      background: #151d3b;
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      padding: 32px;
+      max-width: 640px;
+      width: 100%;
+      box-shadow: var(--shadow);
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 1.4rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .modal-content h3 { font-size: 1.5rem; margin-bottom: 16px; padding-left: 30px; }
+    .modal-content p { color: var(--muted); line-height: 1.9; margin-bottom: 12px; font-size: 0.95rem; }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+      .hero { padding-top: 130px; }
+      .hero-visual { max-width: 680px; margin-inline: auto; width: 100%; }
+      .about-grid { grid-template-columns: 1fr; gap: 50px; }
+      .about-visual { max-width: 620px; margin-inline: auto; width: 100%; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; gap: 30px; }
+      .process-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .process-connector { display: none; }
+    }
+    @media (max-width: 860px) {
+      .nav-links, .nav-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 620px; margin-inline: auto; }
+      .testimonial-track { grid-template-columns: 1fr; }
+      .testimonial-dots { display: flex; }
+      .testimonials-head { align-items: flex-start; }
+    }
+    @media (max-width: 700px) {
+      .section { padding: 72px 0; }
+      .container { width: min(100% - 40px, var(--container)); }
+      .services-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; padding: 28px 18px; }
+      .about-features { grid-template-columns: 1fr; }
+      .contact-cards { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero h1 { font-size: 2.1rem; }
+      .floating-card { display: none; }
+      .experience-badge { left: 10px; bottom: -16px; }
+      .contact-form-wrap { padding: 24px 20px; }
+      .process-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 420px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .stat-num { font-size: 2rem; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { justify-content: center; }
+      .trusted-inner { justify-content: center; text-align: center; }
+      .trusted-label { width: 100%; }
+    }
+  </style>
+
+  <script>
+    // Header scroll
+    const header = document.getElementById('header');
+    const backToTop = document.getElementById('backToTop');
+    function handleScroll() {
+      if (window.scrollY > 20) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+
+      if (window.scrollY > 500) backToTop.classList.add('show');
+      else backToTop.classList.remove('show');
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuToggle.classList.toggle('open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuToggle.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+        mobileMenu.classList.remove('open');
+        menuToggle.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Smooth scroll for in-page links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (!targetId || targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          const headerH = header.offsetHeight;
+          const top = target.getBoundingClientRect().top + window.scrollY - headerH - 10;
+          window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    function setActiveLink() {
+      let current = '';
+      sections.forEach(section => {
+        const top = section.offsetTop - 140;
+        if (window.scrollY >= top) current = section.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    }
+    window.addEventListener('scroll', setActiveLink, { passive: true });
+    setActiveLink();
+
+    // Stats counter
+    const statNums = document.querySelectorAll('.stat-num');
+    let statsDone = false;
+    function animateStats() {
+      if (statsDone) return;
+      const statsSection = document.querySelector('.stats');
+      if (!statsSection) return;
+      const rect = statsSection.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 80) {
+        statsDone = true;
+        statNums.forEach(el => {
+          const target = parseInt(el.dataset.target, 10) || 0;
+          const duration = 1800;
+          const start = performance.now();
+          function update(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const value = Math.floor(eased * target);
+            el.textContent = '+' + value;
+            if (progress < 1) requestAnimationFrame(update);
+            else el.textContent = '+' + target;
+          }
+          requestAnimationFrame(update);
+        });
+      }
+    }
+    window.addEventListener('scroll', animateStats, { passive: true });
+    animateStats();
+
+    // Portfolio filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        projectCards.forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hide', !match);
+        });
+      });
+    });
+
+    // Testimonials slider (mobile/simple)
+    const track = document.getElementById('testimonialTrack');
+    const dots = Array.from(document.querySelectorAll('.dot-btn'));
+    const prevBtn = document.getElementById('prevTestimonial');
+    const nextBtn = document.getElementById('nextTestimonial');
+    const cards = Array.from(track.children);
+    let currentSlide = 0;
+
+    function isMobileSlider() {
+      return window.innerWidth <= 860;
+    }
+
+    function renderSlider() {
+      if (isMobileSlider()) {
+        track.style.transform = `translateX(${currentSlide * 100}%)`;
+        track.style.display = 'flex';
+        track.style.gap = '0';
+        cards.forEach(card => {
+          card.style.minWidth = '100%';
+          card.style.flex = '0 0 100%';
+        });
+      } else {
+        track.style.transform = '';
+        track.style.display = '';
+        track.style.gap = '';
+        cards.forEach(card => {
+          card.style.minWidth = '';
+          card.style.flex = '';
+        });
+        currentSlide = 0;
+      }
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+    }
+
+    function goToSlide(index) {
+      const max = cards.length - 1;
+      currentSlide = (index + cards.length) % cards.length;
+      if (!isMobileSlider()) {
+        // On desktop just highlight by subtle scroll effect: cycle by moving first? Keep simple.
+        // We'll just scroll to the card.
+        cards[currentSlide].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+      }
+      renderSlider();
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (isMobileSlider()) goToSlide(currentSlide - 1);
+      else {
+        currentSlide = (currentSlide - 1 + cards.length) % cards.length;
+        cards[currentSlide].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+      }
+    });
+    nextBtn.addEventListener('click', () => {
+      if (isMobileSlider()) goToSlide(currentSlide + 1);
+      else {
+        currentSlide = (currentSlide + 1) % cards.length;
+        cards[currentSlide].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+      }
+    });
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        currentSlide = parseInt(dot.dataset.index, 10) || 0;
+        renderSlider();
+      });
+    });
+    window.addEventListener('resize', renderSlider);
+    renderSlider();
+
+    // FAQ accordion
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const btn = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        faqItems.forEach(other => {
+          other.classList.remove('open');
+          other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+          other.querySelector('.faq-answer').style.maxHeight = '0px';
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+    // Open first FAQ by default
+    if (faqItems.length > 0) {
+      const first = faqItems[0];
+      first.classList.add('open');
+      first.querySelector('.faq-question').setAttribute('aria-expanded', 'true');
+      const firstAnswer = first.querySelector('.faq-answer');
+      firstAnswer.style.maxHeight = firstAnswer.scrollHeight + 'px';
+    }
+
+    // Pricing plan selection -> prefill form
+    document.querySelectorAll('[data-plan]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const plan = btn.getAttribute('data-plan');
+        const planSelect = document.getElementById('plan');
+        if (planSelect) {
+          planSelect.value = plan;
+          // if not matched exactly, keep default
+          if (planSelect.value !== plan) {
+            Array.from(planSelect.options).forEach(opt => {
+              if (opt.value === plan) planSelect.value = plan;
+            });
+          }
+        }
+      });
+    });
+
+    // Contact form (local demo handling)
+    const form = document.getElementById('contactForm');
+    const feedback = document.getElementById('formFeedback');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      feedback.className = 'form-feedback';
+      feedback.textContent = '';
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const service = document.getElementById('service').value;
+      const plan = document.getElementById('plan').value;
+      const phone = document.getElementById('phone').value.trim();
+
+      if (!name || !email || !message) {
+        feedback.classList.add('show', 'error');
+        feedback.textContent = 'يرجى تعبئة الحقول المطلوبة: الاسم، البريد الإلكتروني، وتفاصيل المشروع.';
+        return;
+      }
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!emailOk) {
+        feedback.classList.add('show', 'error');
+        feedback.textContent = 'يرجى إدخال بريد إلكتروني صحيح.';
+        return;
+      }
+
+      const summary = [
+        'تم استلام طلبك بنجاح! (نسخة تجريبية محلية)',
+        'الاسم: ' + name,
+        phone ? 'الجوال: ' + phone : null,
+        'البريد: ' + email,
+        service ? 'الخدمة: ' + service : null,
+        plan ? 'الباقة: ' + plan : null
+      ].filter(Boolean).join(' | ');
+
+      feedback.classList.add('show', 'success');
+      feedback.textContent = summary + ' — سنعود إليك قريباً بإذن الله.';
+
+      form.reset();
+    });
+
+    // Back to top
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Modal for privacy/terms
+    const modal = document.getElementById('infoModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalClose = document.getElementById('modalClose');
+    const modalOverlay = document.getElementById('modalOverlay');
+
+    function openModal(title, paragraphs) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = paragraphs.map(p => '<p>' + p + '</p>').join('');
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('privacyLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal('سياسة الخصوصية', [
+        'نحن نحترم خصوصيتك ونلتزم بحماية بياناتك. المعلومات التي تشاركها معنا عبر نموذج التواصل (مثل الاسم والبريد الإلكتروني ورقم الجوال وتفاصيل المشروع) تُستخدم فقط للتواصل معك بخصوص طلبك وتقديم الخدمة المناسبة.',
+        'لا نقوم ببيع بياناتك أو مشاركتها مع أي طرف ثالث لأغراض تسويقية. قد نحتفظ ببيانات التواصل للرجوع إليها عند الحاجة لمتابعة المشروع أو تقديم الدعم.',
+        'هذا الموقع نموذج تعريفي، وعند إطلاق النسخة التشغيلية النهائية يمكن تحديث سياسة الخصوصية بما يتناسب مع آلية العمل الفعلية.'
+      ]);
+    });
+    document.getElementById('termsLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal('الشروط والأحكام', [
+        'المحتوى المعروض في هذا الموقع هو لأغراض تعريفية وعرض الخدمات. الأسعار والباقات المذكورة تقديرية وقد تتغير حسب نطاق المشروع والمتطلبات التفصيلية.',
+        'يتم الاتفاق على تفاصيل المشروع، المدة، التكلفة، وآلية التسليم بشكل واضح قبل بدء التنفيذ. أي طلبات إضافية خارج نطاق الاتفاق قد تتطلب تكلفة أو مدة إضافية.',
+        'باستخدامك لهذا الموقع أو تواصلك معنا، فإنك توافق على التواصل معك بخصوص طلبك. يمكن تحديث هذه الشروط عند الحاجة.'
+      ]);
+    });
+
+    modalClose.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+    });
+  </script>
+</body>
+</html>
