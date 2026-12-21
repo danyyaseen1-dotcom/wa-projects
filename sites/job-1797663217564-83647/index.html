@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="بهارات الضاعني - أجود أنواع البهارات والتوابل الأصيلة المختارة بعناية من أفضل المصادر.">
+  <title>بهارات الضاعني | أصالة الطعم وجودة العطاء</title>
+  <style>
+    :root {
+      --bg: #fbf6f0;
+      --bg-alt: #f3eadf;
+      --surface: #fffaf5;
+      --primary: #8b2f2a;
+      --primary-dark: #6f2320;
+      --accent: #d89b3d;
+      --accent-soft: #f0d7a6;
+      --text: #2f241d;
+      --muted: #6d5b4f;
+      --line: #e7d8c8;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(75, 35, 20, 0.08);
+      --shadow-lg: 0 18px 50px rgba(75, 35, 20, 0.14);
+      --transition: 0.3s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Tahoma", "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    .container {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 246, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(139, 47, 42, 0.08);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 78px;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), #b34a3a);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 18px rgba(139, 47, 42, 0.25);
+      flex-shrink: 0;
+    }
+    .brand-mark svg { width: 32px; height: 32px; }
+    .brand-name {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+    }
+    .brand-name strong {
+      font-size: 1.35rem;
+      color: var(--primary);
+      letter-spacing: 0.2px;
+    }
+    .brand-name span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+    .nav-links a {
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      transition: var(--transition);
+      position: relative;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+      background: rgba(139, 47, 42, 0.06);
+    }
+    .nav-cta {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 11px 20px !important;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(139, 47, 42, 0.2);
+    }
+    .nav-cta:hover {
+      background: var(--primary-dark) !important;
+      transform: translateY(-1px);
+    }
+    .menu-toggle {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 72px 0 40px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 900px 500px at 10% 20%, rgba(216, 155, 61, 0.18), transparent 70%),
+        radial-gradient(ellipse 700px 500px at 90% 10%, rgba(139, 47, 42, 0.10), transparent 70%),
+        linear-gradient(180deg, #fbf6f0 0%, #f6efe6 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+      min-height: 520px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid #ecdcc8;
+      color: var(--primary);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(75, 35, 20, 0.05);
+    }
+    .hero-badge .dot {
+      width: 9px;
+      height: 9px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(216, 155, 61, 0.18);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      line-height: 1.35;
+      color: #2a1b15;
+      margin-bottom: 20px;
+      letter-spacing: -0.3px;
+    }
+    .hero h1 .highlight {
+      color: var(--primary);
+      position: relative;
+      display: inline-block;
+    }
+    .hero h1 .highlight::after {
+      content: "";
+      position: absolute;
+      bottom: 8px;
+      right: 0;
+      left: 0;
+      height: 12px;
+      background: rgba(216, 155, 61, 0.25);
+      border-radius: 4px;
+      z-index: -1;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 32px;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: var(--transition);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(139, 47, 42, 0.22);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(139, 47, 42, 0.28);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border-color: #d9c6b6;
+    }
+    .btn-outline:hover {
+      background: #fff;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+    }
+    .stat {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      background: #fff;
+      border: 1px solid #ecdcc8;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .stat span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Hero Visual */
+    .hero-visual {
+      position: relative;
+      padding: 20px;
+    }
+    .hero-card {
+      background: linear-gradient(180deg, #fffaf5 0%, #f6ede2 100%);
+      border: 1px solid #eadaca;
+      border-radius: 32px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      left: -80px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(216,155,61,0.25), transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 10px;
+      position: relative;
+    }
+    .hero-card-top .tag {
+      background: rgba(139, 47, 42, 0.08);
+      color: var(--primary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .hero-card-top .note {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .spice-illustration {
+      width: 100%;
+      height: auto;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #fdf7f0 0%, #f1e4d3 100%);
+      border: 1px solid #efe1d1;
+    }
+    .floating-badge {
+      position: absolute;
+      background: #fff;
+      border: 1px solid #ecdcc8;
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 12px 28px rgba(75, 35, 20, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 2;
+    }
+    .floating-badge.quality {
+      bottom: 30px;
+      right: -10px;
+    }
+    .floating-badge.taste {
+      top: 30px;
+      left: -5px;
+    }
+    .floating-badge .fb-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .floating-badge.quality .fb-icon { background: #f9efe1; color: var(--accent); }
+    .floating-badge.taste .fb-icon { background: #f7e8e7; color: var(--primary); }
+    .floating-badge strong { display: block; font-size: 0.95rem; color: var(--text); line-height: 1.3; }
+    .floating-badge span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Section shared */
+    section { padding: 80px 0; }
+    .section-head {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 48px;
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+    .section-kicker::before,
+    .section-kicker::after {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3.8vw, 2.7rem);
+      color: #2a1b15;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* About */
+    .about {
+      background: #fff;
+      border-top: 1px solid #efe4d8;
+      border-bottom: 1px solid #efe4d8;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-visual-card {
+      background: linear-gradient(180deg, #f9f1e8 0%, #f2e5d5 100%);
+      border: 1px solid #eadaca;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .about-visual svg {
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+    }
+    .experience-badge {
+      position: absolute;
+      bottom: -18px;
+      left: 24px;
+      background: var(--primary);
+      color: #fff;
+      padding: 18px 24px;
+      border-radius: 18px;
+      box-shadow: 0 14px 30px rgba(139, 47, 42, 0.3);
+      text-align: center;
+      min-width: 150px;
+    }
+    .experience-badge strong {
+      display: block;
+      font-size: 1.8rem;
+      line-height: 1.1;
+      color: #f6d58a;
+    }
+    .experience-badge span {
+      font-size: 0.9rem;
+      opacity: 0.95;
+    }
+    .about-content .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .about-content p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .about-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 20px;
+      margin: 28px 0 10px;
+    }
+    .point {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+    }
+    .point-icon {
+      width: 38px;
+      height: 38px;
+      background: #fbf0e6;
+      border: 1px solid #f0dfcd;
+      color: var(--primary);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .point h4 {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .point p {
+      font-size: 0.88rem;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* Products */
+    .products {
+      background: var(--bg);
+    }
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .filter-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid #dfcdb9;
+      background: #fff;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: var(--transition);
+    }
+    .filter-btn:hover {
+      border-color: #cfa98f;
+      color: var(--primary);
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(139, 47, 42, 0.18);
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .product-card {
+      background: #fff;
+      border: 1px solid #eadfd2;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(75, 35, 20, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(75, 35, 20, 0.12);
+    }
+    .product-media {
+      position: relative;
+      background: linear-gradient(180deg, #fbf4ec 0%, #f1e3d2 100%);
+      padding: 18px;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #efe4d8;
+    }
+    .product-media svg {
+      width: 100%;
+      max-width: 210px;
+      height: 180px;
+      filter: drop-shadow(0 10px 18px rgba(60, 30, 10, 0.12));
+      transition: transform 0.4s ease;
+    }
+    .product-card:hover .product-media svg {
+      transform: scale(1.04) rotate(-2deg);
+    }
+    .product-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #fff;
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #ecdcc8;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+    }
+    .product-body {
+      padding: 20px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .product-category {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .product-body h3 {
+      font-size: 1.2rem;
+      color: #2f211a;
+      margin-bottom: 2px;
+    }
+    .product-body p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.75;
+      flex: 1;
+    }
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 14px;
+      border-top: 1px dashed #eadfce;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .product-meta .origin {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .product-meta .dot {
+      width: 7px;
+      height: 7px;
+      background: #7a9a5a;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Features / Why us */
+    .why {
+      background: linear-gradient(180deg, #f6efe7 0%, #fbf6f0 100%);
+      border-top: 1px solid #efe4d8;
+      border-bottom: 1px solid #efe4d8;
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+    .why-card {
+      background: #fff;
+      border: 1px solid #eadfce;
+      border-radius: 22px;
+      padding: 28px 22px;
+      text-align: center;
+      transition: var(--transition);
+      box-shadow: 0 4px 14px rgba(75, 35, 20, 0.04);
+    }
+    .why-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .why-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      background: linear-gradient(180deg, #fbf1e6, #f5e6d5);
+      border: 1px solid #efdcc8;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+    }
+    .why-icon svg { width: 32px; height: 32px; }
+    .why-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: #2f211a;
+    }
+    .why-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* Showcase banner */
+    .showcase {
+      padding: 40px 0 80px;
+      background: var(--bg);
+    }
+    .showcase-banner {
+      background: linear-gradient(135deg, #7a2622 0%, #a04235 45%, #8b3a2f 100%);
+      color: #fff;
+      border-radius: 30px;
+      padding: 44px 40px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 30px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(122, 38, 34, 0.25);
+    }
+    .showcase-banner::before {
+      content: "";
+      position: absolute;
+      top: -100px;
+      left: -60px;
+      width: 260px;
+      height: 260px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+    }
+    .showcase-banner::after {
+      content: "";
+      position: absolute;
+      bottom: -80px;
+      right: 20%;
+      width: 200px;
+      height: 200px;
+      background: rgba(216, 155, 61, 0.18);
+      border-radius: 50%;
+    }
+    .showcase-text { position: relative; z-index: 1; }
+    .showcase-text .kicker {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+      color: #f7e7cf;
+    }
+    .showcase-text h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .showcase-text p {
+      color: #f0dfd6;
+      font-size: 1.02rem;
+      max-width: 600px;
+      margin-bottom: 26px;
+      line-height: 1.9;
+    }
+    .showcase-text .btn-primary {
+      background: #f2c46a;
+      color: #5a2a12;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+    }
+    .showcase-text .btn-primary:hover {
+      background: #f7d285;
+    }
+    .showcase-visual {
+      position: relative;
+      z-index: 1;
+    }
+    .showcase-visual svg {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      height: auto;
+      filter: drop-shadow(0 18px 30px rgba(0,0,0,0.2));
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: #fff;
+      border-top: 1px solid #efe4d8;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: #fbf7f2;
+      border: 1px solid #eadfce;
+      border-radius: 22px;
+      padding: 28px;
+      position: relative;
+    }
+    .quote-mark {
+      color: #ead6c2;
+      margin-bottom: 10px;
+    }
+    .testimonial-card p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.9;
+      margin-bottom: 20px;
+      min-height: 72px;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #e8c9a0, #d89b3d);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .testimonial-author strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+    .testimonial-author span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .stars {
+      color: #d89b3d;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    /* Contact / Footer */
+    .contact {
+      background: var(--bg);
+      padding-bottom: 50px;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .contact-card {
+      background: #fff;
+      border: 1px solid #eadfce;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .contact-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      color: #2f211a;
+    }
+    .contact-card > p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .contact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .contact-icon {
+      width: 46px;
+      height: 46px;
+      background: #fbf1e6;
+      border: 1px solid #f0dfcd;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .contact-list strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .contact-list span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid #dcccbc;
+      background: #fdfaf7;
+      font: inherit;
+      color: var(--text);
+      outline: none;
+      transition: var(--transition);
+    }
+    .field input:focus,
+    .field textarea:focus {
+      border-color: #c98a7f;
+      box-shadow: 0 0 0 4px rgba(139, 47, 42, 0.06);
+      background: #fff;
+    }
+    .field textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+    .form-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: -4px;
+    }
+    .form-status {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #eef6ea;
+      color: #4f6a3a;
+      border: 1px solid #d8e6cf;
+      font-size: 0.92rem;
+    }
+    .form-status.show { display: block; }
+
+    /* Footer */
+    .site-footer {
+      background: #2a1d18;
+      color: #e8dace;
+      padding: 50px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.7fr 0.7fr 1fr;
+      gap: 30px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand .brand {
+      margin-bottom: 16px;
+    }
+    .footer-brand .brand-name strong { color: #fff3e3; }
+    .footer-brand .brand-name span { color: #cdbba9; }
+    .footer-brand p {
+      color: #cdbba9;
+      font-size: 0.94rem;
+      line-height: 1.9;
+      max-width: 320px;
+    }
+    .footer-col h4 {
+      color: #fff3e3;
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      color: #cdbba9;
+      font-size: 0.93rem;
+      transition: var(--transition);
+    }
+    .footer-links a:hover {
+      color: #f2c46a;
+      padding-right: 4px;
+    }
+    .footer-contact p {
+      color: #cdbba9;
+      font-size: 0.93rem;
+      margin-bottom: 10px;
+      line-height: 1.8;
+    }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0 28px;
+      color: #bba997;
+      font-size: 0.88rem;
+      flex-wrap: wrap;
+    }
+    .footer-bottom .slogan {
+      color: #e6c98f;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .products-grid { grid-template-columns: repeat(3, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 920px) {
+      .hero-grid,
+      .about-grid,
+      .showcase-banner,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding-top: 40px; }
+      .hero-visual { max-width: 680px; margin: 0 auto; width: 100%; }
+      .floating-badge.quality { right: 0; }
+      .floating-badge.taste { left: 0; }
+      .about-visual { max-width: 680px; margin: 0 auto 20px; width: 100%; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 24px;
+        left: 24px;
+        background: #fffaf5;
+        border: 1px solid #eadfce;
+        border-radius: 18px;
+        padding: 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        box-shadow: var(--shadow-lg);
+        display: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .about-points { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .showcase-banner { padding: 32px 24px; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(1180px, calc(100% - 32px)); }
+      .products-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 18px; }
+      .floating-badge { display: none; }
+      .btn { width: 100%; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .experience-badge { left: 16px; bottom: -14px; padding: 14px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="الصفحة الرئيسية">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 10C32 10 20 18 20 30C20 38.5 25.2 45 32 48C38.8 45 44 38.5 44 30C44 18 32 10 32 10Z" fill="#F2D28A"/>
+            <path d="M32 16C32 16 24 22.5 24 31C24 36.8 27.2 41.5 32 44C36.8 41.5 40 36.8 40 31C40 22.5 32 16 32 16Z" fill="#D89B3D"/>
+            <path d="M32 48V56" stroke="#F2D28A" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M26 54H38" stroke="#F2D28A" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-name">
+          <strong>بهارات الضاعني</strong>
+          <span>أصالة الطعم وجودة العطاء</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#products">منتجاتنا</a></li>
+        <li><a href="#why">لماذا نحن</a></li>
+        <li><a href="#contact" class="nav-cta">تواصل معنا</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content reveal">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          جودة تُنتقى بعناية من المصدر
+        </div>
+        <h1>نكهة أصيلة تبدأ من <span class="highlight">بهارات الضاعني</span></h1>
+        <p>
+          نقدّم لكم أجود أنواع البهارات والتوابل المختارة بعناية، لتمنح مطبخكم طعماً لا يُنسى
+          ورائحة تملأ المكان أصالة. من الحبة إلى الطحنة، نهتم بكل تفصيل يصنع الفرق.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#products">تصفح منتجاتنا</a>
+          <a class="btn btn-outline" href="#about">تعرف علينا</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L14.8 8.7L21 9.6L16.5 14L17.6 20.2L12 17.2L6.4 20.2L7.5 14L3 9.6L9.2 8.7L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <strong>جودة مضمونة</strong>
+              <span>اختيار دقيق لكل صنف</span>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 21C12 21 4 14.5 4 9.2C4 5.8 6.7 3 10.2 3C11.7 3 13 3.6 14 4.6C15 3.6 16.3 3 17.8 3C21.3 3 24 5.8 24 9.2C24 14.5 16 21 16 21H12Z" transform="scale(0.92) translate(1 1)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <strong>نكهة طبيعية</strong>
+              <span>بدون إضافات صناعية</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="hero-card">
+          <div class="hero-card-top">
+            <span class="tag">خلطاتنا المميزة</span>
+            <span class="note">طازجة • عطرة • أصيلة</span>
+          </div>
+
+          <!-- Hero Illustration (inline SVG image) -->
+          <svg class="spice-illustration" viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم توضيحي لمجموعة بهارات وتوابل متنوعة">
+            <defs>
+              <linearGradient id="bowlGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8a5a3a"/>
+                <stop offset="100%" stop-color="#5a3324"/>
+              </linearGradient>
+              <linearGradient id="bowlInner" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6d422f"/>
+                <stop offset="100%" stop-color="#4a2a1d"/>
+              </linearGradient>
+              <radialGradient id="saffronGrad" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#f6c45a"/>
+                <stop offset="100%" stop-color="#d8861a"/>
+              </radialGradient>
+              <radialGradient id="paprikaGrad" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#d45a4a"/>
+                <stop offset="100%" stop-color="#9e2f2a"/>
+              </radialGradient>
+              <radialGradient id="turmericGrad" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#f2c14f"/>
+                <stop offset="100%" stop-color="#d49a1f"/>
+              </radialGradient>
+              <radialGradient id="greenGrad" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#8aa36a"/>
+                <stop offset="100%" stop-color="#5f7a43"/>
+              </radialGradient>
+              <radialGradient id="brownGrad" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#a06a4a"/>
+                <stop offset="100%" stop-color="#6b3f2a"/>
+              </radialGradient>
+              <filter id="softShadow" x="-10%" y="-10%" width="130%" height="140%">
+                <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#5a2a1a" flood-opacity="0.18"/>
+              </filter>
+            </defs>
+
+            <!-- Background decorative circles -->
+            <circle cx="320" cy="250" r="190" fill="#f6ede1"/>
+            <circle cx="320" cy="250" r="150" fill="#f2e6d6" opacity="0.8"/>
+            <circle cx="120" cy="110" r="28" fill="#ecd8bd" opacity="0.7"/>
+            <circle cx="540" cy="120" r="20" fill="#e8cfc0" opacity="0.7"/>
+            <circle cx="560" cy="380" r="34" fill="#ecd8bd" opacity="0.6"/>
+
+            <!-- Decorative leaves -->
+            <g fill="#7a8f5a" opacity="0.55">
+              <ellipse cx="95" cy="300" rx="46" ry="18" transform="rotate(-35 95 300)"/>
+              <ellipse cx="130" cy="330" rx="38" ry="15" transform="rotate(-15 130 330)"/>
+              <ellipse cx="545" cy="290" rx="44" ry="17" transform="rotate(30 545 290)"/>
+              <ellipse cx="510" cy="330" rx="36" ry="14" transform="rotate(10 510 330)"/>
+            </g>
+            <g stroke="#6f8452" stroke-width="2" fill="none" opacity="0.6">
+              <path d="M60 320 C100 290, 140 290, 170 320"/>
+              <path d="M580 320 C540 290, 500 290, 470 320"/>
+            </g>
+
+            <!-- Steam/aroma -->
+            <g stroke="#d8b07a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8">
+              <path d="M280 95 C265 75, 295 60, 280 40"/>
+              <path d="M320 85 C305 65, 335 50, 320 30"/>
+              <path d="M360 95 C345 75, 375 60, 360 40"/>
+            </g>
+
+            <!-- Center bowl (main) -->
+            <g filter="url(#softShadow)">
+              <ellipse cx="320" cy="330" rx="165" ry="38" fill="#000" opacity="0.08"/>
+              <path d="M165 250 C165 250 175 360 320 370 C465 360 475 250 475 250" fill="url(#bowlGrad)"/>
+              <ellipse cx="320" cy="250" rx="155" ry="52" fill="url(#bowlInner)"/>
+              <ellipse cx="320" cy="246" rx="142" ry="44" fill="#7a4a34"/>
+              <!-- spice mound -->
+              <path d="M200 250 C220 210 270 195 320 192 C370 195 420 210 440 250 C420 272 370 286 320 286 C270 286 220 272 200 250 Z" fill="url(#paprikaGrad)"/>
+              <!-- texture dots -->
+              <g fill="#b84a42" opacity="0.55">
+                <circle cx="260" cy="235" r="4"/><circle cx="290" cy="220" r="3"/><circle cx="330" cy="215" r="4"/>
+                <circle cx="365" cy="228" r="3"/><circle cx="390" cy="245" r="4"/><circle cx="350" cy="255" r="3"/>
+                <circle cx="300" cy="258" r="4"/><circle cx="245" cy="250" r="3"/><circle cx="320" cy="240" r="5"/>
+              </g>
+              <!-- highlight -->
+              <path d="M235 225 C260 205 295 198 320 198" stroke="#e8a39a" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+            </g>
+
+            <!-- Small bowl left -->
+            <g filter="url(#softShadow)">
+              <ellipse cx="150" cy="365" rx="85" ry="24" fill="#000" opacity="0.07"/>
+              <path d="M75 320 C75 320 82 385 150 392 C218 385 225 320 225 320" fill="url(#bowlGrad)"/>
+              <ellipse cx="150" cy="320" rx="75" ry="28" fill="url(#bowlInner)"/>
+              <ellipse cx="150" cy="317" rx="68" ry="23" fill="#7a4a34"/>
+              <path d="M95 320 C108 296 130 288 150 286 C170 288 192 296 205 320 C190 334 170 342 150 342 C130 342 110 334 95 320 Z" fill="url(#turmericGrad)"/>
+              <g fill="#e8b85a" opacity="0.7">
+                <circle cx="130" cy="312" r="3"/><circle cx="150" cy="304" r="4"/><circle cx="170" cy="312" r="3"/><circle cx="150" cy="325" r="3"/>
+              </g>
+            </g>
+
+            <!-- Small bowl right -->
+            <g filter="url(#softShadow)">
+              <ellipse cx="500" cy="365" rx="85" ry="24" fill="#000" opacity="0.07"/>
+              <path d="M425 320 C425 320 432 385 500 392 C568 385 575 320 575 320" fill="url(#bowlGrad)"/>
+              <ellipse cx="500" cy="320" rx="75" ry="28" fill="url(#bowlInner)"/>
+              <ellipse cx="500" cy="317" rx="68" ry="23" fill="#7a4a34"/>
+              <path d="M445 320 C458 296 480 288 500 286 C520 288 542 296 555 320 C540 334 520 342 500 342 C480 342 460 334 445 320 Z" fill="url(#greenGrad)"/>
+              <g fill="#9bb07a" opacity="0.8">
+                <circle cx="480" cy="312" r="3"/><circle cx="500" cy="304" r="4"/><circle cx="520" cy="312" r="3"/><circle cx="505" cy="326" r="3"/>
+              </g>
+            </g>
+
+            <!-- Top small bowl -->
+            <g filter="url(#softShadow)">
+              <ellipse cx="320" cy="150" rx="78" ry="22" fill="#000" opacity="0.06"/>
+              <path d="M252 112 C252 112 258 168 320 174 C382 168 388 112 388 112" fill="url(#bowlGrad)"/>
+              <ellipse cx="320" cy="112" rx="68" ry="25" fill="url(#bowlInner)"/>
+              <ellipse cx="320" cy="109" rx="61" ry="20" fill="#7a4a34"/>
+              <path d="M270 112 C282 90 302 83 320 81 C338 83 358 90 370 112 C356 124 338 132 320 132 C302 132 284 124 270 112 Z" fill="url(#saffronGrad)"/>
+              <g fill="#f7d27a" opacity="0.8">
+                <circle cx="302" cy="104" r="3"/><circle cx="320" cy="98" r="3"/><circle cx="338" cy="105" r="3"/><circle cx="320" cy="118" r="3"/>
+              </g>
+            </g>
+
+            <!-- Scattered spices around -->
+            <g>
+              <!-- cinnamon sticks -->
+              <g transform="translate(70,170) rotate(-20)">
+                <rect x="0" y="0" width="90" height="14" rx="7" fill="#8a4a2f"/>
+                <rect x="4" y="3" width="82" height="4" rx="2" fill="#a65d3d" opacity="0.8"/>
+              </g>
+              <g transform="translate(82,188) rotate(-12)">
+                <rect x="0" y="0" width="85" height="13" rx="6.5" fill="#7a3f2a"/>
+                <rect x="4" y="3" width="77" height="4" rx="2" fill="#965236" opacity="0.8"/>
+              </g>
+
+              <!-- star anise -->
+              <g transform="translate(520,170)">
+                <g fill="#8b5a2b">
+                  <ellipse cx="0" cy="-18" rx="6" ry="16"/>
+                  <ellipse cx="0" cy="18" rx="6" ry="16"/>
+                  <ellipse cx="-18" cy="0" rx="16" ry="6"/>
+                  <ellipse cx="18" cy="0" rx="16" ry="6"/>
+                  <ellipse cx="-13" cy="-13" rx="6" ry="15" transform="rotate(-45 -13 -13)"/>
+                  <ellipse cx="13" cy="13" rx="6" ry="15" transform="rotate(-45 13 13)"/>
+                  <ellipse cx="13" cy="-13" rx="6" ry="15" transform="rotate(45 13 -13)"/>
+                  <ellipse cx="-13" cy="13" rx="6" ry="15" transform="rotate(45 -13 13)"/>
+                </g>
+                <circle cx="0" cy="0" r="7" fill="#6d4320"/>
+                <circle cx="0" cy="0" r="3" fill="#a06a3a"/>
+              </g>
+
+              <!-- peppercorns -->
+              <g fill="#4a3a2e">
+                <circle cx="455" cy="170" r="7"/><circle cx="470" cy="182" r="6"/><circle cx="442" cy="188" r="6.5"/>
+                <circle cx="458" cy="198" r="5.5"/><circle cx="478" cy="165" r="5"/>
+              </g>
+              <g fill="#6a5a4a" opacity="0.5">
+                <circle cx="452" cy="167" r="2"/><circle cx="467" cy="179" r="2"/><circle cx="440" cy="185" r="2"/>
+              </g>
+
+              <!-- chili peppers -->
+              <g transform="translate(90,430) rotate(-25)">
+                <path d="M0 20 C5 5 25 -5 55 0 C65 2 75 8 78 12 C70 18 55 18 40 22 C20 28 8 30 0 20 Z" fill="#c93a2f"/>
+                <path d="M8 18 C15 8 30 2 52 5" stroke="#e06a5f" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <path d="M-5 20 C-10 18 -12 14 -8 10 L2 14 Z" fill="#6a7a3a"/>
+              </g>
+              <g transform="translate(120,455) rotate(-10)">
+                <path d="M0 18 C5 5 25 -5 52 0 C62 2 70 8 72 12 C64 18 50 18 36 22 C18 27 8 28 0 18 Z" fill="#b83228"/>
+                <path d="M8 16 C15 8 30 3 48 5" stroke="#d85a50" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <path d="M-5 18 C-10 16 -12 12 -8 9 L2 13 Z" fill="#6a7a3a"/>
+              </g>
+
+              <!-- cardamom pods -->
+              <g transform="translate(540,430)">
+                <ellipse cx="0" cy="0" rx="14" ry="22" fill="#9aaa6a"/>
+                <path d="M0 -20 L0 20" stroke="#7f8f52" stroke-width="1.5"/>
+                <path d="M-8 -10 Q0 -5 8 -10" stroke="#7f8f52" stroke-width="1" fill="none"/>
+                <path d="M-8 5 Q0 10 8 5" stroke="#7f8f52" stroke-width="1" fill="none"/>
+                <ellipse cx="22" cy="14" rx="12" ry="19" fill="#8f9f5e" transform="rotate(25 22 14)"/>
+                <path d="M22 -5 L22 33" stroke="#7a8a4f" stroke-width="1.2" transform="rotate(25 22 14)"/>
+              </g>
+
+              <!-- scattered powder dots -->
+              <g fill="#d89b3d" opacity="0.5">
+                <circle cx="250" cy="400" r="3"/><circle cx="270" cy="415" r="2"/><circle cx="290" cy="405" r="4"/><circle cx="320" cy="420" r="2.5"/>
+                <circle cx="350" cy="408" r="3.5"/><circle cx="375" cy="418" r="2"/><circle cx="400" cy="400" r="3"/>
+              </g>
+              <g fill="#c44a3a" opacity="0.35">
+                <circle cx="260" cy="420" r="2"/><circle cx="305" cy="430" r="2.5"/><circle cx="340" cy="425" r="2"/><circle cx="385" cy="405" r="2.5"/>
+              </g>
+            </g>
+
+            <!-- Label ribbon -->
+            <g transform="translate(320,448)">
+              <path d="M-130 0 L-110 -18 L110 -18 L130 0 L110 18 L-110 18 Z" fill="#8b2f2a"/>
+              <text x="0" y="6" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="20" font-weight="bold" fill="#f6e7d0">مختارات الضاعني الفاخرة</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="floating-badge quality">
+          <div class="fb-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2L14 5L17.5 4.5L17 8L20 10L17 12L17.5 15.5L14 15L12 18L10 15L6.5 15.5L7 12L4 10L7 8L6.5 4.5L10 5L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M9 10L11 12L15 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <strong>جودة مميزة</strong>
+            <span>انتقاء ومعايرة دقيقة</span>
+          </div>
+        </div>
+
+        <div class="floating-badge taste">
+          <div class="fb-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 4C8.5 4 6 6.8 6 10.2C6 13.2 8 15.5 10.5 16.5V20H13.5V16.5C16 15.5 18 13.2 18 10.2C18 6.8 15.5 4 12 4Z" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M9 10C9.5 8.8 10.6 8 12 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <strong>طعم لا يُنسى</strong>
+            <span>نكهة تثري كل طبق</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- About -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="about-visual reveal">
+        <div class="about-visual-card">
+          <svg viewBox="0 0 560 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="صورة توضيحية لمكونات البهارات الطبيعية">
+            <defs>
+              <linearGradient id="abg1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff8f0"/>
+                <stop offset="100%" stop-color="#f0dfc9"/>
+              </linearGradient>
+              <radialGradient id="abowl" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#c97a52"/>
+                <stop offset="100%" stop-color="#7a3f2c"/>
+              </radialGradient>
+            </defs>
+            <rect width="560" height="480" rx="24" fill="url(#abg1)"/>
+            <circle cx="280" cy="250" r="175" fill="#f5e8d7"/>
+            <circle cx="280" cy="250" r="130" fill="#efe0cb" opacity="0.8"/>
+            <!-- decorative leaves -->
+            <g fill="#7f9160" opacity="0.55">
+              <ellipse cx="110" cy="140" rx="52" ry="20" transform="rotate(-30 110 140)"/>
+              <ellipse cx="450" cy="360" rx="55" ry="20" transform="rotate(25 450 360)"/>
+              <ellipse cx="455" cy="130" rx="40" ry="16" transform="rotate(35 455 130)"/>
+            </g>
+            <!-- mortar and pestle -->
+            <g>
+              <ellipse cx="280" cy="350" rx="130" ry="30" fill="#000" opacity="0.07"/>
+              <path d="M165 250 C165 250 175 355 280 365 C385 355 395 250 395 250" fill="#7a4a37"/>
+              <ellipse cx="280" cy="250" rx="115" ry="40" fill="#8f5a44"/>
+              <ellipse cx="280" cy="245" rx="100" ry="32" fill="#6a3f2d"/>
+              <!-- pestle -->
+              <g transform="rotate(25 360 170)">
+                <rect x="330" y="90" width="34" height="150" rx="12" fill="#a06a4f"/>
+                <rect x="336" y="96" width="10" height="130" rx="5" fill="#bc8668" opacity="0.7"/>
+                <ellipse cx="347" cy="242" rx="28" ry="18" fill="#8a5a42"/>
+              </g>
+              <!-- spices inside -->
+              <ellipse cx="280" cy="245" rx="88" ry="26" fill="#b5543a"/>
+              <g>
+                <circle cx="245" cy="238" r="8" fill="#5a3a2a"/>
+                <circle cx="268" cy="230" r="7" fill="#5a3a2a"/>
+                <circle cx="292" cy="235" r="8" fill="#5a3a2a"/>
+                <circle cx="315" cy="244" r="7" fill="#5a3a2a"/>
+                <circle cx="260" cy="252" r="6" fill="#5a3a2a"/>
+                <circle cx="285" cy="255" r="7" fill="#5a3a2a"/>
+                <circle cx="305" cy="228" r="6" fill="#5a3a2a"/>
+                <circle cx="235" cy="250" r="6" fill="#5a3a2a"/>
+                <circle cx="325" cy="235" r="6" fill="#5a3a2a"/>
+              </g>
+              <!-- powder burst -->
+              <g fill="#d98a42" opacity="0.75">
+                <circle cx="210" cy="200" r="5"/><circle cx="195" cy="185" r="3"/><circle cx="225" cy="180" r="4"/>
+                <circle cx="350" cy="205" r="4"/><circle cx="365" cy="190" r="3"/><circle cx="340" cy="185" r="5"/>
+              </g>
+            </g>
+            <!-- spice jars on sides -->
+            <g transform="translate(95,300)">
+              <rect x="0" y="20" width="58" height="80" rx="10" fill="#f7efe3" stroke="#dccab5" stroke-width="2"/>
+              <rect x="6" y="8" width="46" height="18" rx="5" fill="#8b2f2a"/>
+              <rect x="8" y="45" width="42" height="40" rx="6" fill="#e6a23a" opacity="0.25"/>
+              <text x="29" y="72" text-anchor="middle" font-family="Tahoma, Arial" font-size="11" fill="#8b5a3a" font-weight="bold">كركم</text>
+            </g>
+            <g transform="translate(405,290)">
+              <rect x="0" y="20" width="58" height="80" rx="10" fill="#f7efe3" stroke="#dccab5" stroke-width="2"/>
+              <rect x="6" y="8" width="46" height="18" rx="5" fill="#8b2f2a"/>
+              <rect x="8" y="45" width="42" height="40" rx="6" fill="#b54a3a" opacity="0.2"/>
+              <text x="29" y="72" text-anchor="middle" font-family="Tahoma, Arial" font-size="11" fill="#8b5a3a" font-weight="bold">بابريكا</text>
+            </g>
+            <!-- small label -->
+            <g transform="translate(280,78)">
+              <rect x="-110" y="-22" width="220" height="44" rx="22" fill="#fffaf3" stroke="#eadaca" stroke-width="1.5"/>
+              <text x="0" y="7" text-anchor="middle" font-family="Tahoma, Arial" font-size="18" fill="#8b2f2a" font-weight="bold">من الطبيعة إلى مائدتكم</text>
+            </g>
+          </svg>
+        </div>
+        <div class="experience-badge">
+          <strong>+100%</strong>
+          <span>شغف بالجودة</span>
+        </div>
+      </div>
+
+      <div class="about-content reveal">
+        <div class="section-kicker" style="justify-content:flex-start;">من نحن</div>
+        <h2 style="font-size:clamp(1.7rem,3.5vw,2.6rem); color:#2a1b15; line-height:1.4; margin-bottom:18px;">
+          بهارات الضاعني... اسم يثق به عشّاق النكهة الأصيلة
+        </h2>
+        <p class="lead">
+          في بهارات الضاعني نؤمن أن سر الطبخة المميزة يبدأ من بهار مميز. لذلك نحرص على اختيار أجود
+          أنواع التوابل والبهارات من مصادر موثوقة، ومعالجتها وتخزينها بعناية للحفاظ على رائحتها
+          القوية وطعمها الطبيعي.
+        </p>
+        <p>
+          نوفّر تشكيلة واسعة تناسب المطبخ اليومي والمناسبات الخاصة، من البهارات المفردة إلى الخلطات
+          المتوازنة التي تمنح أطباقكم هوية وطعماً لا يُقاوم. هدفنا أن نكون الخيار الأول لكل من يبحث
+          عن الجودة، النظافة، والمذاق الأصيل.
+        </p>
+
+        <div class="about-points">
+          <div class="point">
+            <div class="point-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7L9 18L4 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <h4>اختيار بعناية</h4>
+              <p>ننتقي الأصناف بعناية لضمان أفضل نكهة وجودة.</p>
+            </div>
+          </div>
+          <div class="point">
+            <div class="point-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7L9 18L4 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <h4>نكهة طبيعية</h4>
+              <p>طعم أصيل ورائحة غنية تعكس جودة المصدر.</p>
+            </div>
+          </div>
+          <div class="point">
+            <div class="point-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7L9 18L4 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <h4>تشكيلة متنوعة</h4>
+              <p>بهارات مفردة وخلطات تلائم جميع الأذواق.</p>
+            </div>
+          </div>
+          <div class="point">
+            <div class="point-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7L9 18L4 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <h4>ثقة واهتمام</h4>
+              <p>نعتني بالتفاصيل لأن رضاكم هو سر نجاحنا.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Products -->
+  <section class="products" id="products">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-kicker">منتجاتنا</div>
+        <h2>تشكيلة بهارات تُثري كل مائدة</h2>
+        <p>اخترنا لكم مجموعة من أشهر وأجود البهارات التي لا غنى عنها في كل مطبخ، بجودة تلمسها من أول رائحة.</p>
+      </div>
+
+      <div class="filters reveal" id="filters">
+        <button class="filter-btn active" data-filter="all">الكل</button>
+        <button class="filter-btn" data-filter="single">بهارات مفردة</button>
+        <button class="filter-btn" data-filter="mix">خلطات مميزة</button>
+        <button class="filter-btn" data-filter="hot">نكهات حارة</button>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+
+        <!-- Product 1: Turmeric -->
+        <article class="product-card reveal" data-category="single">
+          <div class="product-media">
+            <span class="product-badge">الأكثر طلباً</span>
+            <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="صورة توضيحية للكركم">
+              <defs>
+                <radialGradient id="turmG" cx="35%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#f7cf62"/>
+                  <stop offset="100%" stop-color="#d79a1e"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="100" cy="150" rx="70" ry="14" fill="#000" opacity="0.07"/>
+              <!-- bowl -->
+              <path d="M35 95 C35 95 42 145 100 150 C158 145 165 95 165 95" fill="#7a4a37"/>
+              <ellipse cx="100" cy="95" rx="65" ry="22" fill="#8f5a44"/>
+              <ellipse cx="100" cy="92" rx="58" ry="18" fill="#6d412f"/>
+              <path d="M52 92 C62 72 82 65 100 63 C118 65 138 72 148 92 C136 104 118 110 100 110 C82 110 64 104 52 92 Z" fill="url(#turmG)"/>
+              <!-- turmeric roots -->
+              <g transform="translate(100,45)">
+                <path d="M-30 25 C-35 10 -25 -10 -5 -15 C10 -18 25 -10 30 5 C35 20 25 35 5 38 C-15 40 -25 35 -30 25 Z" fill="#e0a030" transform="rotate(-15)"/>
+                <path d="M-15 30 C-20 15 -10 0 10 0 C25 0 35 15 30 30 C25 42 5 48 -10 42 Z" fill="#f0b84a" transform="rotate(10 10 20)"/>
+                <path d="M-5 5 C0 -5 15 -5 20 5 C22 12 15 18 5 18 C-5 18 -10 12 -5 5 Z" fill="#f7cc6a"/>
+                <circle cx="35" cy="25" r="10" fill="#e8aa35"/>
+                <circle cx="-25" cy="40" r="8" fill="#dea22e"/>
+              </g>
+              <g fill="#f9da86" opacity="0.8">
+                <circle cx="82" cy="86" r="3"/><circle cx="100" cy="80" r="3.5"/><circle cx="118" cy="87" r="3"/>
+              </g>
+            </svg>
+          </div>
+          <div class="product-body">
+            <span class="product-category">بهار مفرد</span>
+            <h3>كركم فاخر</h3>
+            <p>لون ذهبي غني ونكهة دافئة مميزة، مثالي للأرز واليخنات والأطباق اليومية.</p>
+            <div class="product-meta">
+              <span class="origin"><span class="dot"></span>جودة منتقاة</span>
+              <span>مطحون طازج</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 2: Black Pepper -->
+        <article class="product-card reveal" data-category="single">
+          <div class="product-media">
+            <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="صورة توضيحية للفلفل الأسود">
+              <defs>
+                <radialGradient id="pepG" cx="35%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#6a5a4a"/>
+                  <stop offset="100%" stop-color="#2f2520"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="100" cy="150" rx="70" ry="14" fill="#000" opacity="0.07"/>
+              <path d="M35 95 C35 95 42 145 100 150 C158 145 165 95 165 95" fill="#7a4a37"/>
+              <ellipse cx="100" cy="95" rx="65" ry="22" fill="#8f5a44"/>
+              <ellipse cx="100" cy="92" rx="58" ry="18" fill="#6d412f"/>
+              <path d="M52 92 C62 72 82 65 100 63 C118 65 138 72 148 92 C136 104 118 110 100 110 C82 110 64 104 52 92 Z" fill="url(#pepG)"/>
+              <!-- peppercorns pile -->
+              <g fill="#3a2f28">
+                <circle cx="80" cy="88" r="8"/><circle cx="96" cy="82" r="9"/><circle cx="114" cy="86" r="8"/>
+                <circle cx="128" cy="94" r="7"/><circle cx="72" cy="98" r="7"/><circle cx="90" cy="98" r="8"/>
+                <circle cx="108" cy="100" r="8"/><circle cx="122" cy="82" r="6"/><circle cx="100" cy="72" r="7"/>
+                <circle cx="84" cy="76" r="6"/><circle cx="116" cy="74" r="6"/>
+              </g>
+              <g fill="#6a5f58" opacity="0.5">
+                <circle cx="78" cy="85" r="2.5"/><circle cx="94" cy="79" r="2.5"/><circle cx="112" cy="83" r="2.5"/>
+                <circle cx="106" cy="97" r="2.5"/><circle cx="88" cy="95" r="2.5"/>
+              </g>
+              <!-- spoon hint -->
+              <g transform="translate(130,35) rotate(30)">
+                <rect x="0" y="0" width="12" height="70" rx="5" fill="#c9a87a"/>
+                <ellipse cx="6" cy="78" rx="16" ry="20" fill="#d8bc92"/>
+                <ellipse cx="6" cy="78" rx="11" ry="14" fill="#caa87e"/>
+              </g>
+            </svg>
+          </div>
+          <div class="product-body">
+            <span class="product-category">بهار مفرد</span>
+            <h3>فلفل أسود</h3>
+            <p>حبوب فلفل قوية العطرية تمنح أطباقك حرارة متوازنة ونكهة عميقة.</p>
+            <div class="product-meta">
+              <span class="origin"><span class="dot"></span>جودة منتقاة</span>
+              <span>حب كامل</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 3: Paprika -->
+        <article class="product-card reveal" data-category="hot">
+          <div class="product-media">
+            <span class="product-badge">نكهة غنية</span>
+            <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="صورة توضيحية للبابريكا">
+              <defs>
+                <radialGradient id="papG" cx="35%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#e05a4a"/>
+                  <stop offset="100%" stop-color="#a82a24"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="100" cy="150" rx="70" ry="14" fill="#000" opacity="0.07"/>
+              <path d="M35 95 C35 95 42 145 100 150 C158 145 165 95 165 95" fill="#7a4a37"/>
+              <ellipse cx="100" cy="95" rx="65" ry="22" fill="#8f5a44"/>
+              <ellipse cx="100" cy="92" rx="58" ry="18" fill="#6d412f"/>
+              <path d="M52 92 C62 72 82 65 100 63 C118 65 138 72 148 92 C136 104 118 110 100 110 C82 110 64 104 52 92 Z" fill="url(#papG)"/>
+              <!-- chili peppers decoration -->
+              <g transform="translate(60,20) rotate(10)">
+                <path d="M30 80 C35 55 60 35 95 30 C115 28 135 35 145 45 C130 60 105 65 80 75 C60 83 45 90 30 80 Z" fill="#d83a30"/>
+                <path d="M45 72 C55 55 75 42 100 38" stroke="#ee7a6f" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M22 78 C15 74 12 66 18 60 L32 70 Z" fill="#6a8a3a"/>
+                <path d="M18 60 L10 52" stroke="#6a8a3a" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <g fill="#f08a80" opacity="0.6">
+                <circle cx="85" cy="90" r="3"/><circle cx="105" cy="84" r="3.5"/><circle cx="120" cy="95" r="3"/>
+              </g>
+            </svg>
+          </div>
+          <div class="product-body">
+            <span class="product-category">نكهة حارة</span>
+            <h3>بابريكا</h3>
+            <p>لون أحمر جذاب وطعم مدخن خفيف يضيف لمسة شهية للشواء والصلصات.</p>
+            <div class="product-meta">
+              <span class="origin"><span class="dot"></span>جودة منتقاة</span>
+              <span>لون طبيعي</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 4: Cumin -->
+        <article class="product-card reveal" data-category="single">
+          <div class="product-media">
+            <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="صورة توضيحية للكمون">
+              <defs>
+                <radialGradient id="cumG" cx="35%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#b8905a"/>
+                  <stop offset="100%" stop-color="#7a5a32"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="100" cy="150" rx="70" ry="14" fill="#000" opacity="0.07"/>
+              <path d="M35 95 C35 95 42 145 100 150 C158 145 165 95 165 95" fill="#7a4a37"/>
+              <ellipse cx="100" cy="95" rx="65" ry="22" fill="#8f5a44"/>
+              <ellipse cx="100" cy="92" rx="58" ry="18" fill="#6d412f"/>
+              <path d="M52 92 C62 72 82 65 100 63 C118 65 138 72 148 92 C136 104 118 110 100 110 C82 110 64 104 52 92 Z" fill="url(#cumG)"/>
+              <!-- cumin seeds -->
+              <g fill="#8a6a42">
+                <ellipse cx="78" cy="86" rx="8" ry="3.5" transform="rotate(-20 78 86)"/>
+                <ellipse cx="95" cy="80" rx="8" ry="3.5" transform="rotate(15 95 80)"/>
+                <ellipse cx="112" cy="84" rx="8" ry="3.5" transform="rotate(-10 112 84)"/>
+                <ellipse cx="126" cy="94" rx="7" ry="3.2" transform="rotate(25 126 94)"/>
+                <ellipse cx="70" cy="96" rx="7" ry="3.2" transform="rotate(-30 70 96)"/>
+                <ellipse cx="90" cy="98" rx="8" ry="3.5" transform="rotate(5 90 98)"/>
+                <ellipse cx="108" cy="100" rx="8" ry="3.5" transform="rotate(-15 108 100)"/>
+                <ellipse cx="100" cy="72" rx="7" ry="3" transform="rotate(10 100 72)"/>
+                <ellipse cx="120" cy="76" rx="7" ry="3" transform="rotate(-25 120 76)"/>
+              </g>
+              <g stroke="#c8a87a" stroke-width="0.8" fill="none">
+                <line x1="74" y1="86" x2="82" y2="86" transform="rotate(-20 78 86)"/>
+                <line x1="91" y1="80" x2="99" y2="80" transform="rotate(15 95 80)"/>
+                <line x1="108" y1="84" x2="116" y2="84" transform="rotate(-10 112 84)"/>
+              </g>
+              <!-- wooden scoop -->
+              <g transform="translate(25,45) rotate(-20)">
+                <rect x="0" y="0" width="10" height="55" rx="4" fill="#caa06a"/>
+                <ellipse cx="5" cy="62" rx="14" ry="16" fill="#ddb87e"/>
+                <ellipse cx="5" cy="62" rx="9" ry="11" fill="#cfa06a"/>
+              </g>
+            </svg>
+          </div>
+          <div class="product-body">
+            <span class="product-category">بهار مفرد</span>
+            <h3>كمون بلدي</h3>
+            <p>رائحة قوية وطعم أصيل يعزز نكهة الأطباق الشعبية واليخنات والمقبلات.</p>
+            <div class="product-meta">
+              <span class="origin"><span class="dot"></span>جودة منتقاة</span>
+              <span>نقي 100%</span>
+            </div>
+          </div>
+        </article>
+        <!-- Product 5: Cardamom -->
+        <article class="product-card reveal" data-category="single">
+          <div class="product-media">
+            <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="صورة توضيحية للهيل">
+              <defs>
+                <radialGradient id="cardG" cx="35%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#b5c47a"/>
+                  <stop offset="100%" stop-color="#7a8f4a"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="100" cy="150" rx="70" ry="14" fill="#000" opacity="0.07"/>
+              <path d="M35 95 C35 95 42 145 100 150 C158 145 165 95 165 95" fill="#7a4a37"/>
+              <ellipse cx="100" cy="95" rx="65" ry="22" fill="#8f5a44"/>
+              <ellipse cx="100" cy="92" rx="58" ry="18" fill="#6d412f"/>
+              <path d="M52 92 C62 72 82 65 100 63 C118 65 138 72 148 92 C136 104 118 110 100 110 C82 110 64 104 52 92 Z" fill="url(#cardG)"/>
+              <!-- cardamom pods -->
+              <g>
+                <g transform="translate(75,75) rotate(-20)">
+                  <ellipse cx="0" cy="0" rx="12" ry="20" fill="#9fb06a"/>
+                  <path d="M0 -18 L0 18" stroke="#7f904f" stroke-width="1.2"/>
+                  <path d="M-7 -8 Q0 -4 7 -8" stroke="#7f904f" stroke-width="0.8" fill="none"/>
+                  <path d="M-7 6 Q0 10 7 6" stroke="#7f904f" stroke-width="0.8" fill="none"/>
+                  <path d="M0 -20 Q3 -24 0 -26 Q-3 -24 0 -20" fill="#8a9a58"/>
+                </g>
+                <g transform="translate(100,68) rotate(10)">
+                  <ellipse cx="0" cy="0" rx="13" ry="22" fill="#a8ba72"/>
+                  <path d="M0 -20 L0 20" stroke="#829454" stroke-width="1.2"/>
+                  <path d="M-8 -9 Q0 -4 8 -9" stroke="#829454" stroke-width="0.8" fill="none"/>
+                  <path d="M-8 7 Q0 11 8 7" stroke="#829454" stroke-width="0.8" fill="none"/>
+                </g>
+                <g transform="translate(125,78) rotate(35)">
+                  <ellipse cx="0" cy="0" rx="11" ry="19" fill="#95a662"/>
+                  <path d="M0 -17 L0 17" stroke="#7a8a4c" stroke-width="1.1"/>
+                  <path d="M-6 -7 Q0 -3 6 -7" stroke="#7a8a4c" stroke-width="0.8" fill="none"/>
+                </g>
+                <g transform="translate(92,95) rotate(-5)">
+                  <ellipse cx="0" cy="0" rx="10" ry="17" fill="#8fa05a"/>
+                  <path d="M0 -15 L0 15" stroke="#768648" stroke-width="1"/>
+                </g>
+                <g transform="translate(115,98) rotate(20)">
+                  <ellipse cx="0" cy="0" rx="10" ry="17" fill="#9aaa64"/>
+                  <path d="M0 -15 L0 15" stroke="#7f904f" stroke-width="1"/>
+                </g>
+              </g>
+              <!-- seeds hint -->
+              <g fill="#3a2a1a" opacity="0.5">
+                <circle cx="145" cy="55" r="2.5"/><circle cx="152" cy="62" r="2"/><circle cx="140" cy="65" r="2"/>
+              </g>
+            </svg>
+          </div>
+          <div class="product-body">
+            <span class="product-category">بهار مفرد</span>
+            <h3>هيل فاخر</h3>
+            <p>عطر مميز يضيف لمسة فاخرة للقهوة والحلويات والأطباق الخليجية.</p>
+            <div class="product-meta">
+              <span class="origin"><span class="dot"></span>جودة منتقاة</span>
+              <span>رائحة نفّاذة</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 6: Cinnamon -->
+        <article class="product-card reveal" data-category="single">
+          <div class="product-media">
+            <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="صورة توضيحية للقرفة">
+              <defs>
+                <linearGradient id="cinG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#b06a42"/>
+                  <stop offset="100%" stop-color="#7a3f28"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="100" cy="150" rx="70" ry="14" fill="#000" opacity="0.07"/>
+              <!-- cinnamon sticks bundle -->
+              <g transform="translate(30,40)">
+                <g transform="rotate(-15 70 60)">
+                  <path d="M10 70 C10 40 20 20 35 10 L55 10 C70 20 80 40 80 70 C80 95 70 110 55 115 L35 115 C20 110 10 95 10 70 Z" fill="#8a4a30"/>
+                  <path d="M18 70 C18 45 26 28 38 20 L52 20 C64 28 72 45 72 70 C72 90 64 102 52 107 L38 107 C26 102 18 90 18 70 Z" fill="#a65f3f"/>
+                  <path d="M28 70 C28 50 34 38 42 32 L48 32 C56 38 62 50 62 70 C62 86 56 96 48 100 L42 100 C34 96 28 86 28 70 Z" fill="#c47a58"/>
+                  <path d="M36 70 C36 55 40 46 45 42 C50 46 54 55 54 70 C54 82 50 90 45 93 C40 90 36 82 36 70 Z" fill="#8a4a30"/>
+                </g>
+                <g transform="rotate(10 100 65)">
+                  <path d="M50 75 C50 45 60 25 75 15 L95 15 C110 25 120 45 120 75 C120 100 110 115 95 120 L75 120 C60 115 50 100 50 75 Z" fill="#7a3f28"/>
+                  <path d="M58 75 C58 50 66 33 78 25 L92 25 C104 33 112 50 112 75 C112 95 104 107 92 112 L78 112 C66 107 58 95 58 75 Z" fill="#9a5638"/>
+                  <path d="M68 75 C68 55 74 43 82 37 L88 37 C96 43 102 55 102 75 C102 91 96 101 88 105 L82 105 C74 101 68 91 68 75 Z" fill="#b86d4d"/>
+                  <path d="M76 75 C76 60 80 51 85 47 C90 51 94 60 94 75 C94 87 90 95 85 98 C80 95 76 87 76 75 Z" fill="#7a3f28"/>
+                </g>
+                <g transform="rotate(-2 80 75)">
+                  <path d="M30 80 C30 55 38 38 50 30 L66 30 C78 38 86 55 86 80 C86 100 78 112 66 116 L50 116 C38 112 30 100 30 80 Z" fill="#844530"/>
+                  <path d="M38 80 C38 60 44 46 53 40 L63 40 C72 46 78 60 78 80 C78 96 72 106 63 110 L53 110 C44 106 38 96 38 80 Z" fill="#a85f42"/>
+                  <path d="M46 80 C46 64 50 54 56 49 L60 49 C66 54 70 64 70 80 C70 92 66 100 60 104 L56 104 C50 100 46 92 46 80 Z" fill="#7a402a"/>
+                </g>
+              </g>
+              <!-- powder -->
+              <ellipse cx="100" cy="145" rx="55" ry="10" fill="#c8895a" opacity="0.35"/>
+            </svg>
+          </div>
+          <div class="product-body">
+            <span class="product-category">بهار مفرد</span>
+            <h3>قرفة</h3>
+            <p>نكهة دافئة وحلوة المذاق، مثالية للحلويات والمشروبات والمخبوزات.</p>
+            <div class="product-meta">
+              <span class="origin"><span class="dot"></span>جودة منتقاة</span>
+              <span>عيدان طبيعية</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 7: Mixed Spice -->
+        <article class="product-card reveal" data-category="mix">
+          <div class="product-media">
+            <span class="product-badge">خلطة خاصة</span>
+            <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="صورة توضيحية للبهار المشكل">
+              <defs>
+                <radialGradient id="mixG" cx="35%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#c87a50"/>
+                  <stop offset="100%" stop-color="#8a3f2a"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="100" cy="150" rx="70" ry="14" fill="#000" opacity="0.07"/>
+              <path d="M35 95 C35 95 42 145 100 150 C158 145 165 95 165 95" fill="#7a4a37"/>
+              <ellipse cx="100" cy="95" rx="65" ry="22" fill="#8f5a44"/>
+              <ellipse cx="100" cy="92" rx="58" ry="18" fill="#6d412f"/>
+              <path d="M52 92 C62 72 82 65 100 63 C118 65 138 72 148 92 C136 104 118 110 100 110 C82 110 64 104 52 92 Z" fill="url(#mixG)"/>
+              <!-- mixed texture -->
+              <g>
+                <circle cx="78" cy="86" r="4" fill="#d8a040"/>
+                <circle cx="95" cy="78" r="3.5" fill="#5a7a3a"/>
+                <circle cx="112" cy="84" r="4" fill="#d8a040"/>
+                <circle cx="128" cy="94" r="3.5" fill="#6a4a2a"/>
+                <circle cx="70" cy="96" r="3.5" fill="#5a7a3a"/>
+                <circle cx="90" cy="98" r="4" fill="#c45a3a"/>
+                <circle cx="108" cy="100" r="3.5" fill="#d8a040"/>
+                <circle cx="100" cy="72" r="3" fill="#6a4a2a"/>
+                <circle cx="120" cy="76" r="3.5" fill="#c45a3a"/>
+                <circle cx="84" cy="76" r="3" fill="#5a7a3a"/>
+                <circle cx="60" cy="90" r="3" fill="#d8a040"/>
+                <circle cx="138" cy="90" r="3" fill="#6a4a2a"/>
+              </g>
+              <!-- decorative spice icons above -->
+              <g transform="translate(55,25)">
+                <circle cx="0" cy="20" r="8" fill="#d89b3d" opacity="0.8"/>
+                <circle cx="25" cy="10" r="7" fill="#a84a3a" opacity="0.8"/>
+                <circle cx="50" cy="18" r="8" fill="#7a8f4a" opacity="0.8"/>
+                <circle cx="75" cy="8" r="7" fill="#8a5a3a" opacity="0.8"/>
+                <circle cx="95" cy="20" r="8" fill="#d89b3d" opacity="0.8"/>
+              </g>
+            </svg>
+          </div>
+          <div class="product-body">
+            <span class="product-category">خلطة مميزة</span>
+            <h3>البهار المشكل</h3>
+            <p>خلطة متوازنة من أجود البهارات تمنح أطباقك طعماً غنياً ورائحة شهية.</p>
+            <div class="product-meta">
+              <span class="origin"><span class="dot"></span>خلطة الضاعني</span>
+              <span>متوازنة</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 8: Chili -->
+        <article class="product-card reveal" data-category="hot">
+          <div class="product-media">
+            <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="صورة توضيحية للفلفل الحار">
+              <defs>
+                <radialGradient id="chiG" cx="35%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#e85a4a"/>
+                  <stop offset="100%" stop-color="#b02a20"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="100" cy="150" rx="70" ry="14" fill="#000" opacity="0.07"/>
+              <path d="M35 95 C35 95 42 145 100 150 C158 145 165 95 165 95" fill="#7a4a37"/>
+              <ellipse cx="100" cy="95" rx="65" ry="22" fill="#8f5a44"/>
+              <ellipse cx="100" cy="92" rx="58" ry="18" fill="#6d412f"/>
+              <path d="M52 92 C62 72 82 65 100 63 C118 65 138 72 148 92 C136 104 118 110 100 110 C82 110 64 104 52 92 Z" fill="url(#chiG)"/>
+              <!-- fresh chilies -->
+              <g transform="translate(40,20) rotate(15)">
+                <path d="M30 90 C38 60 70 35 110 28 C130 25 150 32 160 42 C142 62 110 68 82 82 C62 92 48 100 30 90 Z" fill="#d83a2e"/>
+                <path d="M48 80 C60 58 85 42 115 36" stroke="#f07a70" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <path d="M22 88 C12 82 10 72 18 64 L34 78 Z" fill="#5f8a38"/>
+                <path d="M18 64 L6 52" stroke="#6a9440" stroke-width="3.5" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(85,50) rotate(-20)">
+                <path d="M20 70 C26 48 50 30 80 24 C96 22 110 28 116 36 C102 52 78 56 58 66 C42 74 32 80 20 70 Z" fill="#c43228"/>
+                <path d="M34 62 C44 46 62 34 84 30" stroke="#e86a60" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M14 68 C6 64 4 56 10 50 L22 60 Z" fill="#5f8a38"/>
+              </g>
+              <!-- flakes -->
+              <g fill="#ffb0a8" opacity="0.7">
+                <circle cx="85" cy="92" r="2.5"/><circle cx="105" cy="86" r="2"/><circle cx="120" cy="96" r="2.5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="product-body">
+            <span class="product-category">نكهة حارة</span>
+            <h3>فلفل حار مجروش</h3>
+            <p>حرارة محبوبة ونكهة جريئة لمحبي الأكلات الحارة والمقبلات المميزة.</p>
+            <div class="product-meta">
+              <span class="origin"><span class="dot"></span>جودة منتقاة</span>
+              <span>حرارة متوازنة</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+  <!-- Why Us -->
+  <section class="why" id="why">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-kicker">لماذا بهارات الضاعني</div>
+        <h2>نهتم بالتفاصيل التي تصنع الفرق</h2>
+        <p>لأن الطعم الحقيقي يبدأ من الجودة، نلتزم بمعايير تمنحكم ثقة في كل مرة تتسوقون فيها منا.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L13.8 7.2L18 8L14.8 11.5L15.8 16L12 13.6L8.2 16L9.2 11.5L6 8L10.2 7.2L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M6 19H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>جودة عالية</h3>
+          <p>نختار البهارات بعناية لنقدّم لكم منتجاً يليق بمائدتكم ويضمن نكهة مميزة.</p>
+        </div>
+
+        <div class="why-card reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 21C12 21 5 14.5 5 9.5C5 6.5 7.5 4 10.5 4C11.8 4 13 4.5 14 5.4C15 4.5 16.2 4 17.5 4C20.5 4 23 6.5 23 9.5C23 14.5 16 21 16 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8 10C8.5 8.8 9.7 8 11 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>طعم أصيل</h3>
+          <p>نكهات طبيعية غنية تحفظ روح الوصفات التقليدية وتمنحها عمقاً خاصاً.</p>
+        </div>
+
+        <div class="why-card reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M12 17V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M3 12H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M17 12H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3>تنوع يلائم الجميع</h3>
+          <p>من البهارات المفردة إلى الخلطات الجاهزة، ستجد ما يناسب ذوقك ووصفاتك.</p>
+        </div>
+
+        <div class="why-card reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 3L20 6V11C20 16.2 16.6 19.8 12 21C7.4 19.8 4 16.2 4 11V6L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>ثقة واطمئنان</h3>
+          <p>نحرص على النظافة والتعبئة الجيدة لنحافظ على المنتج بأفضل صورة ممكنة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase Banner -->
+  <section class="showcase">
+    <div class="container">
+      <div class="showcase-banner reveal">
+        <div class="showcase-text">
+          <span class="kicker">سرّ الوصفة يبدأ من هنا</span>
+          <h2>اجعل كل طبخة تحكي قصة طعم مميزة</h2>
+          <p>
+            سواء كنت تحضّر وجبة يومية أو وليمة خاصة، بهارات الضاعني تمنحك التوازن المثالي بين
+            الرائحة القوية والطعم الأصيل. اختر بهاراتك بثقة ودَع النكهة تتكلم.
+          </p>
+          <a class="btn btn-primary" href="#contact">اطلب الآن</a>
+        </div>
+        <div class="showcase-visual">
+          <svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مجموعة أكياس وتوابل">
+            <defs>
+              <linearGradient id="bagG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f6e7cf"/>
+                <stop offset="100%" stop-color="#e7cfa8"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="210" cy="270" rx="160" ry="24" fill="#000" opacity="0.12"/>
+            <!-- bag 1 -->
+            <g transform="translate(70,70)">
+              <path d="M20 30 L35 10 L125 10 L140 30 L130 170 C130 185 120 195 105 195 L55 195 C40 195 30 185 30 170 Z" fill="url(#bagG)"/>
+              <path d="M35 10 L45 0 L115 0 L125 10" fill="#d9bf96"/>
+              <rect x="45" y="70" width="70" height="60" rx="8" fill="#8b2f2a" opacity="0.9"/>
+              <text x="80" y="98" text-anchor="middle" font-family="Tahoma, Arial" font-size="16" font-weight="bold" fill="#f7e7cf">الضاعني</text>
+              <text x="80" y="118" text-anchor="middle" font-family="Tahoma, Arial" font-size="11" fill="#f2d9b5">بهارات مشكلة</text>
+              <path d="M55 150 C70 140 90 140 105 150" stroke="#c9a87a" stroke-width="2" fill="none"/>
+            </g>
+            <!-- bag 2 -->
+            <g transform="translate(190,90) rotate(8 70 100)">
+              <path d="M20 30 L35 10 L125 10 L140 30 L130 160 C130 175 120 185 105 185 L55 185 C40 185 30 175 30 160 Z" fill="#f3e1c4"/>
+              <path d="M35 10 L45 0 L115 0 L125 10" fill="#d4b78d"/>
+              <rect x="45" y="65" width="70" height="55" rx="8" fill="#d89b3d" opacity="0.9"/>
+              <text x="80" y="92" text-anchor="middle" font-family="Tahoma, Arial" font-size="15" font-weight="bold" fill="#5a3216">الضاعني</text>
+              <text x="80" y="110" text-anchor="middle" font-family="Tahoma, Arial" font-size="11" fill="#6a3f20">كركم فاخر</text>
+            </g>
+            <!-- spice pile -->
+            <ellipse cx="300" cy="255" rx="60" ry="18" fill="#c86a3a" opacity="0.9"/>
+            <ellipse cx="300" cy="248" rx="52" ry="14" fill="#d98955" opacity="0.9"/>
+            <!-- scattered leaves -->
+            <g fill="#8aa060" opacity="0.75">
+              <ellipse cx="55" cy="250" rx="28" ry="10" transform="rotate(-25 55 250)"/>
+              <ellipse cx="350" cy="120" rx="24" ry="9" transform="rotate(30 350 120)"/>
+            </g>
+            <!-- stars/sparkles -->
+            <g fill="#f7d88a">
+              <path d="M330 55 L335 65 L346 66 L337 73 L340 84 L330 77 L320 84 L323 73 L314 66 L325 65 Z"/>
+              <path d="M85 45 L88 52 L96 53 L90 58 L92 66 L85 61 L78 66 L80 58 L74 53 L82 52 Z" transform="scale(0.7) translate(40 20)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-kicker">آراء عملائنا</div>
+        <h2>طعم يترك انطباعاً</h2>
+        <p>ثقة عملائنا هي ما يدفعنا للاستمرار في تقديم الأفضل دائماً.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <div class="quote-mark">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 17H17L19 13V7H13V13H16L14 17ZM6 17H9L11 13V7H5V13H8L6 17Z"/></svg>
+          </div>
+          <p>بهارات الضاعني مختلفة فعلًا، الريحة قوية والطعم واضح في الأكل. خلطة البهار المشكل عندهم ممتازة.</p>
+          <div class="testimonial-author">
+            <div class="avatar">أ</div>
+            <div>
+              <strong>أم محمد</strong>
+              <span>عميلة دائمة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <div class="quote-mark">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 17H17L19 13V7H13V13H16L14 17ZM6 17H9L11 13V7H5V13H8L6 17Z"/></svg>
+          </div>
+          <p>جودة ممتازة وتغليف مرتب، والكركم والفلفل الأسود عندهم من أفضل ما جربت. أنصح بهم وبقوة.</p>
+          <div class="testimonial-author">
+            <div class="avatar" style="background: linear-gradient(135deg, #c9896b, #8b2f2a);">س</div>
+            <div>
+              <strong>سعيد العتيبي</strong>
+              <span>مهتم بالطبخ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <div class="quote-mark">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 17H17L19 13V7H13V13H16L14 17ZM6 17H9L11 13V7H5V13H8L6 17Z"/></svg>
+          </div>
+          <p>أحب التنوع اللي عندهم، وكل صنف له نكهته الخاصة. القرفة والهيل روعة وتفرق كثير في النتيجة.</p>
+          <div class="testimonial-author">
+            <div class="avatar" style="background: linear-gradient(135deg, #9aaa6a, #6f8448);">ن</div>
+            <div>
+              <strong>نورة</strong>
+              <span>صاحبة مشروع منزلي</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-kicker">تواصل معنا</div>
+        <h2>نسعد بخدمتكم وطلباتكم</h2>
+        <p>للاستفسار أو الطلب، تواصلوا معنا وسنكون سعداء بتقديم الأفضل لكم.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <h3>معلومات التواصل</h3>
+          <p>بهارات الضاعني جاهزة لتلبية احتياجاتكم من البهارات والتوابل الأصيلة. يسعدنا تواصلكم معنا في أي وقت.</p>
+          <ul class="contact-list">
+            <li>
+              <div class="contact-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M22 16.9V19.5C22 20.3 21.3 21 20.5 20.9C10.5 20.4 3.6 13.5 3.1 3.5C3 2.7 3.7 2 4.5 2H7.1C7.8 2 8.4 2.5 8.5 3.2C8.8 4.7 9.3 6.1 10 7.4C10.2 7.8 10.1 8.3 9.8 8.6L8.4 10C9.9 12.6 11.4 14.1 14 15.6L15.4 14.2C15.7 13.9 16.2 13.8 16.6 14C17.9 14.7 19.3 15.2 20.8 15.5C21.5 15.6 22 16.2 22 16.9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <strong>الهاتف</strong>
+                <span>+966 5X XXX XXXX</span>
+              </div>
+            </li>
+            <li>
+              <div class="contact-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M21 10C21 16 12 22 12 22C12 22 3 16 3 10C3 5 7 2 12 2C17 2 21 5 21 10Z" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div>
+                <strong>الموقع</strong>
+                <span>المملكة العربية السعودية</span>
+              </div>
+            </li>
+            <li>
+              <div class="contact-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M12 7V12L15 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <strong>أوقات العمل</strong>
+                <span>السبت - الخميس: 9 صباحاً - 10 مساءً</span>
+              </div>
+            </li>
+          </ul>
+          <div style="margin-top:28px; padding:18px; background:#fbf4ec; border:1px solid #efe1d1; border-radius:16px;">
+            <strong style="display:block; color:#2f211a; margin-bottom:6px;">وعدنا لكم</strong>
+            <span style="color:var(--muted); font-size:0.92rem;">نقدّم لكم بهارات منتقاة بعناية، بطعم أصيل وجودة تستحقونها في كل مرة.</span>
+          </div>
+        </div>
+
+        <div class="contact-card reveal">
+          <h3>أرسل طلبك</h3>
+          <p>اكتب تفاصيل طلبك أو استفسارك وسنتواصل معك في أقرب وقت.</p>
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="field">
+                <label for="name">الاسم</label>
+                <input type="text" id="name" name="name" placeholder="اكتب اسمك" required>
+              </div>
+              <div class="field">
+                <label for="phone">رقم الجوال</label>
+                <input type="tel" id="phone" name="phone" placeholder="05XXXXXXXX" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="request">الطلب أو الاستفسار</label>
+              <textarea id="request" name="request" placeholder="مثال: أريد طلب كيلو كركم وخلطة بهار مشكل..." required></textarea>
+            </div>
+            <p class="form-note">* هذا النموذج للعرض. عند الضغط على الإرسال ستظهر رسالة تأكيد داخل الصفحة.</p>
+            <button type="submit" class="btn btn-primary" style="align-self:flex-start;">إرسال الطلب</button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 10C32 10 20 18 20 30C20 38.5 25.2 45 32 48C38.8 45 44 38.5 44 30C44 18 32 10 32 10Z" fill="#F2D28A"/>
+                <path d="M32 16C32 16 24 22.5 24 31C24 36.8 27.2 41.5 32 44C36.8 41.5 40 36.8 40 31C40 22.5 32 16 32 16Z" fill="#D89B3D"/>
+                <path d="M32 48V56" stroke="#F2D28A" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M26 54H38" stroke="#F2D28A" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="brand-name">
+              <strong>بهارات الضاعني</strong>
+              <span>أصالة الطعم وجودة العطاء</span>
+            </div>
+          </div>
+          <p>نقدّم أجود البهارات والتوابل المختارة بعناية لتمنح مطبخك نكهة أصيلة وجودة تستحق الثقة.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>روابط سريعة</h4>
+          <ul class="footer-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#products">منتجاتنا</a></li>
+            <li><a href="#why">لماذا نحن</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>منتجاتنا</h4>
+          <ul class="footer-links">
+            <li><a href="#products" data-go-filter="single">بهارات مفردة</a></li>
+            <li><a href="#products" data-go-filter="mix">خلطات مميزة</a></li>
+            <li><a href="#products" data-go-filter="hot">نكهات حارة</a></li>
+            <li><a href="#contact">طلب خاص</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-contact">
+          <h4>تواصل معنا</h4>
+          <p>الهاتف: +966 5X XXX XXXX</p>
+          <p>الموقع: المملكة العربية السعودية</p>
+          <p>نرحب بطلباتكم واستفساراتكم طوال أيام الأسبوع.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> بهارات الضاعني. جميع الحقوق محفوظة.</span>
+        <span class="slogan">نكهة أصيلة... وجودة تثق بها</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    (function () {
+      const toggle = document.getElementById('menuToggle');
+      const nav = document.getElementById('navLinks');
+      if (!toggle || !nav) return;
+
+      toggle.addEventListener('click', function () {
+        const isOpen = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      // Close menu when clicking a link
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          nav.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Close menu on outside click
+      document.addEventListener('click', function (e) {
+        if (!nav.classList.contains('open')) return;
+        if (toggle.contains(e.target) || nav.contains(e.target)) return;
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    })();
+
+    // Product filtering
+    (function () {
+      const buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn[data-filter]'));
+      const cards = Array.prototype.slice.call(document.querySelectorAll('.product-card[data-category]'));
+      if (!buttons.length || !cards.length) return;
+
+      function applyFilter(filter) {
+        buttons.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-filter') === filter);
+        });
+        cards.forEach(function (card) {
+          const cat = card.getAttribute('data-category');
+          const show = filter === 'all' || cat === filter;
+          card.style.display = show ? '' : 'none';
+        });
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyFilter(btn.getAttribute('data-filter') || 'all');
+        });
+      });
+
+      // Footer shortcuts to filter
+      document.querySelectorAll('[data-go-filter]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          const filter = link.getAttribute('data-go-filter') || 'all';
+          applyFilter(filter);
+        });
+      });
+    })();
+
+    // Contact form (demo)
+    (function () {
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+      if (!form || !status) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = (document.getElementById('name').value || '').trim();
+        status.textContent = 'شكراً لك' + (name ? ' يا ' + name : '') + '! تم استلام طلبك بنجاح، وسنتواصل معك قريباً بإذن الله.';
+        status.classList.add('show');
+        form.reset();
+        setTimeout(function () {
+          status.classList.remove('show');
+        }, 7000);
+      });
+    })();
+
+    // Reveal on scroll
+    (function () {
+      const elements = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+      if (!elements.length) return;
+
+      function showAll() {
+        elements.forEach(function (el) { el.classList.add('visible'); });
+      }
+
+      if (!('IntersectionObserver' in window)) {
+        showAll();
+        return;
+      }
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+      elements.forEach(function (el) { observer.observe(el); });
+    })();
+
+    // Footer year
+    (function () {
+      const y = document.getElementById('year');
+      if (y) y.textContent = new Date().getFullYear();
+    })();
+
+    // Smooth scroll enhancement for internal links (native scroll-behavior already set)
+    (function () {
+      document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (e) {
+          const targetId = this.getAttribute('href');
+          if (!targetId || targetId === '#') return;
+          const target = document.querySelector(targetId);
+          if (!target) return;
+          e.preventDefault();
+          const header = document.querySelector('.site-header');
+          const offset = header ? header.offsetHeight + 10 : 0;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top: top, behavior: 'smooth' });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
