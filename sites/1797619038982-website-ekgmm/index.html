@@ -1,0 +1,2633 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مقهى مزاج - تجربة قهوة استثنائية في أجواء دافئة وأنيقة">
+  <title>مقهى مزاج | قهوتك بطعم مختلف</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --bg-alt: #f2ebe2;
+      --coffee: #5a3a2a;
+      --coffee-dark: #3b2418;
+      --coffee-light: #8b5e46;
+      --accent: #c89b6d;
+      --accent-soft: #e6d2bf;
+      --cream: #fffaf4;
+      --text: #3a2f2a;
+      --muted: #6f625a;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(59, 36, 24, 0.08);
+      --radius: 16px;
+      --transition: 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, "Noto Naskh Arabic", "Geeza Pro", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 1000;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(90, 58, 42, 0.08);
+      transition: box-shadow var(--transition), padding var(--transition);
+    }
+
+    .header.scrolled {
+      box-shadow: 0 6px 20px rgba(59, 36, 24, 0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--coffee-dark);
+      letter-spacing: 0.5px;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--coffee) 0%, var(--accent) 100%);
+      color: #fff;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      box-shadow: 0 6px 14px rgba(90, 58, 42, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--coffee-dark);
+      font-weight: 600;
+      font-size: 0.98rem;
+      position: relative;
+      padding: 4px 0;
+      transition: color var(--transition);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--coffee-light);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: var(--coffee);
+      color: #fff !important;
+      padding: 10px 22px !important;
+      border-radius: 10px;
+      transition: background var(--transition), transform var(--transition) !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--coffee-dark);
+      transform: translateY(-2px);
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(90, 58, 42, 0.15);
+      background: var(--white);
+      border-radius: 10px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      padding: 8px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--coffee);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 140px 0 80px;
+      background:
+        radial-gradient(ellipse 700px 500px at 10% 20%, rgba(200, 155, 109, 0.18), transparent 70%),
+        radial-gradient(ellipse 500px 400px at 85% 70%, rgba(90, 58, 42, 0.1), transparent 70%),
+        linear-gradient(180deg, #f7f1ea 0%, var(--bg) 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(200, 155, 109, 0.15);
+      color: var(--coffee);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      border: 1px solid rgba(200, 155, 109, 0.25);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.3;
+      color: var(--coffee-dark);
+      margin-bottom: 22px;
+      font-weight: 800;
+    }
+
+    .hero h1 .highlight {
+      color: var(--accent);
+      position: relative;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 34px;
+      line-height: 2;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: 2px solid transparent;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--coffee);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(90, 58, 42, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--coffee-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(90, 58, 42, 0.28);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--coffee);
+      border-color: rgba(90, 58, 42, 0.35);
+    }
+
+    .btn-outline:hover {
+      background: var(--coffee);
+      color: #fff;
+      border-color: var(--coffee);
+      transform: translateY(-3px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+    }
+
+    .stat {
+      min-width: 90px;
+    }
+
+    .stat-num {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--coffee);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 480px;
+    }
+
+    .coffee-cup {
+      width: min(420px, 100%);
+      aspect-ratio: 1;
+      background: linear-gradient(160deg, #efe2d3 0%, #dcc7b0 50%, #c9a989 100%);
+      border-radius: 50% 50% 45% 45%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 30px 70px rgba(59, 36, 24, 0.18);
+      border: 10px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .cup-inner {
+      text-align: center;
+      padding: 30px;
+    }
+
+    .cup-icon {
+      font-size: 7rem;
+      line-height: 1;
+      display: block;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 10px 15px rgba(59,36,24,0.2));
+    }
+
+    .cup-text {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--coffee-dark);
+    }
+
+    .cup-sub {
+      font-size: 0.95rem;
+      color: var(--coffee-light);
+      margin-top: 4px;
+    }
+
+    .floating-card {
+      position: absolute;
+      background: var(--white);
+      padding: 14px 20px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(59, 36, 24, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      color: var(--coffee-dark);
+      animation: float 5s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .floating-card .fc-icon {
+      width: 42px;
+      height: 42px;
+      background: #f8efe6;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+    }
+
+    .floating-card small {
+      display: block;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .card-1 {
+      top: 8%;
+      right: -10px;
+      animation-delay: 0s;
+    }
+
+    .card-2 {
+      bottom: 10%;
+      left: -10px;
+      animation-delay: 1.5s;
+    }
+
+    .card-3 {
+      top: 55%;
+      right: -20px;
+      animation-delay: 0.8s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Sections */
+    section {
+      padding: 90px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--coffee-dark);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    /* About */
+    .about {
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      padding: 20px;
+    }
+
+    .about-main-card {
+      background: linear-gradient(160deg, #e8d8c8 0%, #cfae8f 100%);
+      border-radius: 30px;
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .about-main-card .big-emoji {
+      font-size: 9rem;
+      filter: drop-shadow(0 15px 20px rgba(59,36,24,0.2));
+      position: relative;
+      z-index: 2;
+    }
+
+    .about-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.25) 2px, transparent 2px);
+      background-size: 28px 28px;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      background: var(--coffee-dark);
+      color: #fff;
+      padding: 22px 28px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(59, 36, 24, 0.3);
+    }
+
+    .about-badge .years {
+      display: block;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .about-badge span:last-child {
+      font-size: 0.9rem;
+      color: #f0e6dc;
+    }
+
+    .about-content .section-tag {
+      display: block;
+      text-align: right;
+    }
+
+    .about-content h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--coffee-dark);
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 1.03rem;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 28px 0 32px;
+    }
+
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .about-feature .af-icon {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      background: #f8efe6;
+      color: var(--coffee);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .about-feature h4 {
+      font-size: 1rem;
+      color: var(--coffee-dark);
+      margin-bottom: 2px;
+    }
+
+    .about-feature p {
+      font-size: 0.88rem;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+  
+    /* Menu */
+    .menu {
+      background: var(--bg);
+    }
+
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .tab-btn {
+      padding: 12px 26px;
+      border-radius: 50px;
+      border: 1px solid rgba(90, 58, 42, 0.15);
+      background: var(--white);
+      color: var(--coffee);
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all var(--transition);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--coffee-dark);
+    }
+
+    .tab-btn.active {
+      background: var(--coffee);
+      color: #fff;
+      border-color: var(--coffee);
+      box-shadow: 0 8px 20px rgba(90, 58, 42, 0.2);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .menu-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(59, 36, 24, 0.06);
+      transition: transform var(--transition), box-shadow var(--transition);
+      border: 1px solid rgba(90, 58, 42, 0.05);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px rgba(59, 36, 24, 0.12);
+    }
+
+    .menu-card-visual {
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-card-visual.v1 { background: linear-gradient(135deg, #f3e7d8, #e2cdb6); }
+    .menu-card-visual.v2 { background: linear-gradient(135deg, #efe6dd, #d8c3ad); }
+    .menu-card-visual.v3 { background: linear-gradient(135deg, #f5eee6, #dfc9b2); }
+    .menu-card-visual.v4 { background: linear-gradient(135deg, #e8ddd2, #cdb79f); }
+    .menu-card-visual.v5 { background: linear-gradient(135deg, #f6ede3, #e3ceb8); }
+    .menu-card-visual.v6 { background: linear-gradient(135deg, #efe5da, #d6bea5); }
+
+    .menu-card-visual .item-emoji {
+      filter: drop-shadow(0 8px 12px rgba(59,36,24,0.15));
+      transition: transform var(--transition);
+    }
+
+    .menu-card:hover .item-emoji {
+      transform: scale(1.08) rotate(-5deg);
+    }
+
+    .menu-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--white);
+      color: var(--coffee);
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+
+    .menu-card-body {
+      padding: 22px;
+    }
+
+    .menu-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .menu-card h3 {
+      font-size: 1.2rem;
+      color: var(--coffee-dark);
+      margin-bottom: 4px;
+    }
+
+    .menu-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.8;
+      margin-bottom: 16px;
+      min-height: 48px;
+    }
+
+    .price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--coffee);
+      white-space: nowrap;
+    }
+
+    .price span {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .menu-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rating {
+      color: #d4a853;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+    }
+
+    .order-btn {
+      background: transparent;
+      border: 1px solid rgba(90, 58, 42, 0.25);
+      color: var(--coffee);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: all var(--transition);
+    }
+
+    .order-btn:hover {
+      background: var(--coffee);
+      color: #fff;
+      border-color: var(--coffee);
+    }
+
+    .menu-note {
+      text-align: center;
+      margin-top: 35px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Why us */
+    .why {
+      background: var(--coffee-dark);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why::before {
+      content: "";
+      position: absolute;
+      top: -100px;
+      left: -100px;
+      width: 300px;
+      height: 300px;
+      background: rgba(200, 155, 109, 0.1);
+      border-radius: 50%;
+    }
+
+    .why::after {
+      content: "";
+      position: absolute;
+      bottom: -80px;
+      right: -80px;
+      width: 250px;
+      height: 250px;
+      background: rgba(200, 155, 109, 0.08);
+      border-radius: 50%;
+    }
+
+    .why .section-tag {
+      color: var(--accent);
+    }
+
+    .why .section-title {
+      color: #fff;
+    }
+
+    .why .section-desc {
+      color: #d9cdc2;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 32px 24px;
+      border-radius: 18px;
+      text-align: center;
+      transition: all var(--transition);
+    }
+
+    .feature-card:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-6px);
+    }
+
+    .feature-icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 20px;
+      background: rgba(200, 155, 109, 0.18);
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .feature-card p {
+      color: #d6c9be;
+      font-size: 0.92rem;
+      line-height: 1.8;
+    }
+
+    /* Gallery */
+    .gallery {
+      background: var(--white);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 220px 220px;
+      gap: 20px;
+    }
+
+    .gallery-item {
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      min-height: 220px;
+      box-shadow: 0 8px 24px rgba(59, 36, 24, 0.08);
+      transition: transform var(--transition);
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.02);
+    }
+
+    .gallery-item:nth-child(1) {
+      grid-column: span 2;
+      grid-row: span 2;
+      background: linear-gradient(160deg, #d9c2a8 0%, #a87d5d 100%);
+    }
+    .gallery-item:nth-child(2) {
+      background: linear-gradient(160deg, #eadfce 0%, #cdb79d 100%);
+    }
+    .gallery-item:nth-child(3) {
+      background: linear-gradient(160deg, #c9b59e 0%, #8f6a52 100%);
+    }
+    .gallery-item:nth-child(4) {
+      background: linear-gradient(160deg, #efe5d8 0%, #d2bfa8 100%);
+    }
+    .gallery-item:nth-child(5) {
+      background: linear-gradient(160deg, #dcc9b3 0%, #b0896d 100%);
+    }
+
+    .gallery-bg-icon {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      opacity: 0.9;
+      filter: drop-shadow(0 10px 15px rgba(59,36,24,0.15));
+    }
+
+    .gallery-item:nth-child(1) .gallery-bg-icon {
+      font-size: 9rem;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(59, 36, 24, 0.65) 0%, rgba(59, 36, 24, 0.05) 60%);
+    }
+
+    .gallery-caption {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+    }
+
+    .gallery-caption h4 {
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .gallery-caption p {
+      font-size: 0.88rem;
+      color: #efe4d9;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: var(--bg-alt);
+    }
+
+    .testimonials-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      padding: 45px 40px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      display: none;
+      border: 1px solid rgba(90, 58, 42, 0.05);
+    }
+
+    .testimonial-card.active {
+      display: block;
+      animation: fadeSlide 0.5s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quote-mark {
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--accent-soft);
+      font-family: Georgia, serif;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .testimonial-text {
+      font-size: 1.15rem;
+      color: var(--text);
+      line-height: 2.1;
+      margin-bottom: 24px;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .testimonial-stars {
+      color: #d4a853;
+      font-size: 1.2rem;
+      margin-bottom: 18px;
+      letter-spacing: 3px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .author-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-soft), #d8c1a8);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      color: var(--coffee);
+      font-weight: 800;
+    }
+
+    .author-info {
+      text-align: right;
+    }
+
+    .author-info h4 {
+      color: var(--coffee-dark);
+      font-size: 1.05rem;
+      margin-bottom: 2px;
+    }
+
+    .author-info span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .testimonial-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .t-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(90, 58, 42, 0.2);
+      background: var(--white);
+      color: var(--coffee);
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+      transition: all var(--transition);
+    }
+
+    .t-btn:hover {
+      background: var(--coffee);
+      color: #fff;
+      border-color: var(--coffee);
+    }
+
+    .t-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .t-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #d8cdc2;
+      border: none;
+      padding: 0;
+      transition: all var(--transition);
+    }
+
+    .t-dot.active {
+      background: var(--coffee);
+      width: 28px;
+      border-radius: 10px;
+    }
+
+    /* Contact / Reservation */
+    .contact {
+      background: var(--white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+      align-items: stretch;
+    }
+
+    .contact-info {
+      background: linear-gradient(170deg, var(--coffee-dark) 0%, #6a4533 100%);
+      color: #fff;
+      padding: 45px 38px;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-info::before {
+      content: "☕";
+      position: absolute;
+      bottom: -20px;
+      left: -10px;
+      font-size: 10rem;
+      opacity: 0.07;
+      transform: rotate(-15deg);
+    }
+
+    .contact-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+    }
+
+    .contact-info > p {
+      color: #e4d8cc;
+      margin-bottom: 32px;
+      line-height: 1.9;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      margin-bottom: 35px;
+    }
+
+    .info-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .info-icon {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .info-list h4 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+
+    .info-list p, .info-list span {
+      color: #dccfc2;
+      font-size: 0.93rem;
+      line-height: 1.7;
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social {
+      width: 44px;
+      height: 44px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: all var(--transition);
+    }
+
+    .social:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .contact-form-wrap {
+      background: #fcf9f6;
+      padding: 40px 36px;
+      border-radius: 24px;
+      border: 1px solid rgba(90, 58, 42, 0.06);
+    }
+
+    .contact-form-wrap h3 {
+      font-size: 1.6rem;
+      color: var(--coffee-dark);
+      margin-bottom: 8px;
+    }
+
+    .contact-form-wrap > p {
+      color: var(--muted);
+      margin-bottom: 28px;
+      font-size: 0.95rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      font-weight: 700;
+      color: var(--coffee-dark);
+      font-size: 0.92rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #ddd0c2;
+      border-radius: 10px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(200, 155, 109, 0.12);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-submit {
+      margin-top: 10px;
+      width: 100%;
+      padding: 15px;
+      font-size: 1rem;
+    }
+
+    .form-message {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      display: none;
+      line-height: 1.7;
+    }
+
+    .form-message.success {
+      display: block;
+      background: #eef7f0;
+      color: #2f6b45;
+      border: 1px solid #cfe3d4;
+    }
+
+    .form-message.error {
+      display: block;
+      background: #fdf3f2;
+      color: #a94442;
+      border: 1px solid #ecd0ce;
+    }
+
+    /* Footer */
+    .footer {
+      background: #2b1a13;
+      color: #ddd0c4;
+      padding: 70px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr 0.8fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-brand .logo {
+      margin-bottom: 18px;
+    }
+
+    .footer-brand .logo span:last-child {
+      color: #fff;
+    }
+
+    .footer-brand p {
+      color: #cfc0b2;
+      line-height: 1.9;
+      margin-bottom: 22px;
+      font-size: 0.95rem;
+    }
+
+    .footer h4 {
+      color: #fff;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: #cfc0b2;
+      transition: all var(--transition);
+      font-size: 0.95rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      padding-right: 5px;
+    }
+
+    .footer-contact li {
+      color: #cfc0b2;
+      font-size: 0.94rem;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .hours-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: #cfc0b2;
+      font-size: 0.93rem;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(255,255,255,0.1);
+    }
+
+    .hours-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .hours-list .day {
+      color: #efe4da;
+    }
+
+    .footer-bottom {
+      padding: 24px 0 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: #bba99a;
+    }
+
+    .footer-bottom a {
+      color: var(--accent);
+    }
+
+    /* Back to top */
+    .back-to-top {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      width: 50px;
+      height: 50px;
+      background: var(--coffee);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      box-shadow: 0 10px 24px rgba(59, 36, 24, 0.25);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all var(--transition);
+      z-index: 999;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 130px;
+      }
+
+      .hero-visual {
+        min-height: 380px;
+        max-width: 520px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+      }
+
+      .gallery-item:nth-child(1) {
+        grid-column: span 2;
+        min-height: 320px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 4%;
+        left: 4%;
+        background: #fff;
+        border-radius: 16px;
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        box-shadow: 0 15px 35px rgba(59, 36, 24, 0.12);
+        border: 1px solid rgba(90,58,42,0.06);
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 10px 6px;
+        display: block;
+      }
+
+      .nav-cta {
+        text-align: center;
+        margin-top: 6px;
+      }
+
+      .hero-stats {
+        gap: 22px;
+      }
+
+      .about-features {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full {
+        grid-column: span 1;
+      }
+
+      .contact-form-wrap,
+      .contact-info {
+        padding: 30px 24px;
+      }
+
+      .testimonial-card {
+        padding: 32px 22px;
+      }
+
+      .floating-card {
+        padding: 10px 14px;
+        font-size: 0.9rem;
+      }
+      .card-3 { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 70px 0;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item:nth-child(1) {
+        grid-column: span 1;
+        min-height: 260px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .about-main-card {
+        min-height: 320px;
+      }
+
+      .about-main-card .big-emoji {
+        font-size: 7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container">
+      <nav class="nav">
+        <a href="#home" class="logo" aria-label="مقهى مزاج">
+          <span class="logo-mark">☕</span>
+          <span>مقهى مزاج</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="nav-link">الرئيسية</a></li>
+          <li><a href="#about" class="nav-link">من نحن</a></li>
+          <li><a href="#menu" class="nav-link">القائمة</a></li>
+          <li><a href="#gallery" class="nav-link">أجواؤنا</a></li>
+          <li><a href="#contact" class="nav-link nav-cta">احجز طاولتك</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <span class="hero-badge">☕ منذ 2015 &bull; قهوة تُحضّر بحب</span>
+          <h1>لحظتك الأجمل تبدأ مع <span class="highlight">فنجان مزاج</span></h1>
+          <p>
+            في مقهى مزاج نقدم لك أكثر من مجرد قهوة. نمنحك مساحة دافئة للاسترخاء، ولقاءات جميلة،
+            ونكهات مختارة بعناية من أجود حبوب البن المحمصة طازجاً كل يوم.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">استكشف القائمة</a>
+            <a href="#contact" class="btn btn-outline">احجز طاولة</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-num">+15</span>
+              <span class="stat-label">نوع قهوة مختصة</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">+8K</span>
+              <span class="stat-label">عميل سعيد</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">حب في كل فنجان</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="coffee-cup">
+            <div class="cup-inner">
+              <span class="cup-icon">☕</span>
+              <div class="cup-text">مزاج</div>
+              <div class="cup-sub">قهوتك اليومية المفضلة</div>
+            </div>
+          </div>
+
+          <div class="floating-card card-1">
+            <div class="fc-icon">🌿</div>
+            <div>
+              حبوب طازجة
+              <small>محمصة يومياً</small>
+            </div>
+          </div>
+
+          <div class="floating-card card-2">
+            <div class="fc-icon">⭐</div>
+            <div>
+              تقييم 4.9
+              <small>من عملائنا</small>
+            </div>
+          </div>
+
+          <div class="floating-card card-3">
+            <div class="fc-icon">🍰</div>
+            <div>
+              حلويات طازجة
+              <small>تُحضّر يومياً</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-main-card">
+            <div class="about-pattern"></div>
+            <span class="big-emoji">🫘</span>
+          </div>
+          <div class="about-badge">
+            <span class="years">+10</span>
+            <span>سنوات من الشغف</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <span class="section-tag">من نحن</span>
+          <h2>قصة بدأت بحب القهوة وصنعت مكاناً للجميع</h2>
+          <p>
+            تأسس مقهى مزاج ليكون أكثر من مجرد مكان لتناول القهوة. أردنا أن نصنع مساحة تجمع بين
+            الطعم الأصيل والأجواء الهادئة، حيث يمكن للجميع أن يجد لحظته الخاصة.
+          </p>
+          <p>
+            نختار حبوب البن بعناية من أفضل المصادر، ونحمصها بإتقان لنقدم لك فنجاناً متوازناً
+            يرضي ذوقك. سواء كنت تبحث عن بداية هادئة ليومك أو جلسة ممتعة مع الأصدقاء، ستجد مزاجك هنا.
+          </p>
+
+          <div class="about-features">
+            <div class="about-feature">
+              <div class="af-icon">☕</div>
+              <div>
+                <h4>قهوة مختصة</h4>
+                <p>تحضير احترافي بنكهات متوازنة</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="af-icon">🪑</div>
+              <div>
+                <h4>جلسات مريحة</h4>
+                <p>أجواء هادئة مناسبة للعمل واللقاءات</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="af-icon">🍪</div>
+              <div>
+                <h4>حلويات طازجة</h4>
+                <p>تُحضّر يومياً بمكونات مختارة</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="af-icon">💛</div>
+              <div>
+                <h4>خدمة بابتسامة</h4>
+                <p>نهتم بتفاصيل تجربتك من أول لحظة</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn btn-primary">تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">قائمتنا</span>
+        <h2 class="section-title">نكهات تُرضي كل الأذواق</h2>
+        <p class="section-desc">اخترنا لك تشكيلة مميزة من المشروبات والحلويات المحضّرة بعناية لتناسب كل مزاج.</p>
+      </div>
+
+      <div class="menu-tabs" id="menuTabs">
+        <button class="tab-btn active" data-category="hot">مشروبات ساخنة</button>
+        <button class="tab-btn" data-category="cold">مشروبات باردة</button>
+        <button class="tab-btn" data-category="dessert">حلويات</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Hot -->
+        <div class="menu-card" data-category="hot">
+          <div class="menu-card-visual v1">
+            <span class="menu-badge">الأكثر طلباً</span>
+            <span class="item-emoji">☕</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <div>
+                <h3>إسبريسو كلاسيك</h3>
+              </div>
+              <div class="price">12 <span>ر.س</span></div>
+            </div>
+            <p>قهوة مركزة غنية بالنكهة مع كريمة ذهبية مثالية لعشاق القهوة الأصيلة.</p>
+            <div class="menu-card-bottom">
+              <span class="rating">★★★★★</span>
+              <button class="order-btn" data-item="إسبريسو كلاسيك">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="hot">
+          <div class="menu-card-visual v2">
+            <span class="menu-badge">مميز</span>
+            <span class="item-emoji">🥛</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <div>
+                <h3>كابتشينو</h3>
+              </div>
+              <div class="price">18 <span>ر.س</span></div>
+            </div>
+            <p>مزيج متوازن من الإسبريسو والحليب المبخر مع رغوة ناعمة وطعم دافئ.</p>
+            <div class="menu-card-bottom">
+              <span class="rating">★★★★★</span>
+              <button class="order-btn" data-item="كابتشينو">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="hot">
+          <div class="menu-card-visual v3">
+            <span class="item-emoji">🍮</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <div>
+                <h3>سبانش لاتيه</h3>
+              </div>
+              <div class="price">21 <span>ر.س</span></div>
+            </div>
+            <p>لاتيه كريمي بنكهة الحليب المكثف، حلاوة ناعمة تذوب مع كل رشفة.</p>
+            <div class="menu-card-bottom">
+              <span class="rating">★★★★★</span>
+              <button class="order-btn" data-item="سبانش لاتيه">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="hot">
+          <div class="menu-card-visual v4">
+            <span class="item-emoji">🫖</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <div>
+                <h3>V60 قهوة مقطرة</h3>
+              </div>
+              <div class="price">24 <span>ر.س</span></div>
+            </div>
+            <p>قهوة مقطرة بعناية تُبرز نكهات البن الفريدة بوضوح وتوازن رائع.</p>
+            <div class="menu-card-bottom">
+              <span class="rating">★★★★☆</span>
+              <button class="order-btn" data-item="V60 قهوة مقطرة">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="hot">
+          <div class="menu-card-visual v5">
+            <span class="item-emoji">🍫</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <div>
+                <h3>هوت شوكليت</h3>
+              </div>
+              <div class="price">19 <span>ر.س</span></div>
+            </div>
+            <p>شوكولاتة ساخنة غنية وكريمية، مثالية للأجواء الهادئة والمزاج الدافئ.</p>
+            <div class="menu-card-bottom">
+              <span class="rating">★★★★★</span>
+              <button class="order-btn" data-item="هوت شوكليت">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="hot">
+          <div class="menu-card-visual v6">
+            <span class="item-emoji">🌿</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <div>
+                <h3>شاي مغربي</h3>
+              </div>
+              <div class="price">14 <span>ر.س</span></div>
+            </div>
+            <p>شاي منعش بالنعناع الطبيعي يُقدّم بأسلوب أصيل يريح البال.</p>
+            <div class="menu-card-bottom">
+              <span class="rating">★★★★☆</span>
+              <button class="order-btn" data-item="شاي مغربي">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cold -->
+        <div class="menu-card" data-category="cold">
+          <div class="menu-card-visual v2">
+            <span class="menu-badge">منعش</span>
+            <span class="item-emoji">🧊</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <div><h3>آيس لاتيه</h3></div>
+              <div class="price">20 <span>ر.س</span></div>
+            </div>
+            <p>إسبريسو بارد مع حليب بارد وثلج، انتعاش ناعم يناسب أجواء اليوم.</p>
+            <div class="menu-card-bottom">
+              <span class="rating">★★★★★</span>
+              <button class="order-btn" data-item="آيس لاتيه">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="cold">
+          <div class="menu-card-visual v4">
+            <span class="menu-badge">الأكثر طلباً</span>
+            <span class="item-emoji">🥤</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <div><h3>آيس سبانش لاتيه</h3></div>
+              <div class="price">23 <span>ر.س</span></div>
+            </div>
+            <p>النسخة الباردة من سبانش لاتيه، كريمية وحلوة ومنعشة في كل رشفة.</p>
+            <div class="menu-card-bottom">
+              <span class="rating">★★★★★</span>
+              <button class="order-btn" data-item="آيس سبانش لاتيه">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="cold">
+          <div class="menu-card-visual v1">
+            <span class="item-emoji">🍊</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <div><h3>كولد برو بالبرتقال</h3></div>
+              <div class="price">25 <span>ر.س</span></div>
+            </div>
+            <p>مزيج جريء ومنعش يجمع القهوة الباردة مع لمسة حمضيات منعشة.</p>
+            <div class="menu-card-bottom">
+              <span class="rating">★★★★☆</span>
+              <button class="order-btn" data-item="كولد برو بالبرتقال">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="cold">
+          <div class="menu-card-visual v5">
+            <span class="item-emoji">🍓</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <div><h3>موهيتو فراولة</h3></div>
+              <div class="price">22 <span>ر.س</span></div>
+            </div>
+            <p>مشروب فوار منعش بالفراولة والنعناع، مثالي للأيام الحارة.</p>
+            <div class="menu-card-bottom">
+              <span class="rating">★★★★★</span>
+              <button class="order-btn" data-item="موهيتو فراولة">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="cold">
+          <div class="menu-card-visual v6">
+            <span class="item-emoji">🥭</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <div><h3>سموذي مانجو</h3></div>
+              <div class="price">24 <span>ر.س</span></div>
+            </div>
+            <p>سموذي طبيعي كثيف بطعم المانجو الاستوائية المنعشة.</p>
+            <div class="menu-card-bottom">
+              <span class="rating">★★★★☆</span>
+              <button class="order-btn" data-item="سموذي مانجو">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="cold">
+          <div class="menu-card-visual v3">
+            <span class="item-emoji">🍋</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <div><h3>ليمونادة بالنعناع</h3></div>
+              <div class="price">17 <span>ر.س</span></div>
+            </div>
+            <p>ليمون طبيعي طازج مع نعناع منعش وحلاوة متوازنة.</p>
+            <div class="menu-card-bottom">
+              <span class="rating">★★★★★</span>
+              <button class="order-btn" data-item="ليمونادة بالنعناع">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dessert -->
+        <div class="menu-card" data-category="dessert">
+          <div class="menu-card-visual v3">
+            <span class="menu-badge">طازج</span>
+            <span class="item-emoji">🍰</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <div><h3>تشيز كيك لوتس</h3></div>
+              <div class="price">26 <span>ر.س</span></div>
+            </div>
+            <p>تشيز كيك كريمي بطبقة لوتس غنية تذوب في الفم مع كل قضمة.</p>
+            <div class="menu-card-bottom">
+              <span class="rating">★★★★★</span>
+              <button class="order-btn" data-item="تشيز كيك لوتس">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="dessert">
+          <div class="menu-card-visual v1">
+            <span class="item-emoji">🍫</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <div><h3>براوني شوكولاتة</h3></div>
+              <div class="price">22 <span>ر.س</span></div>
+            </div>
+            <p>براوني دافئ غني بالشوكولاتة مع قلب طري ومذاق لا يُقاوم.</p>
+            <div class="menu-card-bottom">
+              <span class="rating">★★★★★</span>
+              <button class="order-btn" data-item="براوني شوكولاتة">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="dessert">
+          <div class="menu-card-visual v5">
+            <span class="menu-badge">مفضل</span>
+            <span class="item-emoji">🥐</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <div><h3>كرواسون زبدة</h3></div>
+              <div class="price">16 <span>ر.س</span></div>
+            </div>
+            <p>كرواسون مقرمش بطبقات خفيفة ونكهة زبدة فاخرة، يليق مع قهوتك.</p>
+            <div class="menu-card-bottom">
+              <span class="rating">★★★★☆</span>
+              <button class="order-btn" data-item="كرواسون زبدة">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="dessert">
+          <div class="menu-card-visual v6">
+            <span class="item-emoji">🧁</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <div><h3>كب كيك فانيلا</h3></div>
+              <div class="price">14 <span>ر.س</span></div>
+            </div>
+            <p>كب كيك طري بنكهة الفانيلا مع كريمة خفيفة ولمسة حلوة لطيفة.</p>
+            <div class="menu-card-bottom">
+              <span class="rating">★★★★☆</span>
+              <button class="order-btn" data-item="كب كيك فانيلا">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="dessert">
+          <div class="menu-card-visual v2">
+            <span class="item-emoji">🍪</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <div><h3>كوكيز طازج</h3></div>
+              <div class="price">12 <span>ر.س</span></div>
+            </div>
+            <p>كوكيز طازج بقطع الشوكولاتة، مقرمش من الخارج وطري من الداخل.</p>
+            <div class="menu-card-bottom">
+              <span class="rating">★★★★★</span>
+              <button class="order-btn" data-item="كوكيز طازج">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-category="dessert">
+          <div class="menu-card-visual v4">
+            <span class="item-emoji">🥞</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <div><h3>بان كيك بالعسل</h3></div>
+              <div class="price">28 <span>ر.س</span></div>
+            </div>
+            <p>طبقات بان كيك fluffy تُقدّم مع العسل والفواكه لمذاق صباحي سعيد.</p>
+            <div class="menu-card-bottom">
+              <span class="rating">★★★★★</span>
+              <button class="order-btn" data-item="بان كيك بالعسل">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="menu-note">* الأسعار شاملة الضريبة. يمكن تخصيص المشروبات حسب رغبتك.</p>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section class="why" id="why">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">لماذا مزاج؟</span>
+        <h2 class="section-title">تفاصيل صغيرة تصنع فرقاً كبيراً</h2>
+        <p class="section-desc">نهتم بكل ما يجعل زيارتك مميزة، من جودة المكونات إلى راحة الجلسة ودفء الاستقبال.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🫘</div>
+          <h3>حبوب مختارة</h3>
+          <p>نستخدم أجود أنواع البن ونحمصه بعناية لنحافظ على النكهة الأصلية.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👨‍🍳</div>
+          <h3>باريستا محترفون</h3>
+          <p>فريق شغوف بالقهوة يحضّر كل كوب بإتقان واهتمام بالتفاصيل.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛋️</div>
+          <h3>أجواء مريحة</h3>
+          <p>مساحة هادئة وتصميم دافئ يناسب العمل، القراءة، أو اللقاءات.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>خدمة سريعة</h3>
+          <p>نحترم وقتك ونقدّم طلبك بسرعة مع الحفاظ على الجودة العالية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery / Atmosphere -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">أجواؤنا</span>
+        <h2 class="section-title">مكان يجمع الدفء والذوق</h2>
+        <p class="section-desc">كل زاوية في مقهى مزاج صُممت لتمنحك تجربة مريحة وملهمة.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <div class="gallery-bg-icon">☕</div>
+          <div class="gallery-overlay"></div>
+          <div class="gallery-caption">
+            <h4>ركن القهوة المختصة</h4>
+            <p>حيث يبدأ يومك بنكهة لا تُنسى</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-bg-icon">📖</div>
+          <div class="gallery-overlay"></div>
+          <div class="gallery-caption">
+            <h4>جلسات هادئة</h4>
+            <p>مثالية للقراءة والعمل</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-bg-icon">🍰</div>
+          <div class="gallery-overlay"></div>
+          <div class="gallery-caption">
+            <h4>حلويات يومية</h4>
+            <p>طازجة ولذيذة</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-bg-icon">🤝</div>
+          <div class="gallery-overlay"></div>
+          <div class="gallery-caption">
+            <h4>لقاءات جميلة</h4>
+            <p>مساحة تجمع الأحباب</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-bg-icon">🌙</div>
+          <div class="gallery-overlay"></div>
+          <div class="gallery-caption">
+            <h4>أمسيات مزاج</h4>
+            <p>دفء وأجواء مميزة</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">آراء عملائنا</span>
+        <h2 class="section-title">كلامهم هو شهادة نفتخر بها</h2>
+        <p class="section-desc">نسعد بكل تجربة جميلة يعيشها عملاؤنا في مقهى مزاج.</p>
+      </div>
+
+      <div class="testimonials-wrap">
+        <div class="testimonial-card active">
+          <span class="quote-mark">"</span>
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            أفضل مكان أبدأ فيه يومي. القهوة ممتازة والجلسات مريحة جداً، والموظفين تعاملهم راقٍ.
+            صار المقهى مكاني المفضل للعمل والاجتماعات الخفيفة.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">ن</div>
+            <div class="author-info">
+              <h4>نورة العتيبي</h4>
+              <span>عميلة دائمة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <span class="quote-mark">"</span>
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            سبانش لاتيه عندهم شيء ثاني! النكهة متوازنة والمكان نظيف ومرتب. أنصح أي أحد يحب القهوة
+            المختصة يجرب مقهى مزاج.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">ع</div>
+            <div class="author-info">
+              <h4>عبدالله السالم</h4>
+              <span>محب للقهوة المختصة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <span class="quote-mark">"</span>
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            الأجواء هادئة ومناسبة للجلسات العائلية. الحلويات طازجة والقهوة دايمًا على مزاجنا.
+            تجربة جميلة في كل زيارة.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">س</div>
+            <div class="author-info">
+              <h4>سارة محمد</h4>
+              <span>زائرة مميزة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-controls">
+          <button class="t-btn" id="prevTestimonial" aria-label="السابق">&#8594;</button>
+          <div class="t-dots" id="testimonialDots">
+            <button class="t-dot active" data-index="0" aria-label="رأي 1"></button>
+            <button class="t-dot" data-index="1" aria-label="رأي 2"></button>
+            <button class="t-dot" data-index="2" aria-label="رأي 3"></button>
+          </div>
+          <button class="t-btn" id="nextTestimonial" aria-label="التالي">&#8592;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Reservation -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">تواصل واحجز</span>
+        <h2 class="section-title">خلّينا نجهّز لك مكانك</h2>
+        <p class="section-desc">احجز طاولتك مسبقاً أو تواصل معنا لأي استفسار، ويسعدنا خدمتك.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>نستقبلك بكل حب</h3>
+          <p>سواء كانت قهوتك الصباحية، جلسة عمل، أو لقاء مع الأصدقاء، مكانك جاهز في مقهى مزاج.</p>
+
+          <ul class="info-list">
+            <li>
+              <div class="info-icon">📍</div>
+              <div>
+                <h4>العنوان</h4>
+                <p>شارع الملك عبدالله، حي الروضة<br>الرياض، المملكة العربية السعودية</p>
+              </div>
+            </li>
+            <li>
+              <div class="info-icon">📞</div>
+              <div>
+                <h4>الهاتف</h4>
+                <p dir="ltr" style="text-align:right;">+966 50 123 4567</p>
+              </div>
+            </li>
+            <li>
+              <div class="info-icon">🕒</div>
+              <div>
+                <h4>ساعات العمل</h4>
+                <p>يومياً: 7:00 صباحاً - 12:00 منتصف الليل</p>
+              </div>
+            </li>
+            <li>
+              <div class="info-icon">✉️</div>
+              <div>
+                <h4>البريد الإلكتروني</h4>
+                <p>hello@mazajcafe.com</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="socials">
+            <a href="#" class="social" aria-label="انستغرام" title="انستغرام" onclick="event.preventDefault()">IG</a>
+            <a href="#" class="social" aria-label="تويتر" title="X" onclick="event.preventDefault()">X</a>
+            <a href="#" class="social" aria-label="سناب شات" title="سناب شات" onclick="event.preventDefault()">SC</a>
+            <a href="#" class="social" aria-label="تيك توك" title="تيك توك" onclick="event.preventDefault()">TT</a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap">
+          <h3>احجز طاولتك</h3>
+          <p>املأ البيانات التالية وسنتواصل معك لتأكيد الحجز.</p>
+
+          <form id="reservationForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="name">الاسم الكامل</label>
+                <input type="text" id="name" name="name" placeholder="اكتب اسمك" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">رقم الجوال</label>
+                <input type="tel" id="phone" name="phone" placeholder="05xxxxxxxx" required>
+              </div>
+              <div class="form-group">
+                <label for="guests">عدد الأشخاص</label>
+                <select id="guests" name="guests" required>
+                  <option value="">اختر العدد</option>
+                  <option value="1">شخص واحد</option>
+                  <option value="2">شخصان</option>
+                  <option value="3">3 أشخاص</option>
+                  <option value="4">4 أشخاص</option>
+                  <option value="5">5 أشخاص</option>
+                  <option value="6+">6 أشخاص أو أكثر</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="date">التاريخ</label>
+                <input type="date" id="date" name="date" required>
+              </div>
+              <div class="form-group">
+                <label for="time">الوقت</label>
+                <input type="time" id="time" name="time" required>
+              </div>
+              <div class="form-group">
+                <label for="occasion">المناسبة (اختياري)</label>
+                <select id="occasion" name="occasion">
+                  <option value="">بدون مناسبة</option>
+                  <option value="جلسة أصدقاء">جلسة أصدقاء</option>
+                  <option value="اجتماع عمل">اجتماع عمل</option>
+                  <option value="عيد ميلاد">عيد ميلاد</option>
+                  <option value="مناسبة خاصة">مناسبة خاصة</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="notes">ملاحظات إضافية</label>
+                <textarea id="notes" name="notes" placeholder="مثال: طاولة هادئة، كرسي للأطفال..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit">تأكيد طلب الحجز</button>
+            <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            <span class="logo-mark">☕</span>
+            <span>مقهى مزاج</span>
+          </a>
+          <p>
+            مقهى مزاج هو وجهتك للقهوة المختصة والأجواء الدافئة. نصنع لك لحظات جميلة تبدأ من فنجان.
+          </p>
+          <div class="socials">
+            <a href="#" class="social" aria-label="انستغرام" onclick="event.preventDefault()">IG</a>
+            <a href="#" class="social" aria-label="تويتر" onclick="event.preventDefault()">X</a>
+            <a href="#" class="social" aria-label="سناب شات" onclick="event.preventDefault()">SC</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>روابط سريعة</h4>
+          <ul class="footer-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#menu">القائمة</a></li>
+            <li><a href="#gallery">أجواؤنا</a></li>
+            <li><a href="#contact">احجز طاولتك</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>تواصل معنا</h4>
+          <ul class="footer-links footer-contact">
+            <li><span>📍</span><span>الرياض، حي الروضة، شارع الملك عبدالله</span></li>
+            <li><span>📞</span><span dir="ltr">+966 50 123 4567</span></li>
+            <li><span>✉️</span><span>hello@mazajcafe.com</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>ساعات العمل</h4>
+          <ul class="hours-list">
+            <li><span class="day">السبت - الأربعاء</span><span>7 ص - 12 م</span></li>
+            <li><span class="day">الخميس</span><span>7 ص - 1 ص</span></li>
+            <li><span class="day">الجمعة</span><span>1 م - 1 ص</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> مقهى مزاج. جميع الحقوق محفوظة.</p>
+        <p>صُنع بحب لكل محبي القهوة ☕</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="العودة للأعلى">↑</button>
+
+  <script>
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const navLinkItems = document.querySelectorAll('.nav-link');
+
+    menuToggle.addEventListener('click', function () {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.classList.toggle('active', isOpen);
+      menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    navLinkItems.forEach(function (link) {
+      link.addEventListener('click', function () {
+        navLinks.classList.remove('open');
+        menuToggle.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Header scroll effect
+    const header = document.getElementById('header');
+    function handleHeaderScroll() {
+      if (window.scrollY > 20) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    }
+    window.addEventListener('scroll', handleHeaderScroll);
+    handleHeaderScroll();
+
+    // Back to top
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 500) {
+        backToTop.classList.add('show');
+      } else {
+        backToTop.classList.remove('show');
+      }
+    });
+    backToTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Menu tabs
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+
+    function filterMenu(category) {
+      menuCards.forEach(function (card) {
+        const match = card.getAttribute('data-category') === category;
+        card.style.display = match ? 'block' : 'none';
+      });
+    }
+
+    tabButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        tabButtons.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        filterMenu(btn.getAttribute('data-category'));
+      });
+    });
+
+    // Default filter
+    filterMenu('hot');
+
+    // Order buttons prefill note
+    const orderButtons = document.querySelectorAll('.order-btn');
+    const notesField = document.getElementById('notes');
+    const reservationForm = document.getElementById('reservationForm');
+
+    orderButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const itemName = btn.getAttribute('data-item');
+        const existing = notesField.value.trim();
+        const line = 'أرغب بطلب: ' + itemName;
+        if (!existing) {
+          notesField.value = line;
+        } else if (existing.indexOf(line) === -1) {
+          notesField.value = existing + '\n' + line;
+        }
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        notesField.focus();
+      });
+    });
+
+    // Testimonials slider
+    const testimonialCards = document.querySelectorAll('.testimonial-card');
+    const dots = document.querySelectorAll('.t-dot');
+    const prevBtn = document.getElementById('prevTestimonial');
+    const nextBtn = document.getElementById('nextTestimonial');
+    let currentTestimonial = 0;
+    let testimonialTimer;
+
+    function showTestimonial(index) {
+      currentTestimonial = (index + testimonialCards.length) % testimonialCards.length;
+      testimonialCards.forEach(function (card, i) {
+        card.classList.toggle('active', i === currentTestimonial);
+      });
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle('active', i === currentTestimonial);
+      });
+    }
+
+    function nextTestimonial() {
+      showTestimonial(currentTestimonial + 1);
+    }
+
+    function prevTestimonial() {
+      showTestimonial(currentTestimonial - 1);
+    }
+
+    function startTestimonialAuto() {
+      stopTestimonialAuto();
+      testimonialTimer = setInterval(nextTestimonial, 5000);
+    }
+
+    function stopTestimonialAuto() {
+      if (testimonialTimer) {
+        clearInterval(testimonialTimer);
+      }
+    }
+
+    nextBtn.addEventListener('click', function () {
+      nextTestimonial();
+      startTestimonialAuto();
+    });
+
+    prevBtn.addEventListener('click', function () {
+      prevTestimonial();
+      startTestimonialAuto();
+    });
+
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        showTestimonial(parseInt(dot.getAttribute('data-index'), 10));
+        startTestimonialAuto();
+      });
+    });
+
+    startTestimonialAuto();
+
+    // Reservation form
+    const formMessage = document.getElementById('formMessage');
+    const dateInput = document.getElementById('date');
+
+    // Set min date to today
+    (function setMinDate() {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      dateInput.min = yyyy + '-' + mm + '-' + dd;
+    })();
+
+    reservationForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      formMessage.className = 'form-message';
+      formMessage.textContent = '';
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const guests = document.getElementById('guests').value;
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+
+      if (!name || !phone || !guests || !date || !time) {
+        formMessage.className = 'form-message error';
+        formMessage.textContent = 'يرجى تعبئة جميع الحقول المطلوبة لإتمام طلب الحجز.';
+        return;
+      }
+
+      const phoneClean = phone.replace(/[\s\-]/g, '');
+      const phonePattern = /^(05\d{8}|5\d{8}|\+9665\d{8}|9665\d{8})$/;
+      if (!phonePattern.test(phoneClean)) {
+        formMessage.className = 'form-message error';
+        formMessage.textContent = 'يرجى إدخال رقم جوال صحيح (مثال: 05xxxxxxxx).';
+        return;
+      }
+
+      const selectedDate = new Date(date + 'T00:00:00');
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (selectedDate < today) {
+        formMessage.className = 'form-message error';
+        formMessage.textContent = 'يرجى اختيار تاريخ اليوم أو تاريخ لاحق.';
+        return;
+      }
+
+      const formattedDate = selectedDate.toLocaleDateString('ar-SA', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      formMessage.className = 'form-message success';
+      formMessage.textContent = 'تم استلام طلب الحجز بنجاح يا ' + name + '! سنقوم بالتواصل معك على الرقم ' + phone + ' لتأكيد حجز ' + guests + ' بتاريخ ' + formattedDate + ' الساعة ' + time + '.';
+
+      reservationForm.reset();
+      // restore min date after reset (reset doesn't remove min attribute but just in case)
+      (function setMinDateAgain() {
+        const t = new Date();
+        const yyyy = t.getFullYear();
+        const mm = String(t.getMonth() + 1).padStart(2, '0');
+        const dd = String(t.getDate()).padStart(2, '0');
+        dateInput.min = yyyy + '-' + mm + '-' + dd;
+      })();
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function (e) {
+      const isClickInside = header.contains(e.target);
+      if (!isClickInside && navLinks.classList.contains('open')) {
+        navLinks.classList.remove('open');
+        menuToggle.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Smooth scroll offset for fixed header
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+      anchor.addEventListener('click', function (e) {
+        const targetId = anchor.getAttribute('href');
+        if (!targetId || targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          const headerHeight = header.offsetHeight;
+          const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 10;
+          window.scrollTo({ top: top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
