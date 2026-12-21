@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بهارات عدن الأصيلة | عبق التاريخ ومذاق الأصالة</title>
+  <style>
+    :root {
+      --bg: #120d0a;
+      --surface: #1b1410;
+      --surface-2: #261c16;
+      --border: rgba(245, 185, 92, 0.16);
+      --gold: #e8a849;
+      --gold-light: #f6c978;
+      --saffron: #d95d39;
+      --cardamom: #4e8762;
+      --text: #faf4ec;
+      --muted: #c2b2a3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      background: radial-gradient(circle at top left, #281b12 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(12px);
+      background: rgba(18, 13, 10, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--gold-light);
+    }
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--saffron));
+      box-shadow: 0 0 14px rgba(232, 168, 73, 0.65);
+    }
+    nav { display: flex; align-items: center; gap: 22px; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--gold-light); }
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--gold), #c8832c);
+      color: #160f0a;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .cart-count {
+      background: #160f0a;
+      color: var(--gold-light);
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 0.8rem;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      margin: 24px auto 48px;
+      border-radius: 26px;
+      overflow: hidden;
+      min-height: 490px;
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.42);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to left, rgba(18, 13, 10, 0.92) 25%, rgba(18, 13, 10, 0.35) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      padding: 56px 46px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(232, 168, 73, 0.16);
+      border: 1px solid rgba(232, 168, 73, 0.4);
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.4rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      font-weight: 900;
+    }
+    .hero h1 span { color: var(--gold-light); }
+    .hero p {
+      color: #e4d8cc;
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s, opacity 0.18s;
+      font-size: 0.95rem;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #160f0a; }
+    .btn-outline {
+      background: rgba(27, 20, 16, 0.65);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Highlights strip */
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 52px;
+    }
+    .strip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .strip-card strong { color: var(--gold-light); display: block; margin-bottom: 4px; }
+    .strip-card span { color: var(--muted); font-size: 0.9rem; }
+
+    /* Sections */
+    section { padding: 44px 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .section-head h2 { font-size: 1.9rem; color: var(--gold-light); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--gold);
+      color: #160f0a;
+      border-color: var(--gold);
+    }
+
+    /* Product grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(246, 201, 120, 0.45);
+    }
+    .card-img-wrap {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: #100b08;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s;
+    }
+    .card:hover .card-img-wrap img { transform: scale(1.06); }
+    .badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(18, 13, 10, 0.82);
+      border: 1px solid rgba(246, 201, 120, 0.35);
+      color: var(--gold-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .card-body h3 { font-size: 1.18rem; }
+    .card-body p { color: var(--muted); font-size: 0.9rem; }
+    .card-meta { font-size: 0.82rem; color: #9fc7ad; }
+    .card-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .price { font-weight: 900; color: var(--gold-light); font-size: 1.08rem; }
+    .add-btn {
+      background: var(--surface-2);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .add-btn:hover { background: var(--gold); color: #160f0a; }
+
+    /* Story & Recipes */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+    }
+    .panel h3 { color: var(--gold-light); font-size: 1.35rem; margin-bottom: 12px; }
+    .panel p, .panel li { color: var(--muted); font-size: 0.95rem; }
+    .panel ul { padding-right: 18px; display: grid; gap: 8px; margin-top: 10px; }
+    .story-img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      z-index: 90;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: min(390px, 92vw);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      transform: translateX(-105%);
+      transition: transform 0.25s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .close-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+    .cart-items { flex: 1; overflow-y: auto; display: grid; gap: 12px; align-content: start; }
+    .cart-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .drawer-foot {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    footer {
+      margin-top: 50px;
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .split { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .hero-content { padding: 36px 24px; }
+      nav a { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>بهارات عدن الأصيلة</span>
+      </div>
+      <nav>
+        <a href="#products">المنتجات</a>
+        <a href="#story">قصة عدن</a>
+        <a href="#recipes">وصفات عدنية</a>
+        <a href="#gallery">معرض الصور</a>
+        <button class="cart-btn" id="openCartBtn">
+          <span>السلة</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="padding:0;">
+      <img class="hero-bg" src="images/hero.jpg" alt="بهارات عدن الأصيلة" />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="pill">تراث كريتر والشيخ عثمان • توابل طبيعية 100%</div>
+        <h1>عبق <span>بهارات عدن</span> من قلب التاريخ إلى مطبخك</h1>
+        <p>خلطات عدنية أصيلة مطحونة طازجاً بدون إضافات أو ألوان صناعية: حوايج الشاي العدني، بهارات الزربيان، قشر القهوة اليمني، وتوابل المائدة الفاخرة.</p>
+        <div class="btn-row">
+          <a href="#products" class="btn btn-gold">تسوّق الخلطات</a>
+          <a href="#recipes" class="btn btn-outline">وصفات عدنية أصلية</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="strip">
+      <div class="strip-card">
+        <strong>🌿 طبيعية 100%</strong>
+        <span>مكونات مختارة بعناية من أجود المزارع اليمنية والعالمية.</span>
+      </div>
+      <div class="strip-card">
+        <strong>🔥 طحن طازج عند الطلب</strong>
+        <span>نحافظ على الزيوت العطرية والنكهة القوية في كل عبوة.</span>
+      </div>
+      <div class="strip-card">
+        <strong>🏺 وصفات متوارثة</strong>
+        <span>مقادير عدنية موزونة للزربيان، الصيادية، والشاي العدني.</span>
+      </div>
+      <div class="strip-card">
+        <strong>📦 تغليف محكم</strong>
+        <span>عبوات تحفظ الرائحة والنضارة لأطول فترة ممكنة.</span>
+      </div>
+    </div>
+
+    <section id="products">
+      <div class="section-head">
+        <h2>تشكيلة بهارات عدن</h2>
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-filter="all">الكل</button>
+          <button class="filter-btn" data-filter="طبخ">بهارات الطبخ</button>
+          <button class="filter-btn" data-filter="شاي وقهوة">شاي وقهوة</button>
+          <button class="filter-btn" data-filter="مفردة">توابل مفردة</button>
+        </div>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <section id="story">
+      <div class="split">
+        <div class="panel">
+          <h3>عدن... بوابة طريق البهارات التاريخي</h3>
+          <p>منذ قرون وميناء عدن التاريخي يُعدّ نقطة التقاء قوافل البهارات بين الهند، شرق أفريقيا، والجزيرة العربية. لهذا وُلدت في مطابخ عدن خلطات فريدة تمزج بين حرارة الفلفل، دفء القرفة والقرنفل، وفخامة الهيل والزعفران.</p>
+          <ul>
+            <li>تحميص خفيف ومتوازن يُبرز النكهة بدون مرارة.</li>
+            <li>خلطات مخصّصة للطبخ اليومي وللمناسبات والعزائم.</li>
+            <li>خالية تماماً من المواد الحافظة والملونات الصناعية.</li>
+          </ul>
+        </div>
+        <img class="story-img" src="images/jars.jpg" alt="أوانٍ وبهارات يمنية وعدنية" />
+      </div>
+    </section>
+
+    <section id="recipes">
+      <div class="section-head">
+        <h2>وصفات عدنية لا تُقاوم</h2>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <h3>☕ طريقة الشاي العدني الأصيل</h3>
+          <ul>
+            <li>اغلي كوبين ماء مع ملعقة صغيرة من حوايج الشاي العدني (هيل، قرنفل، قرفة، جوزة الطيب).</li>
+            <li>أضف الشاي الأسود الخشن واتركه يغلي 3 دقائق على نار هادئة.</li>
+            <li>أضف الحليب المبخر (حليب عدني) والسكر حسب الرغبة، واتركه يتجانس دقيقتين.</li>
+            <li>صفّه وقدّمه ساخناً مع المعجنات أو البنت الصحن.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>🍛 سر بهارات الزربيان العدني</h3>
+          <ul>
+            <li>تبّل اللحم أو الدجاج بالزبادي، البصل المقلي، وملعقتين من بهارات الزربيان العدني.</li>
+            <li>اترك التتبيلة ساعة كاملة حتى تتشرب نكهة الهيل والزعفران والكمون.</li>
+            <li>رتّب البطاطس والأرز نصف المسلوق فوق اللحم مع خيوط الزعفران.</li>
+            <li>غطّ القدر بإحكام واطبخه على نار هادئة 35 دقيقة لتفوح الرائحة العدنية الأصيلة.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="section-head">
+        <h2>معرض صور البهارات</h2>
+      </div>
+      <div class="gallery">
+        <img src="images/hero.jpg" alt="طاولة البهارات العدنية" />
+        <img src="images/tea.jpg" alt="حوايج الشاي العدني" />
+        <img src="images/zurbiyan.jpg" alt="بهارات الزربيان والحوايج" />
+        <img src="images/jars.jpg" alt="عبوات القشر والتوابل" />
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      تم تصميم وبناء موقع <strong>بهارات عدن الأصيلة</strong> بواسطة <strong>توتي</strong> 🤖
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <h3>🛒 سلة المشتريات</h3>
+      <button class="close-btn" id="closeCartBtn">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="total-row">
+        <span>الإجمالي:</span>
+        <span id="cartTotal">0 ر.س</span>
+      </div>
+      <button class="btn btn-gold" id="checkoutBtn">تأكيد الطلب (تجريبي)</button>
+      <div id="orderNote" style="color:#9fc7ad; font-size:0.88rem; text-align:center;"></div>
+    </div>
+  </aside>
+
+  <script>
+    const products = [
+      {
+        id: 'hawaij-tea',
+        name: 'حوايج الشاي العدني',
+        category: 'شاي وقهوة',
+        weight: '150 جم',
+        price: 28,
+        img: 'images/tea.jpg',
+        badge: 'الأكثر مبيعاً',
+        desc: 'خلطة فاخرة من الهيل الأخضر، القرنفل، القرفة، جوزة الطيب، والزنجبيل لكوب شاي عدني لا يُنسى.'
+      },
+      {
+        id: 'zurbiyan-mix',
+        name: 'بهارات الزربيان العدني',
+        category: 'طبخ',
+        weight: '250 جم',
+        price: 35,
+        img: 'images/zurbiyan.jpg',
+        badge: 'خلطة أصلية',
+        desc: 'مزيج متوازن من الكمون، الكزبرة، الكركم، الفلفل الأسود، الهيل، والزعفران لنكهة زربيان المطاعم العدنية.'
+      },
+      {
+        id: 'hawaij-maraq',
+        name: 'حوايج المرق والطبخ اليمني',
+        category: 'طبخ',
+        weight: '250 جم',
+        price: 32,
+        img: 'images/zurbiyan.jpg',
+        badge: 'طحن طازج',
+        desc: 'الخلطة اليومية الأساسية للمرق، الإيدامات، الكبسة، والشوربات بطعم دافئ وعطر غني.'
+      },
+      {
+        id: 'qishr-yemeni',
+        name: 'قشر القهوة اليمني المحوّج',
+        category: 'شاي وقهوة',
+        weight: '250 جم',
+        price: 38,
+        img: 'images/jars.jpg',
+        badge: 'تراثي',
+        desc: 'قشر بن يمني محمّص بعناية مع الزنجبيل، القرفة، والهيل لمشروب مسائي دافئ ومريح.'
+      },
+      {
+        id: 'sayadiyah-mix',
+        name: 'بهارات الصيادية والسمك العدني',
+        category: 'طبخ',
+        weight: '200 جم',
+        price: 30,
+        img: 'images/hero.jpg',
+        badge: 'بحري فاخر',
+        desc: 'توابل مختصة بالأسماك المشوية والمقلية مع الليمون الأسود والكزبرة والكمون البلدي.'
+      },
+      {
+        id: 'cardamom-royal',
+        name: 'هيل أخضر ملكي درجة أولى',
+        category: 'مفردة',
+        weight: '100 جم',
+        price: 42,
+        img: 'images/tea.jpg',
+        badge: 'نخبة',
+        desc: 'حبات هيل خضراء كاملة ومليئة بالزيوت العطرية للقهوة العربية والشاي العدني والحلويات.'
+      },
+      {
+        id: 'saffron-threads',
+        name: 'زعفران خيوط فاخر',
+        category: 'مفردة',
+        weight: '2 جم',
+        price: 45,
+        img: 'images/hero.jpg',
+        badge: 'فاخر',
+        desc: 'خيوط زعفران حمراء نقية تمنح الأرز والحلويات لوناً ذهبياً ورائحة ملكية فواحة.'
+      },
+      {
+        id: 'adeni-jars-box',
+        name: 'بوكس ضيافة بهارات عدن',
+        category: 'مفردة',
+        weight: '4 عبوات',
+        price: 119,
+        img: 'images/jars.jpg',
+        badge: 'هدية مثالية',
+        desc: 'مجموعة أنيقة تضم حوايج الشاي العدني، بهارات الزربيان، الحوايج اليومية، وقشر القهوة.'
+      }
+    ];
+
+    const cart = new Map();
+    const grid = document.getElementById('productGrid');
+    const cartCount = document.getElementById('cartCount');
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const orderNote = document.getElementById('orderNote');
+
+    function renderProducts(filter = 'all') {
+      const list = filter === 'all' ? products : products.filter(p => p.category === filter);
+      grid.innerHTML = list.map(p => `
+        <article class="card">
+          <div class="card-img-wrap">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" />
+            <span class="badge">${p.badge}</span>
+          </div>
+          <div class="card-body">
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+            <div class="card-meta">الوزن: ${p.weight} • الفئة: ${p.category}</div>
+            <div class="card-foot">
+              <span class="price">${p.price} ر.س</span>
+              <button class="add-btn" onclick="addToCart('${p.id}')">+ أضف للسلة</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      cart.set(id, (cart.get(id) || 0) + 1);
+      orderNote.textContent = '';
+      updateCartUI();
+      openDrawer();
+    }
+
+    function changeQty(id, delta) {
+      const next = (cart.get(id) || 0) + delta;
+      if (next <= 0) cart.delete(id);
+      else cart.set(id, next);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      let count = 0;
+      let total = 0;
+      const html = [];
+      for (const [id, qty] of cart.entries()) {
+        const p = products.find(x => x.id === id);
+        if (!p) continue;
+        count += qty;
+        total += p.price * qty;
+        html.push(`
+          <div class="cart-item">
+            <div>
+              <strong>${p.name}</strong><br />
+              <small style="color:var(--muted)">${p.price} ر.س × ${qty}</small>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty('${id}', -1)">−</button>
+              <span>${qty}</span>
+              <button class="qty-btn" onclick="changeQty('${id}', 1)">+</button>
+            </div>
+          </div>
+        `);
+      }
+      cartCount.textContent = count;
+      cartTotal.textContent = `${total} ر.س`;
+      cartItems.innerHTML = html.length
+        ? html.join('')
+        : '<p style="color:var(--muted); text-align:center; padding:24px 0;">السلة فاضية حالياً 🌿</p>';
+    }
+
+    const drawer = document.getElementById('cartDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); }
+    function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
+
+    document.getElementById('openCartBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeCartBtn').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if (cart.size === 0) {
+        orderNote.textContent = 'أضف منتج واحد على الأقل قبل التأكيد.';
+        return;
+      }
+      cart.clear();
+      updateCartUI();
+      orderNote.textContent = 'تم استلام طلبك التجريبي بنجاح! ✨';
+    });
+
+    document.getElementById('filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(btn.dataset.filter);
+    });
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
