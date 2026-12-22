@@ -1,0 +1,2534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="معرض أعمالي - نظرة على المواقع الإلكترونية التي تم تصميمها وتنفيذها باحترافية عالية.">
+  <title>معرض أعمالي | المواقع التي تم تنفيذها</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-soft: #111a2e;
+      --surface: #16223a;
+      --surface-2: #1b2945;
+      --primary: #2dd4bf;
+      --primary-dark: #14b8a6;
+      --accent: #f59e0b;
+      --text: #f1f5f9;
+      --muted: #9fb0c9;
+      --line: rgba(255,255,255,0.08);
+      --radius: 16px;
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Tahoma", "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .container {
+      width: min(1200px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0; right: 0; left: 0;
+      z-index: 1000;
+      background: rgba(11, 18, 32, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      transition: var(--transition);
+    }
+    .header.scrolled {
+      background: rgba(11, 18, 32, 0.96);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 78px;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.2px;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #3b82f6);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(45, 212, 191, 0.35);
+    }
+    .brand-mark svg { width: 24px; height: 24px; fill: #06231f; }
+    .brand span em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+    .nav-links a {
+      display: inline-block;
+      padding: 10px 14px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      border-radius: 10px;
+      transition: var(--transition);
+      position: relative;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: rgba(255,255,255,0.05);
+    }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--primary), #22c1ad);
+      color: #062a24 !important;
+      font-weight: 700;
+      padding: 10px 20px !important;
+      box-shadow: 0 8px 20px rgba(45,212,191,0.25);
+    }
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(45,212,191,0.35);
+      background: linear-gradient(135deg, #5eead4, var(--primary)) !important;
+    }
+    .menu-toggle {
+      display: none;
+      width: 48px; height: 48px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      border-radius: 12px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px;
+    }
+    .menu-toggle span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 120px;
+      padding-bottom: 70px;
+      overflow: hidden;
+      background: #0a1120;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: saturate(0.2) brightness(0.45);
+      transform: scale(1.02);
+    }
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(115deg, rgba(11,18,32,0.96) 0%, rgba(11,18,32,0.82) 40%, rgba(11,18,32,0.55) 100%),
+        linear-gradient(to top, rgba(11,18,32,1) 0%, rgba(11,18,32,0.0) 30%);
+    }
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hero-orb.one {
+      width: 420px; height: 420px;
+      top: 10%; left: 5%;
+      background: radial-gradient(circle at 30% 30%, rgba(45,212,191,0.28), rgba(45,212,191,0.0) 70%);
+    }
+    .hero-orb.two {
+      width: 260px; height: 260px;
+      bottom: 15%; left: 35%;
+      background: radial-gradient(circle at 30% 30%, rgba(245,158,11,0.22), rgba(245,158,11,0.0) 70%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: end;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(45,212,191,0.1);
+      color: #7eeadb;
+      border: 1px solid rgba(45,212,191,0.25);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+      width: fit-content;
+    }
+    .eyebrow .dot {
+      width: 8px; height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px rgba(45,212,191,0.12);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(45,212,191,0.5); }
+      70% { box-shadow: 0 0 0 10px rgba(45,212,191,0); }
+      100% { box-shadow: 0 0 0 0 rgba(45,212,191,0); }
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .hero h1 .highlight {
+      color: transparent;
+      background: linear-gradient(135deg, #5eead4, #60a5fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .hero-desc {
+      font-size: 1.12rem;
+      color: #c9d7ea;
+      max-width: 700px;
+      margin-bottom: 32px;
+      line-height: 2;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #22c1ad);
+      color: #062a24;
+      box-shadow: 0 10px 28px rgba(45,212,191,0.28);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(45,212,191,0.38);
+    }
+    .btn-outline {
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border-color: rgba(255,255,255,0.18);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.35);
+      transform: translateY(-2px);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .stat-card {
+      background: rgba(22, 34, 58, 0.72);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 26px 22px;
+      border-radius: 18px;
+      transition: var(--transition);
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(45,212,191,0.35);
+      background: rgba(27, 41, 69, 0.85);
+    }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+    .stat-label {
+      color: #c5d3e6;
+      font-size: 0.95rem;
+    }
+
+    /* Sections */
+    section { padding: 90px 0; }
+    .section-head {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-tag {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.8rem);
+      margin-bottom: 16px;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+    .section-head p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      line-height: 1.9;
+    }
+
+    /* Portfolio */
+    .portfolio {
+      background: linear-gradient(180deg, var(--bg) 0%, #0e1730 100%);
+      position: relative;
+    }
+    .portfolio-filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .filter-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: rgba(45,212,191,0.12);
+      color: var(--primary);
+      border-color: rgba(45,212,191,0.35);
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 50px rgba(0,0,0,0.35);
+      border-color: rgba(45,212,191,0.25);
+    }
+    .project-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #0f1a2f;
+    }
+    .project-media img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .project-card:hover .project-media img {
+      transform: scale(1.06);
+    }
+    .project-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(11,18,32,0.75);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.12);
+      z-index: 2;
+    }
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11,18,32,0.75) 0%, rgba(11,18,32,0.0) 55%);
+      opacity: 0.9;
+    }
+    .project-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .project-type {
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .project-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: #a7f3d0;
+      background: rgba(16,185,129,0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .project-status .dot {
+      width: 6px; height: 6px;
+      background: #34d399;
+      border-radius: 50%;
+    }
+    .project-body h3 {
+      font-size: 1.25rem;
+      line-height: 1.5;
+      color: #f8fafc;
+    }
+    .project-body p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.9;
+      flex: 1;
+    }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .project-tags span {
+      font-size: 0.75rem;
+      padding: 5px 10px;
+      background: rgba(255,255,255,0.05);
+      color: #cbd5e1;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .project-footer {
+      padding: 0 24px 24px;
+      margin-top: auto;
+    }
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 0;
+      transition: var(--transition);
+    }
+    .project-link:hover { gap: 12px; color: #7eeadb; }
+    .project-link svg { width: 18px; height: 18px; transform: scaleX(-1); }
+
+    /* Features */
+    .features { background: var(--bg-soft); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .feature-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--line);
+      padding: 30px 24px;
+      border-radius: 18px;
+      transition: var(--transition);
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(45,212,191,0.3);
+      background: rgba(45,212,191,0.05);
+    }
+    .feature-icon {
+      width: 58px; height: 58px;
+      border-radius: 16px;
+      background: rgba(45,212,191,0.12);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .feature-icon svg { width: 28px; height: 28px; }
+    .feature-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.9;
+    }
+
+    /* Stats strip */
+    .stats-strip {
+      padding: 50px 0;
+      background: linear-gradient(90deg, rgba(45,212,191,0.1), rgba(59,130,246,0.08), rgba(245,158,11,0.08));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .stats-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+    .strip-stat .num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text);
+      display: block;
+      line-height: 1.2;
+    }
+    .strip-stat .num span { color: var(--primary); }
+    .strip-stat .label {
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+
+    /* Testimonials */
+    .testimonials { background: var(--bg); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      transition: var(--transition);
+    }
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(45,212,191,0.2);
+    }
+    .stars {
+      color: #fbbf24;
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+    }
+    .testimonial-card p {
+      color: #d6e2f2;
+      line-height: 1.95;
+      margin-bottom: 22px;
+      font-size: 0.96rem;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2dd4bf, #3b82f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #06231f;
+      flex-shrink: 0;
+    }
+    .author-info h4 { font-size: 0.98rem; margin-bottom: 2px; }
+    .author-info span { color: var(--muted); font-size: 0.82rem; }
+
+    /* FAQ */
+    .faq { background: #0e1730; }
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .faq-aside h2 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .faq-aside p {
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 2;
+    }
+    .faq-contact-box {
+      background: rgba(45,212,191,0.06);
+      border: 1px solid rgba(45,212,191,0.18);
+      padding: 24px;
+      border-radius: 16px;
+    }
+    .faq-contact-box h4 { margin-bottom: 8px; color: #d9fbf6; }
+    .faq-contact-box p { margin-bottom: 0; font-size: 0.94rem; }
+    .faq-list { display: flex; flex-direction: column; gap: 14px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .faq-item.active { border-color: rgba(45,212,191,0.28); }
+    .faq-question {
+      width: 100%;
+      padding: 20px 22px;
+      text-align: right;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      line-height: 1.7;
+    }
+    .faq-question .icon {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: var(--transition);
+      color: var(--primary);
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+    .faq-item.active .faq-question .icon {
+      transform: rotate(45deg);
+      background: rgba(45,212,191,0.15);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .faq-answer-inner {
+      padding: 0 22px 22px;
+      color: var(--muted);
+      line-height: 1.95;
+      font-size: 0.95rem;
+    }
+
+    /* Contact */
+    .contact { background: var(--bg); }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+    .contact-info {
+      background: linear-gradient(160deg, #162944 0%, #132038 100%);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+    }
+    .contact-info h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+    .contact-info > p {
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.95;
+    }
+    .contact-methods { display: flex; flex-direction: column; gap: 18px; margin-bottom: 30px; }
+    .contact-method {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .method-icon {
+      width: 48px; height: 48px;
+      background: rgba(45,212,191,0.1);
+      color: var(--primary);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .method-icon svg { width: 22px; height: 22px; }
+    .method-text h4 { font-size: 0.98rem; margin-bottom: 4px; }
+    .method-text p, .method-text a { color: var(--muted); font-size: 0.92rem; line-height: 1.8; }
+    .method-text a:hover { color: var(--primary); }
+    .contact-note {
+      margin-top: auto;
+      padding: 18px 20px;
+      background: rgba(245,158,11,0.08);
+      border: 1px solid rgba(245,158,11,0.2);
+      border-radius: 14px;
+      color: #fcd58a;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+    .contact-form-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 36px;
+    }
+    .contact-form-wrap h3 { font-size: 1.4rem; margin-bottom: 8px; }
+    .contact-form-wrap > p { color: var(--muted); margin-bottom: 24px; font-size: 0.94rem; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group.full { grid-column: span 2; }
+    .form-group label { font-size: 0.9rem; color: #dbe6f5; font-weight: 600; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(11,18,32,0.55);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      outline: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #7f8ea5; }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: rgba(45,212,191,0.6);
+      box-shadow: 0 0 0 4px rgba(45,212,191,0.1);
+    }
+    .form-group select option { background: #16223a; color: #fff; }
+    .form-group textarea { min-height: 140px; resize: vertical; }
+    .form-submit { margin-top: 10px; width: 100%; justify-content: center; border: none; }
+    .form-status {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      display: none;
+      line-height: 1.7;
+    }
+    .form-status.success {
+      display: block;
+      background: rgba(16,185,129,0.12);
+      border: 1px solid rgba(16,185,129,0.3);
+      color: #a7f3d0;
+    }
+
+    /* Footer */
+    .footer {
+      background: #080e19;
+      border-top: 1px solid var(--line);
+      padding: 60px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.7fr 0.7fr 1fr;
+      gap: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-brand p {
+      color: var(--muted);
+      margin-top: 18px;
+      line-height: 1.95;
+      max-width: 340px;
+      font-size: 0.94rem;
+    }
+    .social-links {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .social-links a {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #cbd5e1;
+      transition: var(--transition);
+    }
+    .social-links a:hover {
+      background: rgba(45,212,191,0.15);
+      color: var(--primary);
+      transform: translateY(-3px);
+      border-color: rgba(45,212,191,0.3);
+    }
+    .social-links svg { width: 20px; height: 20px; }
+    .footer-col h4 {
+      font-size: 1.02rem;
+      margin-bottom: 18px;
+      color: #f8fafc;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a, .footer-col li {
+      color: var(--muted);
+      font-size: 0.92rem;
+      transition: var(--transition);
+    }
+    .footer-col a:hover { color: var(--primary); padding-right: 4px; }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0 30px;
+      color: #8a9ab2;
+      font-size: 0.88rem;
+      flex-wrap: wrap;
+    }
+    .footer-bottom a { color: var(--primary); }
+
+    /* WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 58px; height: 58px;
+      background: #25D366;
+      color: #fff;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.35);
+      z-index: 999;
+      transition: var(--transition);
+    }
+    .whatsapp-float:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 16px 34px rgba(37, 211, 102, 0.45);
+    }
+    .whatsapp-float svg { width: 30px; height: 30px; fill: currentColor; }
+    .whatsapp-tooltip {
+      position: absolute;
+      left: 70px;
+      background: #1f2937;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: var(--transition);
+      pointer-events: none;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .whatsapp-float:hover .whatsapp-tooltip { opacity: 1; transform: translateX(0); }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 920px) {
+      .hero-content { grid-template-columns: 1fr; gap: 30px; }
+      .hero-stats { max-width: 560px; }
+      .faq-layout { grid-template-columns: 1fr; }
+      .contact-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 12px;
+        left: 12px;
+        background: rgba(17, 26, 46, 0.98);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        display: none;
+        box-shadow: var(--shadow);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 14px; }
+      .hero { min-height: auto; padding-top: 110px; }
+      .hero-desc { font-size: 1.02rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .stats-strip-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .whatsapp-tooltip { display: none; }
+    }
+    @media (max-width: 480px) {
+      .container { width: min(1200px, calc(100% - 32px)); }
+      .hero-stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .stat-card { padding: 20px 14px; }
+      .stat-num { font-size: 1.6rem; }
+      .features-grid { grid-template-columns: 1fr; }
+      .btn { width: 100%; justify-content: center; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .contact-info, .contact-form-wrap { padding: 26px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 5h7v7H4V5zm9 0h7v4h-7V5zm0 7h7v7h-7v-7zM4 15h7v4H4v-4z"/></svg>
+        </span>
+        <span>معرض <em>أعمالي</em></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">الرئيسية</a></li>
+        <li><a href="#projects">المواقع المنجزة</a></li>
+        <li><a href="#features">مميزات العمل</a></li>
+        <li><a href="#testimonials">آراء العملاء</a></li>
+        <li><a href="#faq">الأسئلة الشائعة</a></li>
+        <li><a href="#contact" class="nav-cta">اطلب موقعك</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5c?w=1600&q=80&auto=format&fit=crop" alt="" loading="eager">
+    </div>
+    <div class="hero-orb one"></div>
+    <div class="hero-orb two"></div>
+
+    <div class="container hero-content">
+      <div class="hero-text">
+        <div class="eyebrow">
+          <span class="dot"></span>
+          ملخص سريع لما تم إنجازه حتى الآن
+        </div>
+        <h1>هذه <span class="highlight">المواقع</span> التي تم تنفيذها باحتراف</h1>
+        <p class="hero-desc">
+          هنا ستجد نظرة واضحة على نماذج المواقع التي تم العمل عليها وتصميمها بأسلوب حديث، سريع، ومتجاوب مع جميع الأجهزة. كل مشروع تم بناؤه ليخدم هدفاً واضحاً: واجهة جميلة، تجربة سهلة، ونتيجة تترك انطباعاً قوياً.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>
+            استعرض المواقع
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.08 4.16 2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            تواصل معي
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-stats" aria-label="إحصائيات سريعة">
+        <div class="stat-card reveal">
+          <span class="stat-num">6+</span>
+          <span class="stat-label">نماذج مواقع منفذة</span>
+        </div>
+        <div class="stat-card reveal">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">تصميم متجاوب</span>
+        </div>
+        <div class="stat-card reveal">
+          <span class="stat-num">RTL</span>
+          <span class="stat-label">واجهة عربية كاملة</span>
+        </div>
+        <div class="stat-card reveal">
+          <span class="stat-num">24/7</span>
+          <span class="stat-label">جاهزية للتطوير والتحديث</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section class="portfolio" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">المواقع المنجزة</span>
+        <h2>نماذج من المواقع التي تم بناؤها</h2>
+        <p>مجموعة متنوعة من المشاريع التي تغطي أنشطة مختلفة، وكل موقع صُمم بعناية ليتناسب مع طبيعة النشاط والجمهور المستهدف.</p>
+      </div>
+
+      <div class="portfolio-filters reveal" aria-label="تصنيفات المشاريع">
+        <button class="filter-btn active" data-filter="all">الكل</button>
+        <button class="filter-btn" data-filter="business">شركات وخدمات</button>
+        <button class="filter-btn" data-filter="store">متاجر ومطاعم</button>
+        <button class="filter-btn" data-filter="medical">طبي وعقاري</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Project 1 -->
+        <article class="project-card reveal" data-category="store">
+          <div class="project-media">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80&auto=format&fit=crop" alt="صورة لمطعم أنيق يعرض أجواء الجلسات الداخلية" loading="lazy">
+            <span class="project-badge">مطاعم</span>
+            <div class="project-overlay"></div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-type">موقع مطعم ومأكولات</span>
+              <span class="project-status"><span class="dot"></span>تم التنفيذ</span>
+            </div>
+            <h3>موقع مطعم ذوق الشرق</h3>
+            <p>صفحة تعريفية جذابة لمطعم تتضمن قائمة الطعام، أبرز الأصناف، صور الأطباق، آراء الزبائن، وزر حجز سريع عبر واتساب.</p>
+            <div class="project-tags">
+              <span>قائمة طعام</span>
+              <span>حجز سريع</span>
+              <span>معرض صور</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a class="project-link" href="#contact" aria-label="طلب موقع مشابه لموقع مطعم">
+              اطلب موقعاً مشابهاً
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card reveal" data-category="store">
+          <div class="project-media">
+            <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800&q=80&auto=format&fit=crop" alt="صورة لمتجر يعرض منتجات مرتبة بشكل احترافي" loading="lazy">
+            <span class="project-badge">متاجر</span>
+            <div class="project-overlay"></div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-type">متجر إلكتروني تعريفي</span>
+              <span class="project-status"><span class="dot"></span>تم التنفيذ</span>
+            </div>
+            <h3>متجر نوفا ستور</h3>
+            <p>موقع عرض منتجات أنيق يبرز الفئات الأكثر مبيعاً، العروض، مميزات الشحن، وبناء ثقة العميل بأسلوب تسويقي واضح.</p>
+            <div class="project-tags">
+              <span>عرض منتجات</span>
+              <span>عروض</span>
+              <span>تحويل عالي</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a class="project-link" href="#contact" aria-label="طلب موقع مشابه لمتجر إلكتروني">
+              اطلب موقعاً مشابهاً
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card reveal" data-category="medical">
+          <div class="project-media">
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80&auto=format&fit=crop" alt="صورة لعيادة أسنان حديثة ونظيفة" loading="lazy">
+            <span class="project-badge">طبي</span>
+            <div class="project-overlay"></div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-type">موقع عيادة طبية</span>
+              <span class="project-status"><span class="dot"></span>تم التنفيذ</span>
+            </div>
+            <h3>عيادة ابتسامة Care</h3>
+            <p>موقع طبي يبني الثقة من أول زيارة، مع عرض الخدمات العلاجية، الفريق الطبي، ساعات العمل، وطريقة حجز موعد بسهولة.</p>
+            <div class="project-tags">
+              <span>حجز مواعيد</span>
+              <span>خدمات طبية</span>
+              <span>ثقة ومصداقية</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a class="project-link" href="#contact" aria-label="طلب موقع مشابه لموقع عيادة">
+              اطلب موقعاً مشابهاً
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card reveal" data-category="medical">
+          <div class="project-media">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80&auto=format&fit=crop" alt="صورة لمنزل عصري يمثل مشاريع عقارية" loading="lazy">
+            <span class="project-badge">عقاري</span>
+            <div class="project-overlay"></div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-type">موقع عقارات</span>
+              <span class="project-status"><span class="dot"></span>تم التنفيذ</span>
+            </div>
+            <h3>منصة دار العقارية</h3>
+            <p>واجهة لعرض العقارات والمشاريع المميزة مع تفاصيل واضحة، صور جذابة، ومكالمات إجراء مباشرة تزيد فرص التواصل.</p>
+            <div class="project-tags">
+              <span>عرض عقارات</span>
+              <span>فلترة</span>
+              <span>تواصل مباشر</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a class="project-link" href="#contact" aria-label="طلب موقع مشابه لموقع عقاري">
+              اطلب موقعاً مشابهاً
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="project-card reveal" data-category="store">
+          <div class="project-media">
+            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=80&auto=format&fit=crop" alt="صورة لمقهى عصري بديكور دافئ" loading="lazy">
+            <span class="project-badge">مقهى</span>
+            <div class="project-overlay"></div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-type">موقع مقهى وكافيه</span>
+              <span class="project-status"><span class="dot"></span>تم التنفيذ</span>
+            </div>
+            <h3>مقهى فنجان</h3>
+            <p>موقع يعكس هوية المقهى الهادئة، يعرض المنيو والمشروبات المميزة والموقع الجغرافي، مع تجربة تصفح سلسة على الجوال.</p>
+            <div class="project-tags">
+              <span>منيو رقمي</span>
+              <span>هوية بصرية</span>
+              <span>موقع الفرع</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a class="project-link" href="#contact" aria-label="طلب موقع مشابه لموقع مقهى">
+              اطلب موقعاً مشابهاً
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 6 -->
+        <article class="project-card reveal" data-category="business">
+          <div class="project-media">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80&auto=format&fit=crop" alt="صورة لمكتب شركة حديث يعكس بيئة أعمال احترافية" loading="lazy">
+            <span class="project-badge">شركات</span>
+            <div class="project-overlay"></div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-type">موقع شركة خدمات</span>
+              <span class="project-status"><span class="dot"></span>تم التنفيذ</span>
+            </div>
+            <h3>شركة آفاق للحلول</h3>
+            <p>موقع مؤسسي احترافي يعرّف بالشركة وخدماتها وأرقام إنجازاتها، مع أقسام واضحة تقود العميل لطلب الخدمة بثقة.</p>
+            <div class="project-tags">
+              <span>تعريف شركة</span>
+              <span>خدمات</span>
+              <span>بناء ثقة</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a class="project-link" href="#contact" aria-label="طلب موقع مشابه لموقع شركة">
+              اطلب موقعاً مشابهاً
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">مميزات العمل</span>
+        <h2>كيف يتم بناء كل موقع؟</h2>
+        <p>الهدف ليس مجرد صفحة شكلها جميل، بل موقع يخدم النشاط فعلاً ويقدّم تجربة استخدام مريحة وسريعة للزائر.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/></svg>
+          </div>
+          <h3>تصميم متجاوب</h3>
+          <p>يظهر الموقع بشكل ممتاز على الجوال والتابلت والكمبيوتر بدون أي مشاكل في القراءة أو التصفح.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3>سرعة وخفة</h3>
+          <p>بناء نظيف وبدون مكتبات ثقيلة، ليحمّل الموقع بسرعة ويعطي انطباعاً احترافياً من اللحظة الأولى.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <h3>هوية بصرية جذابة</h3>
+          <p>اختيار ألوان وخطوط وتنسيق متناسق يعكس شخصية النشاط ويجعل الموقع مميزاً وسهل التذكر.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>جاهز للتواصل</h3>
+          <p>أزرار تواصل واضحة، نموذج رسائل، وربط واتساب لتسهيل وصول العملاء عليك بدون أي تعقيد.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats strip -->
+  <div class="stats-strip">
+    <div class="container">
+      <div class="stats-strip-grid">
+        <div class="strip-stat reveal">
+          <span class="num">6<span>+</span></span>
+          <div class="label">مشاريع متنوعة</div>
+        </div>
+        <div class="strip-stat reveal">
+          <span class="num">5<span>★</span></span>
+          <div class="label">اهتمام بتجربة العميل</div>
+        </div>
+        <div class="strip-stat reveal">
+          <span class="num">1</span>
+          <div class="label">صفحة مرتبة تلخص كل شيء</div>
+        </div>
+        <div class="strip-stat reveal">
+          <span class="num">100<span>%</span></span>
+          <div class="label">محتوى عربي مخصص</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">آراء العملاء</span>
+        <h2>انطباعات بعد تسليم المواقع</h2>
+        <p>بعض التعليقات التي تعكس تجربة العمل والنتيجة النهائية التي حصل عليها العملاء.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="stars" aria-label="تقييم 5 من 5">★★★★★</div>
+          <p>"الموقع طلع أنظف وأرتب مما توقعت. التصميم واضح على الجوال، والعملاء صاروا يعرفون خدماتنا بسرعة ويتواصلون معنا مباشرة."</p>
+          <div class="testimonial-author">
+            <div class="avatar">أ</div>
+            <div class="author-info">
+              <h4>أبو عبدالله</h4>
+              <span>صاحب نشاط خدمي</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="stars" aria-label="تقييم 5 من 5">★★★★★</div>
+          <p>"أعجبني اهتمامك بالتفاصيل الصغيرة، من ترتيب الأقسام إلى ألوان الموقع. النتيجة كانت صفحة تعطي ثقة فعلاً للعميل."</p>
+          <div class="testimonial-author">
+            <div class="avatar">س</div>
+            <div class="author-info">
+              <h4>سارة المطيري</h4>
+              <span>مديرة مشروع تجاري</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="stars" aria-label="تقييم 5 من 5">★★★★★</div>
+          <p>"التسليم كان سريع والتنفيذ مرتب. الموقع صار واجهة محترمة لمطعمنا، وصار الزبون يوصل للمنيو والحجز بدون لف ودوران."</p>
+          <div class="testimonial-author">
+            <div class="avatar">م</div>
+            <div class="author-info">
+              <h4>محمد الحربي</h4>
+              <span>مالك مطعم</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="faq-layout">
+        <div class="faq-aside reveal">
+          <span class="section-tag">أسئلة شائعة</span>
+          <h2>أسئلة تتكرر قبل بدء أي موقع</h2>
+          <p>إجابات مختصرة توضح لك الصورة بشكل سريع. وإذا عندك طلب خاص، نقدر نضبط الموقع حسب نشاطك بالضبط.</p>
+          <div class="faq-contact-box">
+            <h4>عندك فكرة مختلفة؟</h4>
+            <p>ممكن تنفيذ صفحة هبوط، موقع تعريفي، معرض أعمال، أو موقع لنشاطك بتفاصيل مخصصة بالكامل.</p>
+          </div>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item active">
+            <button class="faq-question" aria-expanded="true">
+              <span>هل هذه المواقع تشتغل على الجوال بشكل كامل؟</span>
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer" style="max-height: 200px;">
+              <div class="faq-answer-inner">
+                نعم، كل موقع يتم بناؤه بتصميم متجاوب بحيث يظهر بشكل ممتاز على الجوال والتابلت والكمبيوتر، مع مراعاة سهولة التصفح وحجم الأزرار والنصوص.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>هل يمكن تعديل الألوان والمحتوى حسب نشاطي؟</span>
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                بالتأكيد. يتم تخصيص الهوية البصرية، النصوص، الصور، والأقسام بما يناسب اسم النشاط والجمهور المستهدف، حتى يطلع الموقع مناسب لك وليس قالباً مكرراً.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>هل الموقع يحتاج سيرفر أو برامج خاصة للتشغيل؟</span>
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                لا. الصفحات مصممة لتعمل بفتح ملف <strong>index.html</strong> مباشرة، كما يمكن رفعها لاحقاً على أي استضافة بسهولة عندما تحتاج النشر.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>وش الأنواع التي يمكن تنفيذها؟</span>
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                يمكن تنفيذ مواقع للمطاعم، المقاهي، العيادات، العقارات، المتاجر التعريفية، الشركات، الصفحات الشخصية، وصفحات الهبوط التسويقية، وغيرها حسب طلبك.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">تواصل وطلب جديد</span>
+        <h2>حاب تضيف موقع جديد للقائمة؟</h2>
+        <p>أرسل تفاصيل النشاط اللي تبيه، وسيتم تجهيز موقع مناسب له بنفس مستوى الجودة والاحترافية.</p>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-info reveal">
+          <h3>خلّنا نحول فكرتك إلى موقع جاهز</h3>
+          <p>سواء كنت تحتاج موقع تعريفي بسيط أو صفحة قوية تعرض خدماتك وتجيب عملاء، يمكنك البدء الآن برسالة سريعة.</p>
+
+          <div class="contact-methods">
+            <div class="contact-method">
+              <div class="method-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.08 4.16 2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="method-text">
+                <h4>اتصال مباشر</h4>
+                <p><a href="tel:+966500000000" dir="ltr">+966 50 000 0000</a></p>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <div class="method-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v16H4z" fill="none" opacity="0"/><path d="M4 6h16v12H4z"/><path d="m22 6-10 7L2 6"/></svg>
+              </div>
+              <div class="method-text">
+                <h4>البريد الإلكتروني</h4>
+                <p><a href="mailto:hello@example.com">hello@example.com</a></p>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <div class="method-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="method-text">
+                <h4>الموقع</h4>
+                <p>الرياض، المملكة العربية السعودية</p>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <div class="method-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <div class="method-text">
+                <h4>وقت الاستجابة</h4>
+                <p>عادة خلال نفس اليوم</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-note">
+            <strong>ملاحظة:</strong> نموذج التواصل هنا شكلي للعرض فقط (بدون إرسال فعلي للخادم). للتواصل الفوري استخدم زر واتساب.
+          </div>
+        </div>
+
+        <div class="contact-form-wrap reveal">
+          <h3>أرسل تفاصيل الموقع المطلوب</h3>
+          <p>املأ البيانات التالية وسأجهز لك تصوراً مناسباً لنوع الموقع الذي تحتاجه.</p>
+
+          <form id="contactForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="name">الاسم</label>
+                <input type="text" id="name" name="name" placeholder="اكتب اسمك" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">رقم الجوال</label>
+                <input type="tel" id="phone" name="phone" placeholder="05xxxxxxxx" required>
+              </div>
+              <div class="form-group">
+                <label for="business">نوع النشاط</label>
+                <select id="business" name="business">
+                  <option value="شركة / خدمات">شركة / خدمات</option>
+                  <option value="مطعم / مقهى">مطعم / مقهى</option>
+                  <option value="متجر">متجر</option>
+                  <option value="عيادة / طبي">عيادة / طبي</option>
+                  <option value="عقارات">عقارات</option>
+                  <option value="شخصي / معرض أعمال">شخصي / معرض أعمال</option>
+                  <option value="أخرى">أخرى</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="budget">الهدف من الموقع</label>
+                <select id="budget" name="budget">
+                  <option value="تعريف بالنشاط">تعريف بالنشاط</option>
+                  <option value="جمع طلبات العملاء">جمع طلبات العملاء</option>
+                  <option value="عرض خدمات ومنتجات">عرض خدمات ومنتجات</option>
+                  <option value="زيادة المبيعات">زيادة المبيعات</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="message">تفاصيل الطلب</label>
+                <textarea id="message" name="message" placeholder="اكتب نبذة عن الموقع الذي تريده، الصفحات المطلوبة، وأي ملاحظات مهمة..." required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9z"/></svg>
+              إرسال الطلب (عرض تجريبي)
+            </button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home" aria-label="العودة للرئيسية">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 5h7v7H4V5zm9 0h7v4h-7V5zm0 7h7v7h-7v-7zM4 15h7v4H4v-4z"/></svg>
+            </span>
+            <span>معرض <em>أعمالي</em></span>
+          </a>
+          <p>صفحة تعرض مجموعة من المواقع التي تم تنفيذها بأسلوب احترافي، مع إمكانية بناء مواقع جديدة مخصصة حسب نشاطك وهدفك.</p>
+          <div class="social-links" aria-label="روابط التواصل الاجتماعي">
+            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm0 2h10c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3zm11 1.5a1 1 0 100 2 1 1 0 000-2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5A1.56 1.56 0 1 0 6.94 5.38a1.56 1.56 0 0 0 0 3.12zM5.6 9.75h2.68v8.62H5.6V9.75zM9.96 9.75h2.57v1.18h.04c.36-.68 1.24-1.4 2.55-1.4 2.73 0 3.23 1.8 3.23 4.13v4.71h-2.68v-4.18c0-1-.02-2.28-1.39-2.28-1.39 0-1.6 1.09-1.6 2.21v4.25H9.96V9.75z"/></svg>
+            </a>
+            <a href="https://wa.me/966500000000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#projects">المواقع المنجزة</a></li>
+            <li><a href="#features">مميزات العمل</a></li>
+            <li><a href="#faq">الأسئلة الشائعة</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>أنواع المواقع</h4>
+          <ul>
+            <li>مواقع شركات</li>
+            <li>مطاعم ومقاهي</li>
+            <li>متاجر تعريفية</li>
+            <li>عيادات وعقارات</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>تواصل سريع</h4>
+          <ul>
+            <li><a href="tel:+966500000000" dir="ltr">+966 50 000 0000</a></li>
+            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+            <li>الرياض - السعودية</li>
+            <li><a href="https://wa.me/966500000000" target="_blank" rel="noopener noreferrer">مراسلة واتساب</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 معرض أعمالي. جميع الحقوق محفوظة.</p>
+        <p>تم التصميم بعناية ليعمل مباشرة من ملف <span style="color:#cbd5e1;">index.html</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="whatsapp-float" href="https://wa.me/966500000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D9%85%D9%88%D9%82%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب">
+    <span class="whatsapp-tooltip">تواصل عبر واتساب</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884Z"/></svg>
+  </a>
+
+  <script>
+    // Header scroll
+    const header = document.getElementById('header');
+    function handleHeader() {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    }
+    window.addEventListener('scroll', handleHeader, { passive: true });
+    handleHeader();
+
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.classList.toggle('open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'إغلاق القائمة' : 'فتح القائمة');
+    });
+
+    // Close menu on link click
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'فتح القائمة');
+      });
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!header.contains(e.target) && navLinks.classList.contains('open')) {
+        navLinks.classList.remove('open');
+        menuToggle.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+    function setActiveLink() {
+      let currentId = '';
+      sections.forEach(section => {
+        const top = section.offsetTop - 120;
+        const bottom = top + section.offsetHeight;
+        if (window.scrollY >= top && window.scrollY < bottom) {
+          currentId = section.getAttribute('id');
+        }
+      });
+      navAnchors.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+      });
+    }
+    window.addEventListener('scroll', setActiveLink, { passive: true });
+    setActiveLink();
+
+    // Portfolio filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        projectCards.forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.style.display = match ? '' : 'none';
+        });
+      });
+    });
+
+    // FAQ accordion
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const btn = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+      btn.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+        faqItems.forEach(other => {
+          other.classList.remove('active');
+          other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+          other.querySelector('.faq-answer').style.maxHeight = null;
+        });
+        if (!isActive) {
+          item.classList.add('active');
+          btn.setAttribute('aria-expanded', 'true');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+
+    // Reveal on scroll
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Contact form (demo)
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !phone || !message) {
+        formStatus.className = 'form-status success';
+        formStatus.style.display = 'block';
+        formStatus.style.background = 'rgba(245,158,11,0.12)';
+        formStatus.style.borderColor = 'rgba(245,158,11,0.3)';
+        formStatus.style.color = '#fcd58a';
+        formStatus.textContent = 'يرجى تعبئة الاسم ورقم الجوال وتفاصيل الطلب قبل الإرسال.';
+        return;
+      }
+
+      const business = document.getElementById('business').value;
+      const goal = document.getElementById('budget').value;
+      const summary = `تم استلام طلبك بنجاح (عرض تجريبي). الاسم: ${name} | النشاط: ${business} | الهدف: ${goal}. للتنفيذ الفعلي، تواصل عبر واتساب وسأبدأ معك مباشرة.`;
+      formStatus.className = 'form-status success';
+      formStatus.style.display = 'block';
+      formStatus.style.background = 'rgba(16,185,129,0.12)';
+      formStatus.style.borderColor = 'rgba(16,185,129,0.3)';
+      formStatus.style.color = '#a7f3d0';
+      formStatus.textContent = summary;
+      contactForm.reset();
+    });
+
+    // Smooth image fallback
+    document.querySelectorAll('img').forEach(img => {
+      img.addEventListener('error', function handleError() {
+        this.removeEventListener('error', handleError);
+        this.style.background = 'linear-gradient(135deg, #1e293b, #334155)';
+        this.style.minHeight = '220px';
+        this.alt = this.alt || 'صورة غير متاحة';
+      });
+    });
+  </script>
+</body>
+</html>
+    /* FAQ */
+    .faq {
+      padding: 100px 0;
+      background: var(--bg);
+    }
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .faq-aside {
+      background: linear-gradient(180deg, rgba(45,212,191,0.1), rgba(255,255,255,0.03));
+      border: 1px solid rgba(45,212,191,0.15);
+      border-radius: 24px;
+      padding: 32px;
+      position: sticky;
+      top: 100px;
+    }
+    .faq-aside h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+    .faq-aside p {
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.9;
+    }
+    .faq-contact-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      background: rgba(0,0,0,0.18);
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+    .faq-contact-box .ic {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(45,212,191,0.12);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .faq-contact-box .ic svg { width: 22px; height: 22px; }
+    .faq-contact-box strong { display: block; font-size: 0.95rem; margin-bottom: 2px; }
+    .faq-contact-box span { color: var(--muted); font-size: 0.85rem; }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .faq-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+    .faq-item.active {
+      border-color: rgba(45,212,191,0.2);
+      background: rgba(255,255,255,0.05);
+    }
+    .faq-question {
+      width: 100%;
+      padding: 20px 22px;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .faq-question:hover { color: var(--primary); }
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all var(--transition);
+      color: var(--primary);
+    }
+    .faq-icon svg { width: 16px; height: 16px; transition: transform var(--transition); }
+    .faq-item.active .faq-icon { background: rgba(45,212,191,0.15); }
+    .faq-item.active .faq-icon svg { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .faq-answer-inner {
+      padding: 0 22px 22px;
+      color: var(--muted);
+      line-height: 1.95;
+      font-size: 0.95rem;
+    }
+
+    /* Contact */
+    .contact {
+      padding: 100px 0;
+      background: linear-gradient(180deg, var(--bg-soft) 0%, #0a1120 100%);
+    }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+    }
+    .contact-info {
+      background: linear-gradient(180deg, rgba(45,212,191,0.1), rgba(255,255,255,0.02));
+      border: 1px solid rgba(45,212,191,0.15);
+      border-radius: 26px;
+      padding: 36px;
+    }
+    .contact-info h3 {
+      font-size: 1.7rem;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+    .contact-info > p {
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.9;
+    }
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .contact-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px;
+      background: rgba(0,0,0,0.18);
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .contact-card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: rgba(45,212,191,0.12);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .contact-card-icon svg { width: 24px; height: 24px; }
+    .contact-card h4 { font-size: 1rem; margin-bottom: 4px; }
+    .contact-card p, .contact-card a { color: var(--muted); font-size: 0.92rem; line-height: 1.8; }
+    .contact-card a:hover { color: var(--primary); }
+    .socials {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .social-link {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      transition: all var(--transition);
+    }
+    .social-link:hover {
+      background: rgba(45,212,191,0.12);
+      color: var(--primary);
+      transform: translateY(-3px);
+      border-color: rgba(45,212,191,0.25);
+    }
+    .social-link svg { width: 20px; height: 20px; }
+    .contact-form-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 36px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    .contact-form-wrap h3 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+    .contact-form-wrap > p {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group.full { grid-column: span 2; }
+    .form-group label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #e6ebf5;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.95rem;
+      transition: all var(--transition);
+      outline: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #7f8da6; }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: rgba(45,212,191,0.5);
+      box-shadow: 0 0 0 4px rgba(45,212,191,0.08);
+      background: rgba(255,255,255,0.06);
+    }
+    .form-group select option { background: #16223a; color: #fff; }
+    .form-group textarea { min-height: 140px; resize: vertical; }
+    .form-footer {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .form-note {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .form-status {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(34,197,94,0.12);
+      border: 1px solid rgba(34,197,94,0.2);
+      color: #bbf7d0;
+      font-size: 0.92rem;
+    }
+    .form-status.show { display: block; }
+    /* Footer */
+    .footer {
+      padding: 70px 0 0;
+      background: #080e1a;
+      border-top: 1px solid var(--line);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.7fr 0.7fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-brand p {
+      color: var(--muted);
+      margin-top: 18px;
+      line-height: 1.95;
+      max-width: 340px;
+      font-size: 0.95rem;
+    }
+    .footer h4 {
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer-links a {
+      color: var(--muted);
+      transition: all var(--transition);
+      font-size: 0.94rem;
+    }
+    .footer-links a:hover {
+      color: var(--primary);
+      transform: translateX(-4px);
+      display: inline-block;
+    }
+    .footer-contact li {
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-size: 0.94rem;
+      line-height: 1.8;
+    }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 0 32px;
+      flex-wrap: wrap;
+    }
+    .footer-bottom p {
+      color: #8a96ad;
+      font-size: 0.9rem;
+    }
+    .footer-bottom-links {
+      display: flex;
+      gap: 18px;
+    }
+    .footer-bottom-links a {
+      color: #8a96ad;
+      font-size: 0.88rem;
+    }
+    .footer-bottom-links a:hover { color: var(--primary); }
+
+    /* WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 26px;
+      left: 26px;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      color: #fff;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.35);
+      z-index: 999;
+      transition: all var(--transition);
+    }
+    .whatsapp-float:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 18px 40px rgba(37, 211, 102, 0.4);
+    }
+    .whatsapp-float svg { width: 30px; height: 30px; }
+    .whatsapp-tooltip {
+      position: absolute;
+      left: 74px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #16223a;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: all var(--transition);
+    }
+    .whatsapp-float:hover .whatsapp-tooltip {
+      opacity: 1;
+      left: 70px;
+    }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .hero .container { grid-template-columns: 1fr; gap: 30px; }
+      .hero { min-height: auto; padding-top: 140px; }
+      .hero-visual { max-width: 760px; margin-inline: auto; width: 100%; }
+      .features-layout, .faq-layout, .contact-layout { grid-template-columns: 1fr; }
+      .features-visual { max-width: 680px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .stat-item:not(:last-child)::after { display: none; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 12px;
+        left: 12px;
+        background: rgba(15, 23, 41, 0.98);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        display: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 14px 14px; }
+      .nav-cta { margin-right: 0; text-align: center; }
+      .hero p { font-size: 1.05rem; }
+      .features-list { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
+      .floating-stat.top-left { display: none; }
+      .floating-stat.bottom-right { right: 10px; bottom: 10px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .contact-info, .contact-form-wrap, .faq-aside { padding: 26px; }
+    }
+    @media (max-width: 560px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; padding: 20px; }
+      .stat-number { font-size: 1.7rem; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { justify-content: center; }
+      .projects-top { flex-direction: column; align-items: flex-start; }
+      .browser-body { min-height: 260px; }
+      .section-title { font-size: 1.8rem; }
+      .whatsapp-tooltip { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container nav">
+      <a class="logo" href="#home" aria-label="ط§ظ„طµظپط­ط© ط§ظ„ط±ط¦ظٹط³ظٹط©">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z"/>
+            <path d="M12 2v18"/>
+            <path d="M4 6.5l16 9"/>
+            <path d="M20 6.5l-16 9"/>
+          </svg>
+        </span>
+        <span>
+          ط£ط¹ظ…ط§ظ„ظٹ
+          <small>ظ…ط¹ط±ط¶ ط§ظ„ظ…ط´ط§ط±ظٹط¹ ط§ظ„ظ…ظ†ط¬ط²ط©</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="ظپطھط­ ط§ظ„ظ‚ط§ط¦ظ…ط©" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="ط§ظ„طھظ†ظ‚ظ„ ط§ظ„ط±ط¦ظٹط³ظٹ">
+        <a href="#home" class="active">ط§ظ„ط±ط¦ظٹط³ظٹط©</a>
+        <a href="#projects">ط§ظ„ظ…ظˆط§ظ‚ط¹</a>
+        <a href="#features">ط§ظ„ظ…ظ…ظٹط²ط§طھ</a>
+        <a href="#process">ظƒظٹظپ ظ†ط¹ظ…ظ„</a>
+        <a href="#faq">ط§ظ„ط£ط³ط¦ظ„ط©</a>
+        <a href="#contact" class="nav-cta">طھظˆط§طµظ„ ظ…ط¹ظٹ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero-content reveal">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          طھظ‚ط±ظٹط± ط³ط±ظٹط¹: ظ‡ط°ظ‡ ط§ظ„ظ…ظˆط§ظ‚ط¹ طھظ… طھظ†ظپظٹط°ظ‡ط§ ظ„ظƒ ط­طھظ‰ ط§ظ„ط¢ظ†
+        </div>
+        <h1>
+          ط§ظ„ظ…ظˆط§ظ‚ط¹ ط§ظ„طھظٹ
+          <span class="highlight">ط£ظ†ط¬ط²طھظ‡ط§ ظ„ظƒ</span>
+          ط­طھظ‰ ط§ظ„ط¢ظ†
+        </h1>
+        <p>
+          ظ‡ط°ط§ ط§ظ„ظ…ط¹ط±ط¶ ظٹط¬ظ…ط¹ ط£ط¨ط±ط² ط§ظ„ظ…ظˆط§ظ‚ط¹ ط§ظ„طھظٹ طھظ… ط¨ظ†ط§ط¤ظ‡ط§ ظ„ظƒ ط¨ط£ط³ظ„ظˆط¨ ط§ط­طھط±ط§ظپظٹ ظˆطھط¬ط±ط¨ط© ط§ط³طھط®ط¯ط§ظ… ط³ظ„ط³ط©.
+          ظƒظ„ ظ…ط´ط±ظˆط¹ طµظڈظ…ظ‘ظ… ط¨ط¹ظ†ط§ظٹط© ظ„ظٹظƒظˆظ† ط³ط±ظٹط¹ط§ظ‹طŒ ظ…طھط¬ط§ظˆط¨ط§ظ‹طŒ ظˆط¬ط°ط§ط¨ط§ظ‹ â€” ظˆط¬ط§ظ‡ط²ط§ظ‹ ظٹطھط±ظƒ ط§ظ†ط·ط¨ط§ط¹ ظ‚ظˆظٹ ظ…ظ† ط£ظˆظ„ ط²ظٹط§ط±ط©.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            <span>ط§ط³طھط¹ط±ط¶ ط§ظ„ظ…ظˆط§ظ‚ط¹</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M19 12H5"/>
+              <path d="M12 19l-7-7 7-7"/>
+            </svg>
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            <span>ط§ط·ظ„ط¨ ظ…ظˆظ‚ط¹ظƒ ط§ظ„طھط§ظ„ظٹ</span>
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="hero-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+            <span>طھطµظ…ظٹظ… ظ…طھط¬ط§ظˆط¨ ط¨ط§ظ„ظƒط§ظ…ظ„</span>
+          </div>
+          <div class="hero-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+            <span>ظˆط§ط¬ظ‡ط© ط¹ط±ط¨ظٹط© RTL</span>
+          </div>
+          <div class="hero-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+            <span>ط¬ط§ظ‡ط² ظ„ظ„ط¹ط±ط¶ ظپظˆط±ط§ظ‹</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal delay-2">
+        <div class="hero-card">
+          <div class="browser-mock">
+            <div class="browser-top">
+              <span class="browser-dot red"></span>
+              <span class="browser-dot yellow"></span>
+              <span class="browser-dot green"></span>
+              <div class="browser-url">your-website-preview.com</div>
+            </div>
+            <div class="browser-body" role="img" aria-label="ظ…ط¹ط§ظٹظ†ط© ظ„ظ…ط´ط±ظˆط¹ ظ…ظˆظ‚ط¹ ط¥ظ„ظƒطھط±ظˆظ†ظٹ ط§ط­طھط±ط§ظپظٹ">
+              <div class="browser-overlay">
+                <span class="mini-tag">ط¢ط®ط± طھط³ظ„ظٹظ…</span>
+                <h3>ظ…ظˆظ‚ط¹ ط§ط­طھط±ط§ظپظٹ ط¨ظˆط§ط¬ظ‡ط© ط¹طµط±ظٹط©</h3>
+                <p>طھطµظ…ظٹظ… ظ†ط¸ظٹظپطŒ ط³ط±ط¹ط© طھط­ظ…ظٹظ„ ط¹ط§ظ„ظٹط©طŒ ظˆطھط¬ط±ط¨ط© ط§ط³طھط®ط¯ط§ظ… ظ…ط±ظٹط­ط© ط¹ظ„ظ‰ ظƒظ„ ط§ظ„ط£ط¬ظ‡ط²ط©.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="floating-stat top-left">
+          <div class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="num">+6</div>
+            <div class="lbl">ظ…ط´ط§ط±ظٹط¹ ظ…ظ†ط¬ط²ط©</div>
+          </div>
+        </div>
+
+        <div class="floating-stat bottom-right">
+          <div class="stars" aria-hidden="true">âک…âک…âک…âک…âک…</div>
+          <div class="lbl">ط¬ظˆط¯ط© طھظ†ظپظٹط° ظ…ظ…ظٹط²ط©</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="container">
+      <div class="stats-grid reveal">
+        <div class="stat-item">
+          <span class="stat-number" data-target="6">0</span>
+          <span class="stat-label">ظ…ظˆط§ظ‚ط¹ ظ…ظ†ط¬ط²ط©</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="100">0</span>
+          <span class="stat-label">% طھطµظ…ظٹظ… ظ…طھط¬ط§ظˆط¨</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="24">0</span>
+          <span class="stat-label">ط³ط§ط¹ط© ط¯ط¹ظ… ط³ط±ظٹط¹</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="1">0</span>
+          <span class="stat-label">ظ…ظ„ظپ ط¬ط§ظ‡ط² ظ„ظ„طھط´ط؛ظٹظ„</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Projects -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <div class="projects-top">
+        <div class="section-head reveal">
+          <div class="section-label">ظ…ط¹ط±ط¶ ط§ظ„ط£ط¹ظ…ط§ظ„</div>
+          <h2 class="section-title">ط§ظ„ظ…ظˆط§ظ‚ط¹ ط§ظ„طھظٹ <span>ط³ظˆظ‘ظٹطھظ‡ط§ ظ„ظƒ</span> ط­طھظ‰ ط§ظ„ط¢ظ†</h2>
+          <p class="section-desc">
+            ظ‡ط°ظ‡ ظ…ط¬ظ…ظˆط¹ط© ظ…ظ† ط§ظ„ظ…ظˆط§ظ‚ط¹ ط§ظ„طھظٹ طھظ… طھظ†ظپظٹط°ظ‡ط§ ط¨ط·ط§ط¨ط¹ ظ…ط®طھظ„ظپ ط­ط³ط¨ ط§ظ„ظ‡ط¯ظپ â€” ظ…ظ† طµظپط­ط§طھ ظ‡ط¨ظˆط· ط¥ظ„ظ‰ ظ…ظˆط§ظ‚ط¹ ط´ط±ظƒط§طھ ظˆظ…طھط§ط¬ط±. ظٹظ…ظƒظ†ظƒ ط§ط¹طھط¨ط§ط±ظ‡ط§ ظ†ظ‚ط·ط© ط§ظ„ط¨ط¯ط§ظٹط©طŒ ظˆط§ظ„ط£ظپط¶ظ„ ط¯ط§ط¦ظ…ط§ظ‹ ظ‚ط§ط¯ظ….
+          </p>
+        </div>
+        <div class="filters reveal delay-1" aria-label="طھطµظپظٹط© ط§ظ„ظ…ط´ط§ط±ظٹط¹">
+          <button class="filter-btn active" data-filter="all">ط§ظ„ظƒظ„</button>
+          <button class="filter-btn" data-filter="business">ط´ط±ظƒط§طھ</button>
+          <button class="filter-btn" data-filter="store">ظ…طھط§ط¬ط±</button>
+          <button class="filter-btn" data-filter="landing">طµظپط­ط§طھ ظ‡ط¨ظˆط·</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card reveal" data-category="business">
+          <div class="project-media">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80&auto=format&fit=crop" alt="ظ…ظˆظ‚ط¹ ط´ط±ظƒط© ط®ط¯ظ…ط§طھ ط§ط­طھط±ط§ظپظٹ ظٹط¹ط±ط¶ ظ…ظƒطھط¨ط§ظ‹ ط¹طµط±ظٹط§ظ‹ ظˆظˆط§ط¬ظ‡ط© ط£ط¹ظ…ط§ظ„ ط£ظ†ظٹظ‚ط©" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+            <div class="image-fallback" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>طµظˆط±ط© ط§ظ„ظ…ط´ط±ظˆط¹</span>
+            </div>
+            <span class="project-badge">ظ…ظˆظ‚ط¹ ط´ط±ظƒط©</span>
+            <div class="project-overlay"></div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-type">ط£ط¹ظ…ط§ظ„ ظˆط®ط¯ظ…ط§طھ</span>
+              <span class="project-status">ظ…ظƒطھظ…ظ„</span>
+            </div>
+            <h3>ظ…ظˆظ‚ط¹ ط´ط±ظƒط© ط­ظ„ظˆظ„ ط±ظ‚ظ…ظٹط©</h3>
+            <p>ظ…ظˆظ‚ط¹ طھط¹ط±ظٹظپظٹ ط§ط­طھط±ط§ظپظٹ ظٹط¹ط±ط¶ ط§ظ„ط®ط¯ظ…ط§طھطŒ ظ†ظ‚ط§ط· ط§ظ„ظ‚ظˆط©طŒ ظˆط¢ط±ط§ط، ط§ظ„ط¹ظ…ظ„ط§ط، ظ…ط¹ ط¯ط¹ظˆط© ظˆط§ط¶ط­ط© ظ„ظ„طھظˆط§طµظ„ ظˆط¨ظ†ط§ط، ط«ظ‚ط© ظ…ظ† ط£ظˆظ„ ظ†ط¸ط±ط©.</p>
+            <div class="project-tags">
+              <span>طµظپط­ط© ط±ط¦ظٹط³ظٹط©</span>
+              <span>ط®ط¯ظ…ط§طھ</span>
+              <span>طھظˆط§طµظ„</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card reveal delay-1" data-category="store">
+          <div class="project-media">
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=80&auto=format&fit=crop" alt="ظˆط§ط¬ظ‡ط© ظ…طھط¬ط± ط¥ظ„ظƒطھط±ظˆظ†ظٹ طھط¹ط±ط¶ طھط¬ط±ط¨ط© طھط³ظˆظ‚ ط³ظ‡ظ„ط© ظˆظ…ظ†طھط¬ط§طھ ظ…ط±طھط¨ط©" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+            <div class="image-fallback" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>طµظˆط±ط© ط§ظ„ظ…ط´ط±ظˆط¹</span>
+            </div>
+            <span class="project-badge">ظ…طھط¬ط± ط¥ظ„ظƒطھط±ظˆظ†ظٹ</span>
+            <div class="project-overlay"></div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-type">طھط¬ط§ط±ط© ط¥ظ„ظƒطھط±ظˆظ†ظٹط©</span>
+              <span class="project-status">ظ…ظƒطھظ…ظ„</span>
+            </div>
+            <h3>ظ…طھط¬ط± ظ…ظ†طھط¬ط§طھ ط¹طµط±ظٹط©</h3>
+            <p>ظˆط§ط¬ظ‡ط© ظ…طھط¬ط± ط£ظ†ظٹظ‚ط© طھط±ظƒط² ط¹ظ„ظ‰ ط¹ط±ط¶ ط§ظ„ظ…ظ†طھط¬ط§طھ ط¨ط´ظƒظ„ ظ…ط؛ط±ظچطŒ ظ…ط¹ ط£ظ‚ط³ط§ظ… ظ…ظ…ظٹط²ط© ظˆطھط¬ط±ط¨ط© طھطµظپط­ ط³ظ„ط³ط© طھط³ط§ط¹ط¯ ط¹ظ„ظ‰ ط§طھط®ط§ط° ظ‚ط±ط§ط± ط§ظ„ط´ط±ط§ط،.</p>
+            <div class="project-tags">
+              <span>ظƒطھط§ظ„ظˆط¬</span>
+              <span>ط¹ط±ظˆط¶</span>
+              <span>ط³ظ„ط© ط´ط±ط§ط،</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card reveal delay-2" data-category="landing">
+          <div class="project-media">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=80&auto=format&fit=crop" alt="طµظپط­ط© ظ‡ط¨ظˆط· طھط³ظˆظٹظ‚ظٹط© ظ…ط¹ طھط­ظ„ظٹظ„ط§طھ ظˆظ†ظ…ظˆ ظ„ظ„ط£ط¹ظ…ط§ظ„" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+            <div class="image-fallback" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>طµظˆط±ط© ط§ظ„ظ…ط´ط±ظˆط¹</span>
+            </div>
+            <span class="project-badge">طµظپط­ط© ظ‡ط¨ظˆط·</span>
+            <div class="project-overlay"></div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-type">طھط³ظˆظٹظ‚ ظˆطھط­ظˆظٹظ„</span>
+              <span class="project-status">ظ…ظƒطھظ…ظ„</span>
+            </div>
+            <h3>طµظپط­ط© ظ‡ط¨ظˆط· ظ„ط­ظ…ظ„ط© طھط³ظˆظٹظ‚ظٹط©</h3>
+            <p>طµظپط­ط© ظ…ط±ظƒط²ط© ط¹ظ„ظ‰ ظ‡ط¯ظپ ظˆط§ط­ط¯: طھط­ظˆظٹظ„ ط§ظ„ط²ط§ط¦ط± ط¥ظ„ظ‰ ط¹ظ…ظٹظ„. ط¹ظ†ظˆط§ظ† ظ‚ظˆظٹطŒ ظ…ط²ط§ظٹط§ ظˆط§ط¶ط­ط©طŒ ظˆط£ط²ط±ط§ط± ط¥ط¬ط±ط§ط، ظ…طµظ…ظ…ط© ظ„ط±ظپط¹ ظ†ط³ط¨ط© ط§ظ„طھظˆط§طµظ„.</p>
+            <div class="project-tags">
+              <span>CTA</span>
+              <span>طھط­ظˆظٹظ„</span>
+              <span>ط¥ط¹ظ„ط§ظ†ط§طھ</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card reveal" data-category="business">
+          <div class="project-media">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900&q=80&auto=format&fit=crop" alt="ظ…ظˆظ‚ط¹ ظ…ط·ط¹ظ… ط£ظ†ظٹظ‚ ظٹط¹ط±ط¶ ط£ط¬ظˆط§ط، ط§ظ„ظ…ط·ط¹ظ… ظˆط§ظ„ط·ط¹ط§ظ…" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+            <div class="image-fallback" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>طµظˆط±ط© ط§ظ„ظ…ط´ط±ظˆط¹</span>
+            </div>
+            <span class="project-badge">ظ…ط·ط¹ظ… ظˆظƒط§ظپظٹظ‡</span>
+            <div class="project-overlay"></div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-type">ط¶ظٹط§ظپط© ظˆط·ط¹ط§ظ…</span>
+              <span class="project-status">ظ…ظƒطھظ…ظ„</span>
+            </div>
+            <h3>ظ…ظˆظ‚ط¹ ظ…ط·ط¹ظ… ظˆظ…ظٹظ†ظٹظˆ ط±ظ‚ظ…ظٹ</h3>
+            <p>ظ…ظˆظ‚ط¹ ظٹط¹ظƒط³ ظ‡ظˆظٹط© ط§ظ„ظ…ط·ط¹ظ… ظˆظٹط¹ط±ط¶ ط§ظ„ظ‚ط§ط¦ظ…ط© ط¨ط´ظƒظ„ ط´ظ‡ظٹطŒ ظ…ط¹ طµظˆط± ط¬ط°ط§ط¨ط©طŒ ظ…ط¹ظ„ظˆظ…ط§طھ ط§ظ„ط­ط¬ط²طŒ ظˆظ…ظˆظ‚ط¹ ط§ظ„ظپط±ط¹ ط¨ط·ط±ظٹظ‚ط© ط³ظ‡ظ„ط© ظˆط³ط±ظٹط¹ط©.</p>
+            <div class="project-tags">
+              <span>ظ…ظ†ظٹظˆ</span>
+              <span>ط­ط¬ط²</span>
+              <span>ظ…ط¹ط±ط¶ طµظˆط±</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="project-card reveal delay-1" data-category="business">
+          <div class="project-media">
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900&q=80&auto=format&fit=crop" alt="ظ…ظˆظ‚ط¹ ط¹ظٹط§ط¯ط© ط·ط¨ظٹط© ط¨طھطµظ…ظٹظ… ظ‡ط§ط¯ط¦ ظˆظ…ظˆط«ظˆظ‚" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+            <div class="image-fallback" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>طµظˆط±ط© ط§ظ„ظ…ط´ط±ظˆط¹</span>
+            </div>
+            <span class="project-badge">ط¹ظٹط§ط¯ط© ط·ط¨ظٹط©</span>
+            <div class="project-overlay"></div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-type">ظ‚ط·ط§ط¹ ط·ط¨ظٹ</span>
+              <span class="project-status">ظ…ظƒطھظ…ظ„</span>
+            </div>
+            <h3>ظ…ظˆظ‚ط¹ ط¹ظٹط§ط¯ط© ظˆط®ط¯ظ…ط§طھ طµط­ظٹط©</h3>
+            <p>طھطµظ…ظٹظ… ظ‡ط§ط¯ط¦ ظٹط¹ط²ط² ط§ظ„ط«ظ‚ط©طŒ ظٹط¹ط±ط¶ ط§ظ„طھط®طµطµط§طھ ظˆط§ظ„ط®ط¯ظ…ط§طھ ط§ظ„ط·ط¨ظٹط© ظˆظ…ظˆط§ط¹ظٹط¯ ط§ظ„ط¹ظ…ظ„طŒ ظ…ط¹ ظ†ظ…ظˆط°ط¬ ط­ط¬ط² ط§ط³طھظپط³ط§ط± ط¨ط³ظٹط· ظˆظˆط§ط¶ط­.</p>
+            <div class="project-tags">
+              <span>ط­ط¬ط² ظ…ظˆط¹ط¯</span>
+              <span>ط®ط¯ظ…ط§طھ</span>
+              <span>طھط¹ط±ظٹظپ</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 6 -->
+        <article class="project-card reveal delay-2" data-category="landing">
+          <div class="project-media">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&q=80&auto=format&fit=crop" alt="طµظپط­ط© طھط¹ط±ظٹظپظٹط© ط´ط®طµظٹط© ظ„ط¹ط±ط¶ ط§ظ„ظ…ظ‡ط§ط±ط§طھ ظˆط§ظ„ط£ط¹ظ…ط§ظ„" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+            <div class="image-fallback" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>طµظˆط±ط© ط§ظ„ظ…ط´ط±ظˆط¹</span>
+            </div>
+            <span class="project-badge">ظ…ظˆظ‚ط¹ ط´ط®طµظٹ</span>
+            <div class="project-overlay"></div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-type">ظ‡ظˆظٹط© ط´ط®طµظٹط©</span>
+              <span class="project-status">ظ…ظƒطھظ…ظ„</span>
+            </div>
+            <h3>طµظپط­ط© ط´ط®طµظٹط© ط§ط­طھط±ط§ظپظٹط©</h3>
+            <p>ظ…ظˆظ‚ط¹ ط´ط®طµظٹ ظٹط¹ط±ط¶ ط§ظ„ظ…ظ‡ط§ط±ط§طھطŒ ط§ظ„ط®ط¨ط±ط§طھطŒ ظˆظ†ظ…ط§ط°ط¬ ط§ظ„ط£ط¹ظ…ط§ظ„ ط¨ط£ط³ظ„ظˆط¨ ظ…ط±طھط¨ ظٹط³ط§ط¹ط¯ ط¹ظ„ظ‰ طھط±ظƒ ط§ظ†ط·ط¨ط§ط¹ ظ‚ظˆظٹ ط£ظ…ط§ظ… ط§ظ„ط¹ظ…ظ„ط§ط، ط£ظˆ ط£طµط­ط§ط¨ ط§ظ„ط¹ظ…ظ„.</p>
+            <div class="project-tags">
+              <span>ط¨ظˆط±طھظپظˆظ„ظٹظˆ</span>
+              <span>ط³ظٹط±ط©</span>
+              <span>طھظˆط§طµظ„</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
